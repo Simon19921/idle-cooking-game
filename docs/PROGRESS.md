@@ -5,7 +5,7 @@
 | 01 | Eatventure | Sonnet | `research/01-eatventure.md` | running |
 | 02 | Universal Paperclips | Sonnet | `research/02-universal-paperclips.md` | running |
 | 03 | Steelborn: Tank Idle RPG | Sonnet | `research/03-steelborn.md` | running |
-| 04 | Kitchen Inventory concepts | Sonnet | `research/04-kitchen-concepts.md` | running |
+| 04 | Kitchen Inventory concepts | Sonnet | `research/04-kitchen-concepts.md` | done, reviewed |
 | 05 | Other idle and cooking games | Sonnet | `research/05-genre.md` | running |
 | 06 | Art and interface | Sonnet | `research/06-art-and-ui.md` | running |
 | 07 | Tech stack and deployment | Sonnet | `research/07-tech-stack.md` | running |
