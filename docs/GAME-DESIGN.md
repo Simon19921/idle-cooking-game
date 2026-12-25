@@ -85,11 +85,11 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 | System | Version | Summary |
 |---|---|---|
 | **Event kitchens** | 1.0 | A small separate kitchen for 7 to 10 days with one twisted rule and its own economy. Dates come from a calendar inside the app |
-| **Regulars** | 1.1 | Eight guests with tastes and written requests; friendship brings small permanent perks |
-| **Signature dish and service rush** | 1.2 | Six parts, a test kitchen with shown odds, a standing order, automatic stages with critics (idea 3) |
-| **Chapter 2: the street** | 1.3 | Up to five kitchens you delegate; a van moves leftovers between them; the first kitchen keeps paying |
-| **Brigades and the banquet war** | 2.0 | See below |
-| **Chapter 3: the city** | after 2.0 | Supply lines and joke brands (ideas 5 and 10) |
+| **Chapter 2: the street** | 1.1 | Up to five kitchens you delegate; a van moves leftovers between them; the first kitchen keeps paying |
+| **Regulars** | 1.2 | Eight guests with tastes and written requests; friendship brings small permanent perks |
+| **Signature dish and service rush** | 1.3 | Six parts, a test kitchen with shown odds, a standing order, automatic stages with critics (idea 3). Nothing random is sold: spoons for the test kitchen come from play only |
+| **Brigades and the banquet war** | 2.1 | See below |
+| **Chapter 3: the city** | after 2.1 | Supply lines and joke brands (ideas 5 and 10) |
 
 ## Brigades (guilds) and the Banquet war
 - **Brigade:** up to 30 cooks. A Head Chef, up to 3 Sous-chefs, Cooks. Open, on request, or by invitation code.
@@ -104,7 +104,7 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 
 ## Chat
 1. **First:** preset phrases and food stickers, translated by the app itself, nothing to moderate except names.
-2. **Then, only if players ask:** free text inside the brigade, for players 16 and over, off until switched on, with report, block, mute and word filter.
+2. **Then, only if players ask:** free text inside the brigade, off until switched on, with report, block, mute and word filter.
 3. **Never:** private messages, images, voice, links.
 
 ## Regions

@@ -250,7 +250,7 @@ Choosing idea 1 does not throw the others away:
 | Idea | Becomes in Second Helping |
 |---|---|
 | 2. Order Ticket | The first ten minutes, and the joke cards |
-| 3. Signature | The second big system (version 1.2) |
+| 3. Signature | The second big system (version 1.3) |
 | 4. Night Market | An event kitchen |
 | 5. Cold Chain | The third chapter's supply line |
 | 6. Lost Cookbook | The recipe book's torn pages |
