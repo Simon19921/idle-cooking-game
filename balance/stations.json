@@ -1,0 +1,73 @@
+{
+  "note": "First balance draft for Second Helping. Checked by balance/sim.mjs. Not playtested.",
+  "stations": [
+    {
+      "id": "toast",
+      "cost": 6,
+      "growth": 1.12,
+      "income": 0.5
+    },
+    {
+      "id": "soup",
+      "cost": 200,
+      "growth": 1.13,
+      "income": 3
+    },
+    {
+      "id": "roast",
+      "cost": 7000,
+      "growth": 1.14,
+      "income": 20
+    },
+    {
+      "id": "pie",
+      "cost": 300000,
+      "growth": 1.15,
+      "income": 140
+    },
+    {
+      "id": "pasta",
+      "cost": 16000000,
+      "growth": 1.15,
+      "income": 1000
+    },
+    {
+      "id": "curry",
+      "cost": 1000000000,
+      "growth": 1.16,
+      "income": 7500
+    },
+    {
+      "id": "bakery",
+      "cost": 70000000000,
+      "growth": 1.16,
+      "income": 60000
+    },
+    {
+      "id": "banquet",
+      "cost": 5000000000000,
+      "growth": 1.17,
+      "income": 500000
+    }
+  ],
+  "milestones": [
+    10,
+    25,
+    50,
+    100,
+    150,
+    200
+  ],
+  "milestoneMultiplier": 2,
+  "wasteMeter": {
+    "passive": 1.3,
+    "engaged": 1.6,
+    "max": 2
+  },
+  "offlineCapHours": 4,
+  "stars": {
+    "scale": 25,
+    "lifetimeAtScale": 2000000000.0,
+    "bonusPerStar": 0.05
+  }
+}
