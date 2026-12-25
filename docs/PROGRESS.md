@@ -3,7 +3,7 @@
 | # | Research | Model | File | State |
 |---|---|---|---|---|
 | 01 | Eatventure | Sonnet | `research/01-eatventure.md` | running |
-| 02 | Universal Paperclips | Sonnet | `research/02-universal-paperclips.md` | running |
+| 02 | Universal Paperclips | Sonnet | `research/02-universal-paperclips.md` | done, reviewed (search summaries only, web pages were blocked) |
 | 03 | Steelborn: Tank Idle RPG | Sonnet | `research/03-steelborn.md` | running |
 | 04 | Kitchen Inventory concepts | Sonnet | `research/04-kitchen-concepts.md` | done, reviewed |
 | 05 | Other idle and cooking games | Sonnet | `research/05-genre.md` | running |
