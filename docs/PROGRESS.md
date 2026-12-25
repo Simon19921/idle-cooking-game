@@ -2,17 +2,31 @@
 
 | # | Research | Model | File | State |
 |---|---|---|---|---|
-| 01 | Eatventure | Sonnet | `research/01-eatventure.md` | done, in review |
+| 01 | Eatventure | Sonnet | `research/01-eatventure.md` | done, reviewed |
 | 02 | Universal Paperclips | Sonnet | `research/02-universal-paperclips.md` | done, reviewed (search summaries only, web pages were blocked) |
-| 03 | Steelborn: Tank Idle RPG | Sonnet | `research/03-steelborn.md` | done, in review |
+| 03 | Steelborn: Tank Idle RPG | Sonnet | `research/03-steelborn.md` | done, reviewed |
 | 04 | Kitchen Inventory concepts | Sonnet | `research/04-kitchen-concepts.md` | done, reviewed |
-| 05 | Other idle and cooking games | Sonnet | `research/05-genre.md` | done, in review |
-| 06 | Art and interface | Sonnet | `research/06-art-and-ui.md` | done, in review |
-| 07 | Tech stack and deployment | Sonnet | `research/07-tech-stack.md` | done, in review |
-| 08 | Prices and fees | Haiku | `research/08-prices.md` | done, in review |
-| 09 | Monetization, events, rules | Sonnet | `research/09-monetization-and-rules.md` | done, in review |
-| 10 | Release, marketing, growth | Sonnet | `research/10-marketing.md` | done, in review |
-| 11 | Claude configuration to reuse | Sonnet | `research/11-claude-setup.md` | done, in review |
-| 12 | Guilds, chat, servers, feedback | Sonnet | `research/12-social.md` | done, in review |
+| 05 | Other idle and cooking games | Sonnet | `research/05-genre.md` | done, reviewed |
+| 06 | Art and interface | Sonnet | `research/06-art-and-ui.md` | done, reviewed |
+| 07 | Tech stack and deployment | Sonnet | `research/07-tech-stack.md` | done, reviewed |
+| 08 | Prices and fees | Haiku | `research/08-prices.md` | done, reviewed |
+| 09 | Monetization, events, rules | Sonnet | `research/09-monetization-and-rules.md` | done, reviewed |
+| 10 | Release, marketing, growth | Sonnet | `research/10-marketing.md` | done, reviewed |
+| 11 | Claude configuration to reuse | Sonnet | `research/11-claude-setup.md` | done, reviewed |
+| 12 | Guilds, chat, servers, feedback | Sonnet | `research/12-social.md` | done, reviewed |
+| 13 | Google's rules, checked on official pages | Sonnet | `research/13-verified-google.md` | done, reviewed |
+| 14 | Technology and prices, checked on official pages | Sonnet | `research/14-verified-tech.md` | done, reviewed |
 
-After the research: game ideas, looks, then the master plan, written and reviewed by the main session.
+Where files 13 and 14 differ from an earlier one, 13 and 14 win.
+
+## The plan
+
+| Document | State |
+|---|---|
+| [Twelve game ideas](GAME-IDEAS.md) | done |
+| [The recommended game in depth](GAME-DESIGN.md) | done |
+| [Six looks](LOOKS.md) | done, drawn by Sonnet agents, checked by the main session |
+| [The full plan](PLAN.md) | done |
+| [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
+
+**Next:** the owner makes the five decisions in [section 13 of the plan](PLAN.md#13-your-decisions). Then this session ends and a new one starts the January trial.

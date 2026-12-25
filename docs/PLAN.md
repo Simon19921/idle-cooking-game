@@ -299,7 +299,7 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 | # | Decision | Recommendation |
 |---|---|---|
 | 1 | Which game | Second Helping (idea 1) |
-| 2 | Which look | See [LOOKS.md](LOOKS.md) |
+| 2 | Which look | Look 1 that turns into look 2: a kitchen ticket that becomes a paper theatre ([the six looks](LOOKS.md)) |
 | 3 | Hours you have each week | The dates assume 5 to 8 |
 | 4 | Google account: personal or organization | Decide before creating it, because of the public address |
 | 5 | Name | Check that it is free before any public page |
