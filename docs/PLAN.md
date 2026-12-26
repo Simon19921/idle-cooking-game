@@ -232,7 +232,7 @@ The week-by-week version is in [file 10](research/10-marketing.md).
 ### What to take from Kitchen Inventory
 | Take now | Take later | Leave |
 |---|---|---|
-| Opus plans and reviews, Sonnet does the work | Android build workflow (February) | The automatic reviewer of every pull request: the most expensive piece |
+| Opus plans and reviews, Sonnet does the work | Android build workflow (February) | ~~The automatic reviewer of every pull request: the most expensive piece~~ (the owner asked for it on 2026-12-26: a small set, shared with the kitchen app) |
 | One milestone at a time, with "done when" | Bug hunter, fixer, screen reviewer (at 0.1) | "Keep improving" and "big pass": open-ended cost |
 | Plain words, numbered steps, one-tap links | French and English text skill (at 0.5) | Session cleaning and approval skills: needed only with many sessions |
 | Risk reviewer: saves, purchases, signing key | Content adder, release skill | Food, photo and price skills |

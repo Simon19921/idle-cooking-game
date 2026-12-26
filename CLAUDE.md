@@ -19,5 +19,6 @@ This file adds to them, and wins where the two differ.
 
 ## Git
 - The repo is private: its free GitHub minutes are limited, and GitHub can't block a merge there. Run the checks in the session, and never merge with one failing.
+- **Reviewers (owner request 2026-12-26):** independent Claudes review each pull request that isn't a draft and set the status **Claude approval**. They live in [claude-tools](https://github.com/Simon19921/claude-tools); which ones look here is in `.github/claude-review.json`, and this game's own points are in `.claude/skills/my-review-*`. Never merge without that approval on the exact commit, though GitHub doesn't enforce it here. Each review uses minutes: keep a pull request a draft until it is ready, and push fixes together.
 
 This file grows with the code: commands, saved games, balance and purchases get their rules when they exist. A proposal is in `docs/research/11-claude-setup.md`, section 5.

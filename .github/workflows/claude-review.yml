@@ -1,0 +1,48 @@
+name: Claude review
+run-name: "${{ inputs.pr && format('Claude review of #{0}', inputs.pr) || 'Claude review: the ones without an answer' }}"
+
+# The reviewers live in https://github.com/Simon19921/claude-tools. What is special to this project: .github/claude-review.json, and the
+# skills .claude/skills/my-review-<subject>. Started by claude-review-start.yml. By hand, or again after an answer to a finding:
+#   gh api -X POST repos/{owner}/{repo}/actions/workflows/claude-review.yml/dispatches -f ref=main -f 'inputs[pr]=<number>'
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number
+        required: true
+  schedule:
+    # Once a day only: this repo is private, and each run counts as a minute of the 2,000 free ones a month.
+    - cron: '23 10 * * *'
+
+permissions: {}
+
+concurrency:
+  group: claude-review-${{ inputs.pr || 'again' }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event_name == 'workflow_dispatch'
+    uses: Simon19921/claude-tools/.github/workflows/review.yml@main
+    permissions:
+      actions: read
+      contents: read
+      issues: read
+      pull-requests: write
+      statuses: write
+    with:
+      pr: ${{ inputs.pr }}
+      app_client_id: Iv23lijGfoyo7rSJYjvz # the owner's GitHub app "Second Look Reviewer" (not a secret)
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      REVIEWER_APP_PRIVATE_KEY: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
+
+  again:
+    if: github.event_name == 'schedule'
+    uses: Simon19921/claude-tools/.github/workflows/review-again.yml@main
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: read
+      statuses: read
