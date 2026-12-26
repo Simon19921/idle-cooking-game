@@ -1,6 +1,8 @@
 # Universal Paperclips (Frank Lantz, 2017)
 
-Marks: **[2]** search summary or second-hand, with link. **[G]** my inference or unverified recollection. Nothing here is **[S]**: page reading was blocked by the session's network rules (Wikipedia and the official game site did not resolve), so every sourced fact comes from web search summaries, read 2026-12-25. Check numbers before copying them.
+Marks: **[2]** search summary or second-hand, with link. **[G]** my inference or unverified recollection. Page reading was blocked by the session's network rules (Wikipedia and the official game site did not resolve), so every sourced fact comes from web search summaries, read 2026-12-25. Check numbers before copying them.
+
+**Checked 2026-12-26** (pages read): the US App Store page says $1.99, seller Everybody House Games, "No ads, no in-app purchases", version 1.0 dated 14 November 2017 [S] [appstore](https://apps.apple.com/us/app/universal-paperclips/id1300634274). Wikipedia confirms Frank Lantz, release 9 October 2017, Bennett Foddy's space combat, Hilary Lantz's growth maths, web plus paid mobile versions, and an ending that offers a restart with a bonus to creativity or demand [S] [Wikipedia](https://en.wikipedia.org/wiki/Universal_Paperclips). The fan wiki confirms AutoClippers from $5 and MegaClippers after 75 AutoClippers [S] [auto](https://universalpaperclips.fandom.com/wiki/AutoClippers). Nothing checked was wrong. The other formulas below were not re-checked.
 
 ## The ten things that matter for our game
 1. One button at the start. Every later panel is a reward that appears when you earn it.

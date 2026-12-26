@@ -292,7 +292,7 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 | Checks before merging | Forced by GitHub | Not possible on a free private repository |
 | Away earnings | Limit of 2, 4 or 8 to 12 hours | 4 hours at first, 12 with upgrades |
 
-**Not verified:** most facts about the three games come from search summaries, because their pages could not be opened. Play Eatventure and Steelborn for a few days: that will teach more than another report.
+**Checked 2026-12-26:** the facts about the three games were checked against their store pages and fan wikis (see the notes at the top of research files 01 to 03). A few numbers were wrong (Eatventure's station caps, vault cost and permanent boost price; Steelborn's release date and the source of its gear slots); none changes a recommendation in this plan. Screen layouts, session length and some prices are still unconfirmed: play Eatventure and Steelborn for a few days to see them.
 
 ## 13. Your decisions
 

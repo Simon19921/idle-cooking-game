@@ -56,7 +56,7 @@ Sources disagree by a factor of two or more. Only our own AdMob console will set
 | Idle Cash | $4.99, and $14.99 "Mega" | not stated [2] |
 | Miners Cove | $9.99 bundle | removes pop-ups [2] |
 | Scrap Metal Factory | $29.99 | a reviewer calls it too expensive [2] |
-| Eatventure | no ad-free item found; permanent 2x profit about $5 ([wiki](https://eatventure-games.fandom.com/wiki/Cash)) | [2] |
+| Eatventure | no permanent ad-free item found (checked 2026-12-26); permanent 2x profit $5.39 on the US App Store, $5.00 per the wiki ([wiki](https://eatventure-games.fandom.com/wiki/Cash)) | [S] |
 
 Effect on revenue: no controlled study found. Vendors say a no-ads item is often a player's first purchase [2]. Break-even [G]: at $9 eCPM and 4 ads a day, one player earns $0.036 a day; a $7.99 sale nets $6.79, or about 189 days of that player's ads. So ad-free is clearly profitable even for heavy watchers who would not last six months.
 
