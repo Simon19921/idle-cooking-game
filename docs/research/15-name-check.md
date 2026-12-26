@@ -1,11 +1,27 @@
-# Name check: "Second Helping" and backups
+# Name check: "Second Helping", backups, and the choice "Leftover Lane"
 
 Checked 2026-12-26. Research only, not legal advice: a trademark lawyer should clear the final name before launch. Nothing was registered.
 
 Markers: **[S]** read on the source page, **[2]** from a search result, **[G]** our inference.
 
 ## Short answer
-"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the latter two by a Canadian meal-planner app. The owner also said he does not like the name, so the decision in PLAN.md section 13, row 5, moves to the backups below.
+"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the latter two by a Canadian meal-planner app. The owner also said he does not like the name and chose **Leftover Lane** from the backups on 2026-12-26 (decision in PLAN.md section 13, row 5). The deeper check below found nothing that blocks it.
+
+## Chosen name: Leftover Lane (deeper check, 2026-12-26)
+| Where | Finding |
+|---|---|
+| Google Play | Search "leftover lane": no app or game with that name. Closest are food apps called "Leftovers: Cook What You Have", "Leftovers", "Leftover Chef", plus budget apps named "Leftover" **[S]** |
+| App Store (US) | Search "leftover lane": nothing with that name, only trail and bike apps **[S]** |
+| Web | Only a hiking trail in Colorado and a short literary piece use the phrase; no game on Steam, itch.io or the stores **[2]** |
+| Trademarks, exact "leftover lane" (WIPO, all offices above) | None **[S]** (earlier search). Fuzzy and class searches in WIPO failed with "internal error" on 2026-12-26, so they were done at USPTO instead |
+| USPTO, every mark containing "leftover" (33) | No "Leftover Lane". Closest live marks: **The Leftover Loop** (reg. 99208841 and pending 50004579, class 9, a mobile app for selling surplus food and cutting food waste, Florida); **Leftover Larceny** (97043578, class 28, tabletop games). Others are clothing, food, charity or ended **[S]** |
+| USPTO, every mark containing "leftovers" (9 live) | None in class 9 or 41. One class 28 filing for action figures ("Operation: Leftovers") **[S]** |
+| Domains (Namecheap) | Free: .com ($12.08/yr), .ca ($11.98, needs Canadian presence), .net, .org, .app, .dev, .io, .co, .gg **[S]** |
+| Social handles | Not confirmed: X shows the same page for any handle when signed out, and Instagram and TikTok need a sign-in **[S]** |
+
+Risk read **[G]**: low. The Leftover Loop shares the word "leftover" and class 9, but it is a food marketplace, not a game, and "Lane" differs from "Loop". A lawyer should still look at it before filing. No search covered CIPO, IP Australia or IPOPHL directly; WIPO's copies were used.
+
+Next steps for the owner: register leftoverlane.com (and .ca if wanted), claim the same handle on the main platforms, and consider filing a trademark in class 9 and 41 before the May 31 soft launch.
 
 ## Second Helping
 | Where | Finding |
@@ -38,6 +54,6 @@ Trademark = exact-phrase search in the WIPO Global Brand Database. App/game = we
 Dropped: Remix Kitchen (.com is a $2,985 premium domain), Pantry Loop (the domain result did not load).
 
 ## Unsure or not found
-- Social handles on any platform.
-- Store-by-store searches for the backups, and confusingly similar names (not only exact ones).
+- Social handles on any platform (for Leftover Lane too).
+- Store-by-store and similar-name searches for backups 2 to 10 (done for Leftover Lane only).
 - Whether the UK "second helping" owner would object to a game; their classes do not include software **[G]**.
