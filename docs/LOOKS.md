@@ -4,6 +4,27 @@ Written 2026-12-25. Every look shows the same three screens with the same conten
 
 **Recommendation: start with look 1 and let it turn into look 2.** The game opens as a black and white kitchen ticket. Each station you unlock turns into coloured paper, until the whole kitchen is a small paper theatre. The change of look *is* the reward, the way Universal Paperclips rewards you with new panels. Both looks use the same composition, so it is one set of drawings in two states. If you want a single look from the first second, choose **look 2**.
 
+## Look 2, taken further (2026-12-26)
+
+Made after the owner's notes of 2026-12-25: look 2 with more of a 3D effect, a more animated idle scene but not like look 5, and the change from a plain ticket to colour. The original look 2 below stays as it was, for comparison.
+
+### Deeper and livelier
+![Look 2, deeper](looks/look2-depth.png)
+
+- **Depth:** every paper piece has a visible edge, casts a soft shadow on the layer behind it, and catches light from the top left. A warm stage light falls on the back wall and the floor darkens under the counter.
+- **Motion** ([open the moving version](looks/look2-depth.html)): the back wall drifts slowly against the cooks, so the layers separate. The prep cook chops, the cook rocks while stirring, the pot rattles, the server lifts the plate, a covered plate slides from Cook to Serve, the diners shift on their feet, the Soup card rises and falls, the coin turns, and the Slowest flag flutters.
+- **Not look 5:** the cooks stay paper puppets in a theatre, seen from the front. Nobody walks around a cutaway room, so the motion stays ours.
+- **Cost on a phone:** in the game these shadows would be drawn into the pictures in advance, not computed live.
+
+### From a plain ticket to colour
+![Look 2, from ticket to colour](looks/look2-transition.png)
+
+- The game starts as the same kitchen printed in ink on plain paper, with no colour and no depth.
+- Each station unlocked tears the ticket, and the coloured, raised paper shows underneath. The [moving version](looks/look2-transition.html) sweeps the tear across and back.
+- When the kitchen is complete, the whole screen is the deeper look 2. New rooms in later chapters can start as ink again.
+
+How these were made: [build notes](looks/build/README.md).
+
 ## Comparison
 Scores from 1 to 5, 5 best, judged by the main session from the pictures and [file 06](research/06-art-and-ui.md). Look 1 + 2 is the combination above.
 
