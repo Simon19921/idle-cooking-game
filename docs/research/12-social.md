@@ -26,7 +26,7 @@ Researched 2026-12-24/25. Tags: **[S]** page read, **[2]** search summary only, 
 | Egg, Inc. | Contracts are played in a co-op (even of one); eggs are pooled; a contribution score affects rewards; community groups add their own minimums. [2] [wiki](https://egg-inc.fandom.com/wiki/Contracts/Contract_Score) |
 | Cookie Run: Kingdom | Guild battle gives 18 tickets per round; seasonal trophies reset. [2] [wiki](https://cookierun.wiki/w/Guild_Battle_(Kingdom)) |
 | AFK Arena (idle RPG) | Daily guild boss attempts feed guild and personal rewards; guild levels add member slots. [2] [guild guide](https://theriagames.com/afk-arena/guides/guild) |
-| Eatventure | **No club feature found.** |
+| Eatventure | **Corrected 2026-12-26:** clubs exist. They open at City 7, hold up to 10 members, and members salvage gear for club XP; each of 50 levels rewards everyone (profit up to x2), and levels reset each season. No club war. [S] [eatventuregear](https://www.eatventuregear.com/clubs/) (fan site), see file 01 |
 
 **Why members return** [G]: a daily allowance that expires (3 to 5 actions), a visible shared bar, a fixed weekly end, a chest everyone can reach, a name on a list.
 
@@ -173,7 +173,7 @@ Crashes should come from Android vitals in Play Console or a crash tool, not fro
 
 ## Unsure or not found
 
-- Eatventure clubs: nothing found.
+- Eatventure clubs: found and checked on 2026-12-26 (see file 01, section 8).
 - Exact current Clash Royale matchmaking, Clash of Clans war sizes and timing, Egg, Inc. co-op size limits and kick rules: not confirmed.
 - Official pages not opened (blocked in this session): support.google.com, developers.google.com, supercell.com, support.supercell.com, support.clashroyale.com, egg-inc.fandom.com, supabase.com. Recheck Google Play policies, Supabase limits and prices before deciding.
 - Which laws apply depends on where the publisher is and which countries the game is offered in. A lawyer should check before free-text chat, especially the DSA representative, UK assessment and children's rules.
