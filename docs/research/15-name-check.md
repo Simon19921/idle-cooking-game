@@ -5,7 +5,7 @@ Checked 2026-12-26. Research only, not legal advice: a trademark lawyer should c
 Markers: **[S]** read on the source page, **[2]** from a search result, **[G]** our inference.
 
 ## Short answer
-"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the latter two by a Canadian meal-planner app. The owner also said he does not like the name and chose **Leftover Lane** from the backups on 2026-12-26 (decision in PLAN.md section 13, row 5). The deeper check below found nothing that blocks it.
+"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the latter two by a Canadian meal-planner app. The owner did not like that name and chose **Leftover Lane** from the backups on 2026-12-26 (decision in PLAN.md section 13, row 5). The deeper check below found nothing that blocks it.
 
 ## Chosen name: Leftover Lane (deeper check, 2026-12-26)
 | Where | Finding |
