@@ -1,6 +1,6 @@
 # Shared scene for every look
 
-Six looks draw the **same three phone screens with the same content**, so they can be compared. Working title of the game: **Second Helping** (not checked for availability).
+Six looks draw the **same three phone screens with the same content**, so they can be compared. Name of the game: **Leftover Lane**, chosen 2026-12-26. The drawings were made under the working title Second Helping.
 
 Each look has its own way of moving through the menus: that is part of the look.
 

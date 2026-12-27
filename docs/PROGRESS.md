@@ -16,6 +16,7 @@
 | 12 | Guilds, chat, servers, feedback | Sonnet | `research/12-social.md` | done, reviewed |
 | 13 | Google's rules, checked on official pages | Sonnet | `research/13-verified-google.md` | done, reviewed |
 | 14 | Technology and prices, checked on official pages | Sonnet | `research/14-verified-tech.md` | done, reviewed |
+| 15 | Name check, and the chosen name Leftover Lane | Opus | `research/15-name-check.md` | done |
 
 Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 
@@ -29,4 +30,4 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
-**Next:** the owner makes the five decisions in [section 13 of the plan](PLAN.md#13-your-decisions). Then this session ends and a new one starts the January trial.
+**Next:** the owner has chosen the game (idea 1), the name (Leftover Lane, 2026-12-26) and the look (look 2 deeper, from ink ticket to colour, 2026-12-27). Two decisions remain in [section 13 of the plan](PLAN.md#13-your-decisions): weekly hours and the Google account. The steps to secure the name (web address, handles, trademark) are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26). Then this session ends and a new one starts the January trial.

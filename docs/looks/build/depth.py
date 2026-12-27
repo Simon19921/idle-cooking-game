@@ -48,7 +48,7 @@ css = '''
 .flutter{animation:flutter 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}@keyframes flutter{50%{transform:rotate(1.4deg)}}
 '''
 s = s.replace('@media (prefers-reduced-motion', css + '@media (prefers-reduced-motion', 1)
-s = s.replace('<title>Second Helping: Look 2: Paper cut-out kitchen</title>', '<title>Second Helping: Look 2, deeper</title>')
+s = s.replace('<title>Leftover Lane: Look 2: Paper cut-out kitchen</title>', '<title>Leftover Lane: Look 2, deeper</title>')
 s = s.replace('<h1>Look 2: Paper cut-out kitchen</h1>', '<h1>Look 2, deeper: a paper theatre with depth and more life</h1>')
 
 def wrap(parent, child, cls):

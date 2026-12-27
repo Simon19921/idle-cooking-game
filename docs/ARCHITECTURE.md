@@ -3,7 +3,7 @@
 **Status: draft for the owner's review. Nothing here is built, and nothing gets built until the owner approves it.**
 Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [work-orders/](work-orders/README.md).
 
-**In one paragraph:** the system has two halves. The **game** (Second Helping) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
+**In one paragraph:** the system has two halves. The **game** (Leftover Lane) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
 
 ## Contents
 1. [Reading the request: what "business" means here](#1-reading-the-request)
@@ -32,7 +32,7 @@ Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toront
 
 The request asks for a system that can "support multiple businesses independently". No document in this repository names other businesses, so this draft assumes:
 
-- **A business** is one product with its own money, accounts and players: Second Helping now; the kitchen app and a next game possibly later.
+- **A business** is one product with its own money, accounts and players: Leftover Lane now; the kitchen app and a next game possibly later.
 - **"Independently"** means one business's failure, spending or data never touches another's. Each has its own repository, store account (or app), service projects, secrets, budget and ledger.
 - **"Reusable"** means the back office (policy format, queue, ledger, checks, agent instructions) lives once, in the shared tools repository, and each business uses a pinned version of it.
 - The business objectives for the game are those of the plan: learn cheaply whether players come back (gates 1 and 2), at almost no running cost, then grow only if the numbers say so.
@@ -56,7 +56,7 @@ If the owner meant something else (for example several games sharing one back en
 │        │     Checks (tests, simulation, save guard, data schema, build) ─────────┘       │
 └────────┼─────────────────┼────────────────────────────────────────────────────────────────┘
          │                 ▼
-┌────────┴──────────── THE GAME (Second Helping) ──────────────────────────────────────────┐
+┌────────┴──────────── THE GAME (Leftover Lane) ───────────────────────────────────────────┐
 │ rules ◄── data      save        app (menus, scene)        services (interfaces + fakes)   │
 │ (pure)    (tables)  (format,    android shell              ads · purchases · statistics  │
 │                      migrations)                           crashes · remote settings     │
@@ -206,7 +206,7 @@ Every kind of action has a level. Levels live in the policy file, so the owner r
 One file per business, `ops/policy.yaml`, read by every session and every script. Example with the proposed starting values:
 
 ```yaml
-business: second-helping
+business: leftover-lane
 budgets:                    # per calendar month; "ask" = stop and ask past this
   money_usd:        { ask: 0,   hard: 50 }     # any spending at all is asked
   ad_tests_usd:     { ask: 0,   hard: 300 }    # plan section 8, only after launch
@@ -386,14 +386,14 @@ Proposed by this architecture; each becomes final when the owner approves it.
 3. The owner accepts the level table of section 7 as the start, with everything that spends money asked first.
 4. Monthly money budget of $0 to start (every spending asked), $50 hard limit before launch.
 5. The tools repository stays the home of the shared kit. It is **public**, so the kit holds no business names, secrets or private facts.
-6. The plan's dates and the five open decisions of the plan's section 13 still stand; this architecture doesn't decide them.
+6. The plan's dates and the two open decisions of the plan's section 13 (weekly hours, Google account) still stand; this architecture doesn't decide them.
 7. Two Claude sessions at most at once, given the usage limit seen on 2026-12-25.
 
 ## 19. Dependencies
 
 | Depends on | For | Status |
 |---|---|---|
-| The owner's five decisions (plan section 13) | Game, look, name, account type | Open |
+| The owner's five decisions (plan section 13) | Game, look, name, hours, account type | Game, name and look answered (2026-12-25 to 2026-12-27); hours and Google account open |
 | Google Play account ($25, identity check) | Test purchases, internal track | Not created |
 | AdMob, RevenueCat, Firebase accounts | Ads, purchases, crashes, statistics | Not created; not needed before WO-11 |
 | Signing key and Play service account | Automatic uploads | Owner, at WO-10 |
