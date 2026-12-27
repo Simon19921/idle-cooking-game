@@ -12,14 +12,14 @@ on:
         description: Pull request number
         required: true
   schedule:
-    # Once a day only: this repo is private, and each run counts as a minute of the 2,000 free ones a month.
-    - cron: '23 10 * * *'
+    # Every hour: asks again for reviews left without an answer (a usage limit, a lost run). The repo is public, so its minutes are free.
+    - cron: '17 * * * *'
 
 permissions: {}
 
 concurrency:
   group: claude-review-${{ inputs.pr || 'again' }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }} # the hourly one waits for its answers
 
 jobs:
   review:
