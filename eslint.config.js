@@ -13,8 +13,8 @@ const boundaries = globSync('{packages,apps}/*/package.json', { cwd: import.meta
   const short = name.replace('@leftover-lane/', '');
   const allowed = Object.keys(dependencies).map((d) => d.replaceAll('.', '\\.')).join('|') || '(?!)';
   return {
-    files: [`${dirname(file).replaceAll('\\', '/')}/src/**/*.ts`],
-    ignores: ['**/*.test.ts'],
+    files: [`${dirname(file).replaceAll('\\', '/')}/src/**/*.{ts,tsx,mts,cts}`],
+    ignores: ['**/*.test.{ts,tsx,mts,cts}'],
     rules: {
       'no-restricted-imports': ['error', { patterns: [{
         // A pure package uses nothing else at all; the others may use outside libraries.
@@ -30,8 +30,8 @@ export default defineConfig(
   tseslint.configs.recommended,
   {
     // Pure packages: no date, timer, randomness, input or output. Tested in tools/src/purity.test.ts.
-    files: pure.map((p) => `packages/${p}/src/**/*.ts`),
-    ignores: ['**/*.test.ts'],
+    files: pure.map((p) => `packages/${p}/src/**/*.{ts,tsx,mts,cts}`),
+    ignores: ['**/*.test.{ts,tsx,mts,cts}'],
     linterOptions: { noInlineConfig: true }, // a comment can't switch these rules off
     rules: {
       'no-restricted-globals': ['error', ...refused([

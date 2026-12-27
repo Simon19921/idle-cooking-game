@@ -27,6 +27,10 @@ test.each([
   expect(await errors(code)).toBeGreaterThan(0);
 });
 
+test.each(['tsx', 'mts', 'cts'])('a .%s file is held to the same', async (ending) => {
+  expect(await errors('export const a = Date.now();', `packages/rules/src/example.${ending}`)).toBe(1);
+});
+
 test('num and data are held to the same', async () => {
   expect(await errors('export const a = Date.now();', 'packages/num/src/example.ts')).toBe(1);
   expect(await errors('export const a = Date.now();', 'packages/data/src/example.ts')).toBe(1);

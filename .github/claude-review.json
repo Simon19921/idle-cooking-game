@@ -5,7 +5,7 @@
   "new_files": ["security"],
   "reviewers": [
     { "key": "saved-data" },
-    { "key": "balance", "title": "Balance and pace of the game", "files": "^balance/|(^|/)(data|economy|balance)/|^docs/GAME-DESIGN\\.md$", "words": "cost|price|reward|income|multiplier|prestige|offline" },
+    { "key": "balance", "title": "Balance and pace of the game", "files": "^balance/|(^|/)(data|economy|balance)/|^packages/(num|rules|bot)/|^docs/GAME-DESIGN\\.md$", "words": "cost|price|reward|income|multiplier|prestige|offline" },
     { "key": "security", "words": "purchase|billing|receipt|entitlement|rewarded|token|secret|password|api.?key|innerHTML|\\beval\\(" },
     { "key": "screens", "main_only": true },
     { "key": "tests", "main_only": true },

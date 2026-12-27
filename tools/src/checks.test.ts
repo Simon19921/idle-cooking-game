@@ -18,6 +18,8 @@ test.each<[string, (d: ReturnType<typeof balance>) => void]>([
   ['a number written as text', (d) => (d.stations[1].income = '3')],
   ['the same station twice', (d) => (d.stations[1].id = 'toast')],
   ['milestones out of order', (d) => (d.milestones = [10, 5])],
+  ['a waste meter under x1', (d) => (d.wasteMeter.passive = 0.5)],
+  ['a waste meter past its maximum', (d) => (d.wasteMeter.engaged = 3)],
   ['no stars', (d) => delete d.stars],
 ])('%s is refused', (_, spoil) => {
   const d = balance();

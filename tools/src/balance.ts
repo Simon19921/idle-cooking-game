@@ -37,5 +37,11 @@ export function balanceProblems(data: unknown): string[] {
     if (!isRow(g)) problems.push(`${group} is missing`);
     else for (const k of keys) above(g, k, 0, group);
   }
+  // The design: the meter never goes under x1 and stops at its maximum.
+  const w = data.wasteMeter;
+  if (isRow(w)) {
+    const steps = [1, w.passive, w.engaged, w.max];
+    if (steps.every((v) => typeof v === 'number') && steps.some((v, i) => i > 0 && v < (steps[i - 1] ?? v))) problems.push('wasteMeter must go up: 1, passive, engaged, max');
+  }
   return problems;
 }

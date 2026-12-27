@@ -95,7 +95,7 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 
 ## WO-07 · Saves
 **Deliverables:** `save` with format version 1, checksum, atomic write through `Storage`, last 3 copies, migration chain, export and import code, sample save fixtures.
-**Acceptance:** a write cut halfway (fake storage) leaves a good copy; a corrupt newest copy falls back to the previous one; a newer unknown version is not overwritten; unknown fields survive a round trip; every fixture opens.
+**Acceptance:** a write cut halfway (fake storage) leaves a good copy; a corrupt newest copy falls back to the previous one; a newer unknown version is not overwritten; unknown fields survive a round trip; every fixture opens; the check fails when the format number `save` writes is missing from `released-formats.json` in a build meant for testers.
 **Review:** the risk reviewer reads the diff.
 
 ## WO-08 · Robot player in the checks
