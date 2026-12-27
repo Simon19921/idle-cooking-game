@@ -1,6 +1,6 @@
 # Master architecture (Work Order 00)
 
-**Status: draft for the owner's review. Nothing here is built, and nothing gets built until the owner approves it.**
+**Status: approved by the owner on 2026-12-27, with the work orders.** The phone test (WO-04) comes before the back office (WO-03). Weekly hours and the Google account type are still open.
 Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [work-orders/](work-orders/README.md).
 
 **In one paragraph:** the system has two halves. The **game** (Leftover Lane) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.

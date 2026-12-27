@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Leftover Trial</string>
+    <string name="title_activity_main">Leftover Trial</string>
+    <string name="package_name">com.leftoverlane.trial</string>
+    <string name="custom_url_scheme">com.leftoverlane.trial</string>
+</resources>

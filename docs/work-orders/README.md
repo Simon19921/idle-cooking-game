@@ -1,6 +1,6 @@
 # Work orders
 
-**Status: draft for the owner's review, with [the architecture](../ARCHITECTURE.md). None is approved yet.**
+**Status: approved by the owner on 2026-12-27, with [the architecture](../ARCHITECTURE.md).** Order changed the same day: **WO-04 (phone test) comes first, before WO-03 (back office)**, because it can change the engine. Its speed test needs neither the project skeleton nor a Play account; the test purchase waits for the account.
 
 Each order is done on its own branch, one at a time unless marked "can run beside". An order is done only when every acceptance check passes **in a script or on the owner's phone**, the outside state was read back, and the handover note is updated. Sizes: S = one session, M = two or three, L = more. "Owner" lists what only the owner can do.
 
