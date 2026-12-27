@@ -1,17 +1,17 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after WO-03 was built.
+Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after WO-03.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
 - The project is set up: empty packages, one check command, a page that only says it starts.
-- [The back office](../ops/README.md) exists: policy, queue, ledger, report. Its policy is not approved yet, so every action is asked first.
+- [The back office](../ops/README.md) exists: policy, queue, ledger, report. The owner approved its levels and budgets.
 
 ## Next
-1. When the owner says yes to the levels and budgets: put the date in `ops/policy.yaml`, write the decision in [the decisions](DECISIONS.md) (A-07, assumptions 3 and 4), then move WO-03 to verifying and done.
-2. **WO-05, large numbers and data tables**, then WO-06, the rules of the game.
+1. **WO-05, large numbers and data tables**, then WO-06, the rules of the game.
 
 ## Waits for the owner
+- Nothing blocks the next order.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Later: create the personal Google Play account. The test purchase needs it (rest of WO-04).
 - Before anything is sold: look again at the public address a personal Google account shows (plan section 13, K-ACC-09).

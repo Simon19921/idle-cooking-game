@@ -6,9 +6,7 @@ What must exist for Claude to do almost everything alone, from section 15 of [th
 - [x] The policy file, the queue, the ledger and the report
 - [x] The handover note, and the rule that restarts work after a usage limit
 - [x] The reviews of pull requests
-
-## Now
-- [ ] Say yes to the starting levels and budgets in [the policy](policy.yaml), or say what to change
+- [x] Your yes to the starting levels and budgets in [the policy](policy.yaml), on 2026-12-27
 
 ## Before the first Android build (WO-10)
 - [ ] Create a personal [Google Play developer account](https://play.google.com/console/signup). It costs $25 once (K-ACC-01) and checks your identity. Read first what it shows in public (K-ACC-08, K-ACC-09)

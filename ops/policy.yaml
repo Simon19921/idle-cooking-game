@@ -1,7 +1,7 @@
 # What Claude may do and spend for this business. Every session and every script reads it; `npm run check` refuses a mistake in it.
 # Only the owner changes a value here. The keys are explained in tools/kit/README.md.
 business: leftover-lane
-approved: false # becomes the date of the owner's yes; until then every action is asked first
+approved: 2026-12-27 # the owner's yes; with false instead, every action is asked first
 
 budgets: # for each calendar month (UTC): asked past "ask", never past "hard"
   money_usd: { ask: 0, hard: 50 } # any spending at all is asked
