@@ -5,7 +5,7 @@ Checked 2026-12-26. Research only, not legal advice: a trademark lawyer should c
 Markers: **[S]** read on the source page, **[2]** from a search result, **[G]** our inference.
 
 ## Short answer
-"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the latter two by a Canadian meal-planner app. The owner did not like that name and chose **Leftover Lane** from the backups on 2026-12-26 (decision in PLAN.md section 13, row 5). The deeper check below found nothing that blocks it.
+"Second Helping" is usable for a game by trademarks, but weak as a brand: the App Store name, secondhelping.com and secondhelping.ca are taken, the App Store name and .ca by a Canadian meal-planner app. The owner did not like that name and chose **Leftover Lane** from the backups on 2026-12-26 (decision in PLAN.md section 13, row 5). The deeper check below found nothing that blocks it.
 
 ## Chosen name: Leftover Lane (deeper check, 2026-12-26)
 | Where | Finding |
@@ -21,7 +21,23 @@ Markers: **[S]** read on the source page, **[2]** from a search result, **[G]** 
 
 Risk read **[G]**: low. The Leftover Loop shares the word "leftover" and class 9, but it is a food marketplace, not a game, and "Lane" differs from "Loop". A lawyer should still look at it before filing. No search covered CIPO, IP Australia or IPOPHL directly; WIPO's copies were used.
 
-Next steps for the owner: register leftoverlane.com (and .ca if wanted), claim the same handle on the main platforms, and consider filing a trademark in class 9 and 41 before the May 31 soft launch.
+Next steps for the owner, before the May 31 soft launch (nothing here is done yet):
+1. Register the web address at [Namecheap](https://www.namecheap.com/), the registrar used for the check above. Search for:
+
+   ```
+   leftoverlane.com
+   ```
+2. If wanted, register the Canadian address there too (it needs a Canadian presence):
+
+   ```
+   leftoverlane.ca
+   ```
+3. Claim the same handle on [X](https://x.com/), [Instagram](https://www.instagram.com/) and [TikTok](https://www.tiktok.com/). It could not be checked without signing in, so it may be taken:
+
+   ```
+   leftoverlane
+   ```
+4. After a trademark lawyer has looked at the name, consider filing it in classes 9 and 41 at the [Canadian trademark office](https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en) or the [US one](https://www.uspto.gov/trademarks).
 
 ## Second Helping
 | Where | Finding |

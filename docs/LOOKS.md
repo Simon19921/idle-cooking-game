@@ -28,7 +28,7 @@ Made after the owner's notes of 2026-12-25: look 2 with more of a 3D effect, a m
 How these were made: [build notes](looks/build/README.md).
 
 ## Comparison
-Scores from 1 to 5, 5 best, judged by the main session from the pictures and [file 06](research/06-art-and-ui.md). Look 1 + 2 is the combination above.
+Scores from 1 to 5, 5 best, judged by the main session from the pictures and [file 06](research/06-art-and-ui.md). Look 1 + 2 is the combination recommended on 2026-12-25; the owner's choice of 2026-12-27 is look 2 deeper with the ink start, scored before it existed.
 
 | Look | Beauty in the store | Original | Easy to extend | Smooth on cheap phones | Clear on a small screen | Total /25 |
 |---|---|---|---|---|---|---|
@@ -114,4 +114,4 @@ Scores from 1 to 5, 5 best, judged by the main session from the pictures and [fi
 - In look 1 the station lines are thinner than the 48 px rule, and in look 6 a cook's hat hides the word "Cook". Both are to be corrected when built.
 - Contrast was judged by eye, not measured. Fonts will be chosen and packed with the game.
 - Look 6's lettering has no French accents yet.
-- The January trial on a real phone decides. If look 1 + 2 is not smooth or not charming there, look 3 is the fallback.
+- The January trial on a real phone decides. If the chosen look is not smooth or not charming there, the owner is asked what to do; look 3 is the suggestion to put to them (written 2026-12-25 for look 1 + 2).
