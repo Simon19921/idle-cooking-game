@@ -30,4 +30,10 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
-**Next:** the owner has chosen the game (idea 1), the name (Leftover Lane, 2026-12-26) and the look (look 2 deeper, from ink ticket to colour, 2026-12-27). Two decisions remain in [section 13 of the plan](PLAN.md#13-your-decisions): weekly hours and the Google account. The steps to secure the name (web address, handles, trademark) are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26). Then this session ends and a new one starts the January trial.
+**Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](work-orders/README.md), with the phone test before the back office.
+
+**Phone test (WO-04): passed on the owner's Pixel 9a (2026-12-27).** The engine stays PixiJS + Capacitor; no cheap phone was tested, by the owner's choice ([results and what remains open](DECISIONS.md)). The throwaway app is not in `main`; its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial).
+
+**Next:** the first decisions and the project skeleton (WO-01, WO-02), then the rules of the game.
+
+**Waits for the owner:** creating the personal Google Play account, needed only for the test purchase. All five choices of [section 13 of the plan](PLAN.md#13-your-decisions) are answered. The steps to secure the name are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26).

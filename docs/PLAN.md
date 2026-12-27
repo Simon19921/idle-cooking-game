@@ -300,6 +300,6 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 |---|---|---|---|
 | 1 | Which game | Idea 1, first called Second Helping | **Idea 1** (2026-12-25) |
 | 2 | Which look | Look 1 that turns into look 2: a kitchen ticket that becomes a paper theatre ([the six looks](LOOKS.md)) | **Look 2, deeper, starting as a plain ink ticket that turns to colour station by station** (2026-12-27, [the two versions](LOOKS.md#look-2-taken-further-2026-12-26)) |
-| 3 | Hours you have each week | The dates assume 5 to 8 | open |
-| 4 | Google account: personal or organization | Decide before creating it, because of the public address | open |
+| 3 | Hours you have each week | The dates assume 5 to 8 | **8 hours**, with Claude doing most of the coding (2026-12-27) |
+| 4 | Google account: personal or organization | Decide before creating it, because of the public address | **Personal** (2026-12-27), not created yet. Look at the public address again before anything is sold |
 | 5 | Name | Check that it is free before any public page | **Leftover Lane** (2026-12-26, [name check](research/15-name-check.md)); a trademark lawyer should still clear it before launch |

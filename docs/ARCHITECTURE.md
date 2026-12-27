@@ -1,6 +1,6 @@
 # Master architecture (Work Order 00)
 
-**Status: draft for the owner's review. Nothing here is built, and nothing gets built until the owner approves it.**
+**Status: approved by the owner on 2026-12-27, with the work orders.** The phone test (WO-04) comes before the back office (WO-03).
 Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [work-orders/](work-orders/README.md).
 
 **In one paragraph:** the system has two halves. The **game** (Leftover Lane) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
@@ -386,14 +386,14 @@ Proposed by this architecture; each becomes final when the owner approves it.
 3. The owner accepts the level table of section 7 as the start, with everything that spends money asked first.
 4. Monthly money budget of $0 to start (every spending asked), $50 hard limit before launch.
 5. The tools repository stays the home of the shared kit. It is **public**, so the kit holds no business names, secrets or private facts.
-6. The plan's dates and the two open decisions of the plan's section 13 (weekly hours, Google account) still stand; this architecture doesn't decide them.
+6. The plan's dates still stand (weekly hours and Google account answered on 2026-12-27, plan section 13).
 7. Two Claude sessions at most at once, given the usage limit seen on 2026-12-25.
 
 ## 19. Dependencies
 
 | Depends on | For | Status |
 |---|---|---|
-| The owner's five decisions (plan section 13) | Game, look, name, hours, account type | Game, name and look answered (2026-12-25 to 2026-12-27); hours and Google account open |
+| The owner's five decisions (plan section 13) | Game, look, name, hours, account type | All five answered (2026-12-25 to 2026-12-27) |
 | Google Play account ($25, identity check) | Test purchases, internal track | Not created |
 | AdMob, RevenueCat, Firebase accounts | Ads, purchases, crashes, statistics | Not created; not needed before WO-11 |
 | Signing key and Play service account | Automatic uploads | Owner, at WO-10 |

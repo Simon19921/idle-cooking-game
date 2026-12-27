@@ -1,6 +1,6 @@
 # Work orders
 
-**Status: draft for the owner's review, with [the architecture](../ARCHITECTURE.md). None is approved yet.**
+**Status: approved by the owner on 2026-12-27, with [the architecture](../ARCHITECTURE.md).** Order changed the same day: **WO-04 (phone test) comes first, before WO-03 (back office)**, because it can change the engine. Its speed test needs neither the project skeleton nor a Play account; the test purchase waits for the account.
 
 Each order is done on its own branch, one at a time unless marked "can run beside". An order is done only when every acceptance check passes **in a script or on the owner's phone**, the outside state was read back, and the handover note is updated. Sizes: S = one session, M = two or three, L = more. "Owner" lists what only the owner can do.
 
@@ -79,6 +79,7 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 - At least 50 images a second on both phones, start in under 3 seconds, ad and purchase complete. Otherwise the decision is "Godot", and WO-05 onward are re-planned.
 - The throwaway code is not merged into `main`.
 **Owner:** run it on both phones; create the Play account if the test purchase needs it.
+**Result (2026-12-27):** passed on the owner's Pixel 9a; the owner waived the cheap phone; test purchase still to do ([details](../DECISIONS.md)).
 
 ## WO-05 · Large numbers and data tables
 **Deliverables:** `num` wrapping break_eternity.js; `data` with schemas for stations, steps, cards, events, strings (English and French); `balance/stations.json` moved in.
