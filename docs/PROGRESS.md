@@ -1,4 +1,16 @@
-# Planning progress
+# Progress
+
+What is done. What comes next, and what waits for the owner, is in [the handover note](HANDOFF.md).
+
+## Work orders
+
+| Order | State |
+|---|---|
+| [WO-01, knowledge base and first decisions](work-orders/README.md#wo-01--knowledge-base-and-first-decisions) | done 2026-12-27 |
+| [WO-02, skeleton and checks](work-orders/README.md#wo-02--repository-skeleton-and-checks) | done 2026-12-27 |
+| [WO-04, phone test](DECISIONS.md) | passed 2026-12-27 on the owner's Pixel 9a; the test purchase is still to do. The throwaway app is not in `main`: its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial) |
+
+## Research
 
 | # | Research | Model | File | State |
 |---|---|---|---|---|
@@ -18,7 +30,7 @@
 | 14 | Technology and prices, checked on official pages | Sonnet | `research/14-verified-tech.md` | done, reviewed |
 | 15 | Name check, and the chosen name Leftover Lane | Opus | `research/15-name-check.md` | done |
 
-Where files 13 and 14 differ from an earlier one, 13 and 14 win.
+Where files 13 and 14 differ from an earlier one, 13 and 14 win. Their verified facts now live in [knowledge](../knowledge/README.md), which wins over all of them.
 
 ## The plan
 
@@ -31,9 +43,3 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
 **Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](work-orders/README.md), with the phone test before the back office.
-
-**Phone test (WO-04): passed on the owner's Pixel 9a (2026-12-27).** The engine stays PixiJS + Capacitor; no cheap phone was tested, by the owner's choice ([results and what remains open](DECISIONS.md)). The throwaway app is not in `main`; its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial).
-
-**Next:** the first decisions and the project skeleton (WO-01, WO-02), then the rules of the game.
-
-**Waits for the owner:** creating the personal Google Play account, needed only for the test purchase. All five choices of [section 13 of the plan](PLAN.md#13-your-decisions) are answered. The steps to secure the name are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26).

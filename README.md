@@ -1,8 +1,26 @@
 # Leftover Lane
 
-An idle cooking game for Android (name chosen 2026-12-26), somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. It is in the **planning phase**: there is no code yet.
+An idle cooking game for Android (name chosen 2026-12-26), somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. The project is set up and its checks run; there is **nothing to play yet**.
 
-**Read in this order**
+## Install and run
+You need [Node.js](https://nodejs.org/en/download) 24 or newer.
+1. Get the code: `git clone https://github.com/Simon19921/idle-cooking-game.git`
+2. Go into its folder: `cd idle-cooking-game`
+3. Install: `npm install`
+4. Run every check: `npm run check`
+5. Open the game in a browser: `npm start`, then the address it shows
+
+## What is where
+| Folder | Holds |
+|---|---|
+| `packages/` | The game's parts: numbers, data, rules, saves, services, robot player (empty for now) |
+| `apps/game/` | The game's screens (one line of text for now) |
+| `tools/` | The checks |
+| `knowledge/` | [Verified facts](knowledge/README.md) |
+| `balance/` | First numbers and pacing simulation: `node balance/sim.mjs` |
+| `docs/` | Everything below |
+
+## Read in this order
 1. [The full plan](docs/PLAN.md): dates, costs, release, online, and the decisions that wait for you
 2. [Twelve game ideas](docs/GAME-IDEAS.md)
 3. [The recommended game in depth](docs/GAME-DESIGN.md)
@@ -10,6 +28,6 @@ An idle cooking game for Android (name chosen 2026-12-26), somewhere between **E
 
 **Behind it**
 - [What was asked](docs/BRIEF.md)
-- [Where the planning stands](docs/PROGRESS.md)
+- [Where things stand](docs/HANDOFF.md), [what is done](docs/PROGRESS.md) and [the decisions](docs/DECISIONS.md)
+- [The architecture](docs/ARCHITECTURE.md) and [the work orders](docs/work-orders/README.md)
 - [Research notes](docs/research/)
-- [Pacing simulation](balance/): run `node balance/sim.mjs`

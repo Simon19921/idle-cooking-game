@@ -364,7 +364,7 @@ This answers the three questions of 2026-12-25 that the earlier session could no
 
 ## 17. Decisions
 
-Proposed by this architecture; each becomes final when the owner approves it.
+All approved by the owner on 2026-12-27 ([the decisions](DECISIONS.md)).
 
 | # | Decision | Why | Would change if |
 |---|---|---|---|
