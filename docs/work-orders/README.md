@@ -79,6 +79,7 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 - At least 50 images a second on both phones, start in under 3 seconds, ad and purchase complete. Otherwise the decision is "Godot", and WO-05 onward are re-planned.
 - The throwaway code is not merged into `main`.
 **Owner:** run it on both phones; create the Play account if the test purchase needs it.
+**Result (2026-12-27):** passed on the owner's Pixel 9a; the owner waived the cheap phone; test purchase still to do ([details](../DECISIONS.md)).
 
 ## WO-05 · Large numbers and data tables
 **Deliverables:** `num` wrapping break_eternity.js; `data` with schemas for stations, steps, cards, events, strings (English and French); `balance/stations.json` moved in.
