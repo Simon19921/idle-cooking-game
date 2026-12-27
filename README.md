@@ -15,7 +15,8 @@ You need [Node.js](https://nodejs.org/en/download) 24 or newer.
 |---|---|
 | `packages/` | The game's parts: numbers, data, rules, saves, services, robot player (empty for now) |
 | `apps/game/` | The game's screens (one line of text for now) |
-| `tools/` | The checks |
+| `tools/` | The checks, and the [back-office kit](tools/kit/README.md) |
+| `ops/` | [The back office](ops/README.md): policy, work orders, ledger, reports |
 | `knowledge/` | [Verified facts](knowledge/README.md) |
 | `balance/` | First numbers and pacing simulation: `node balance/sim.mjs` |
 | `docs/` | Everything below |
@@ -29,5 +30,5 @@ You need [Node.js](https://nodejs.org/en/download) 24 or newer.
 **Behind it**
 - [What was asked](docs/BRIEF.md)
 - [Where things stand](docs/HANDOFF.md), [what is done](docs/PROGRESS.md) and [the decisions](docs/DECISIONS.md)
-- [The architecture](docs/ARCHITECTURE.md) and [the work orders](docs/work-orders/README.md)
+- [The architecture](docs/ARCHITECTURE.md) and [the work orders](ops/work-orders/)
 - [Research notes](docs/research/)

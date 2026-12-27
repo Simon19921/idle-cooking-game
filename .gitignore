@@ -2,9 +2,11 @@ node_modules/
 /packages/*/build/
 /apps/*/build/
 /tools/build/
+/tools/kit/build/
 /apps/*/dist/
 *.log
 .env*
 *.jks
 *.keystore
 *.tsbuildinfo
+/ops/*.lock

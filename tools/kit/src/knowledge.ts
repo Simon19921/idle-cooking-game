@@ -1,14 +1,12 @@
 // The verified facts of knowledge/: reading and checking their tables. The format is explained in knowledge/README.md.
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root } from './files.ts';
+import { isDate } from './files.ts';
 
 const COLUMNS = ['id', 'fact', 'status', 'source', 'read', 'recheck_by', 'kept by'] as const;
 const STATUSES = ['verified', 'second-hand', 'guess', 'owner decision'];
 
 export type Fact = { file: string; line: number } & Record<(typeof COLUMNS)[number], string>;
-
-const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(`${s}T00:00:00Z`).toJSON()?.slice(0, 10) === s;
 
 export function readFacts(files: Record<string, string>): { facts: Fact[]; problems: string[] } {
   const facts: Fact[] = [];
@@ -61,8 +59,10 @@ export function readFacts(files: Record<string, string>): { facts: Fact[]; probl
 export const staleFacts = (facts: Fact[], today: string) =>
   facts.filter((f) => f.recheck_by < today).sort((a, b) => a.recheck_by.localeCompare(b.recheck_by));
 
-export function loadFacts() {
-  const dir = join(root, 'knowledge');
+/** The facts of one workspace. A business that has no knowledge folder yet has no facts, which is fine. */
+export function loadFacts(workspace: string): { facts: Fact[]; problems: string[] } {
+  const dir = join(workspace, 'knowledge');
+  if (!existsSync(dir)) return { facts: [], problems: [] };
   const names = readdirSync(dir).filter((n) => n.endsWith('.md') && n !== 'README.md').sort();
   return readFacts(Object.fromEntries(names.map((n) => [`knowledge/${n}`, readFileSync(join(dir, n), 'utf8')])));
 }

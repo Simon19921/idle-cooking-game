@@ -1,0 +1,50 @@
+# What Claude may do and spend for this business. Every session and every script reads it; `npm run check` refuses a mistake in it.
+# Only the owner changes a value here. The keys are explained in tools/kit/README.md.
+business: leftover-lane
+approved: false # becomes the date of the owner's yes; until then every action is asked first
+
+budgets: # for each calendar month (UTC): asked past "ask", never past "hard"
+  money_usd: { ask: 0, hard: 50 } # any spending at all is asked
+  ad_tests_usd: { ask: 0, hard: 300 } # only after launch (plan, section 8)
+  github_minutes: { ask: 1200, hard: 1800 } # free while the repository is public: this only catches runaway jobs
+  claude_sessions: { parallel_max: 2, subagents_max: 4 }
+  review_runs: { per_pr_max: 2 }
+
+limits:
+  work_order_attempts: 3 # then the order fails and the owner is told
+  job_attempts: 3 # the same for one outside action
+  feedback_issues_per_hour: 50 # applied by WO-16
+  remote_settings_changes_per_day: 3 # applied by WO-12
+
+models: # a role, not a model, is what instructions name
+  planner: opus
+  builder: sonnet
+  reviewer: opus # only for saves, purchases, signing
+
+autonomy: # A0 only the owner, A1 asked each time, A2 done and reported, A3 done
+  pay: A0
+  create_account: A0
+  accept_terms: A0
+  sign: A0
+  legal_and_tax: A0
+  delete_customer_data: A0
+  delete_store_listing: A0
+  production_release: A0
+  start_work_order: A1
+  merge_main: A1
+  outside_testers_build: A1
+  public_post: A1
+  ad_test: A1
+  price_change: A1
+  remote_settings_prod: A1
+  internal_build: A2
+  feedback_triage: A2
+  knowledge_update: A2
+  remote_settings_test: A2
+  draft_pull_request: A3
+  branch: A3
+  run_checks: A3
+  report: A3
+  handover_note: A3
+
+paused: [] # such as [feedback_triage]: skipped, and the report says so
