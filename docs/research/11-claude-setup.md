@@ -6,7 +6,7 @@ Read on 2026-12-25 (UTC). **[S]** = read on a source (Kitchen Inventory files, o
 
 1. **Do not copy the setup whole.** It was built for a live app used by a household, in a public repo. Start with one short CLAUDE.md, two agents and two skills. [G]
 2. **The pull-request reviewer is the most expensive piece.** Opus at `xhigh` effort on every push of every pull request, docs included, up to 45 minutes of GitHub runner a run, plus an hourly retry. [S] Leave it out. [G]
-3. **The private repo changes the arithmetic.** Kitchen Inventory ran out of its 2,000 free Actions minutes on 2026-12-19 and went public for that reason (`docs/DECISIONS.md`). [S] The game cannot do that.
+3. **The private repo changes the arithmetic.** Kitchen Inventory ran out of its 2,000 free Actions minutes on 2026-12-19 and went public for that reason (`docs/DECISIONS.md`). [S] The game cannot do that. (2026-12-27: the game's repo went public after all.)
 4. **The fixed cost of each session is avoidable.** CLAUDE.md is about 2,600 tokens, the skill and agent descriptions about 2,200, and CLAUDE.md orders "Read docs/SPEC.md before doing anything": 65,000 characters, about 16,000 tokens. [S sizes, G tokens]
 5. **Claude Code's own guidance: under 200 lines per CLAUDE.md**, longer files cost context and are followed less. [S] Target here: under 90.
 6. **Cloud sessions read only what is in the repo** (plus what is enabled on the claude.ai account). Nothing in `~/.claude` on a computer, and no plugin marketplace declared in the repo. [S]
@@ -124,7 +124,7 @@ An idle cooking game for Android, offline first. Owner requests: docs/BRIEF.md.
 - Ask before anything that costs money, collects player data, or adds an online service.
 
 ## Git
-- The repo is private and Actions minutes are limited: run checks here, not on GitHub.
+- The repo is private and Actions minutes are limited: run checks here, not on GitHub. (2026-12-27: the repo is public now; CLAUDE.md has the current line.)
 - Code goes on a branch, merged into main when the checks pass. Docs may go straight to main.
 - Save format, purchases, signing: the risk-reviewer agent reads the diff before the merge.
 - Never put secrets or the signing key in the repo.

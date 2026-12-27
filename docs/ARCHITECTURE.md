@@ -210,7 +210,7 @@ business: leftover-lane
 budgets:                    # per calendar month; "ask" = stop and ask past this
   money_usd:        { ask: 0,   hard: 50 }     # any spending at all is asked
   ad_tests_usd:     { ask: 0,   hard: 300 }    # plan section 8, only after launch
-  github_minutes:   { ask: 1200, hard: 1800 }  # private repo has 2,000 free
+  github_minutes:   { ask: 1200, hard: 1800 }  # repo public since 2026-12-27: GitHub's own runners are free; this only catches runaway jobs
   claude_sessions:  { parallel_max: 2, subagents_max: 4 }
   review_runs:      { per_pr_max: 2 }          # the costly part of Kitchen Inventory
 limits:
@@ -348,11 +348,11 @@ This answers the three questions of 2026-12-25 that the earlier session could no
 |---|---|---|---|
 | Claude itself | No: it runs at Anthropic | nothing | none |
 | Hosting, statistics, crashes | Already free in the cloud | nothing | none |
-| Android builds and emulator tests | Yes, as a self-hosted GitHub runner | The 2,000 free private-repo minutes, which builds use fastest (a release build is several minutes) | A few hours once; the PC must be on, updated, and is then trusted with the signing key |
+| Android builds and emulator tests | Yes, as a self-hosted GitHub runner | Nothing now: the repo is public since Dec 27, 2026, so GitHub's own runners cost no minutes | A few hours once; the PC must be on, updated, and is then trusted with the signing key. GitHub advises against self-hosted runners on a public repo, because a fork's pull request could run code on them |
 | Robot player, checks | Already run inside sessions | little | none |
 | Online part later | Possible (self-hosted database) | about $25 a month | High: backups, uptime, security; not worth it for a live game |
 
-**Recommendation:** nothing local at first. If GitHub minutes run short (the budget in section 8 shows it), add the PC as a build runner. GitHub's price rules for self-hosted runners must be re-checked then (to check). Never self-host the online part of a live game.
+**Recommendation:** nothing local. While the repo is public (since Dec 27, 2026), GitHub's own runners are free, and a PC runner holding the signing key would be exposed to pull requests from forks. Revisit only if the repo becomes private again. Never self-host the online part of a live game.
 
 ## 16. Someone else can run it
 
@@ -376,7 +376,7 @@ Proposed by this architecture; each becomes final when the owner approves it.
 | A-06 | Pure `rules` package used by game, bot and later server | One truth for the rules | Engine switch to Godot (then the rules are ported once) |
 | A-07 | Autonomy levels in the policy file, raised by the owner only | Progressive autonomy, safe start | never |
 | A-08 | Separate test and production projects for every service | No test data in production | never |
-| A-09 | Nothing local at first; a PC build runner only if minutes run short | Lowest effort | Minutes budget crossed |
+| A-09 | Nothing local; a PC build runner only if the repo is private again and minutes run short | Lowest effort, and no runner exposed to forks of a public repo | Repo private again and minutes budget crossed |
 | A-10 | Engine stays PixiJS + Capacitor unless the January trial fails | Plan section 3 | Trial too slow on a cheap phone |
 
 ## 18. Assumptions to confirm
@@ -398,7 +398,7 @@ Proposed by this architecture; each becomes final when the owner approves it.
 | AdMob, RevenueCat, Firebase accounts | Ads, purchases, crashes, statistics | Not created; not needed before WO-11 |
 | Signing key and Play service account | Automatic uploads | Owner, at WO-10 |
 | Cloudflare account | Remote settings, feedback intake | Owner, at WO-12 |
-| GitHub private-repo minutes (2,000 a month) | Builds | Section 8 budget |
+| GitHub Actions minutes (free while the repo is public, since 2026-12-27) | Builds | Section 8 budget |
 | Claude plan usage limits | All AI work | Section 8 |
 | A test phone, and a cheap one | The January trial | Owner |
 | break_eternity.js, PixiJS 8, Capacitor 9, React, Vite | The game | Maintained (research file 14) |
