@@ -1,0 +1,17 @@
+{
+  "name": "@leftover-lane/game",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@leftover-lane/num": "0.0.0",
+    "@leftover-lane/data": "0.0.0",
+    "@leftover-lane/rules": "0.0.0",
+    "@leftover-lane/save": "0.0.0",
+    "@leftover-lane/services": "0.0.0"
+  }
+}

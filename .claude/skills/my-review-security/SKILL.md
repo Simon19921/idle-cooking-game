@@ -12,4 +12,4 @@ A player who changes their own offline progress is not a fault. Real money, othe
 | --- | --- |
 | `purchases` | Given once and only when paid; found again after a new install; a purchase cut halfway is finished later; a refund. |
 | `signing_key` | The key that signs the Android app and the store's access: never in the repo, a log or an artifact. |
-| `store_rules` | What Google asks about ads, data, age and purchases, as noted in `docs/research/13-verified-google.md`. |
+| `store_rules` | What Google asks about ads, data, age and purchases, as noted in `knowledge/` (`play-*.md`, `ads.md`). |

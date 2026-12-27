@@ -31,6 +31,8 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 ---
 
 ## WO-01 · Knowledge base and first decisions
+**Done 2026-12-27:** [knowledge](../../knowledge/README.md), [decisions](../DECISIONS.md).
+
 **Goal:** one place for verified facts and decisions, before any code.
 **Deliverables**
 - `knowledge/` with files per subject, seeded from research files 13 and 14 (verified rows only) and the owner's decisions.
@@ -43,6 +45,8 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 **Owner:** the decisions and confirmations.
 
 ## WO-02 · Repository skeleton and checks
+**Done 2026-12-27.** The data, save and bot checks are first versions: WO-05, WO-07 and WO-08 complete them.
+
 **Goal:** the empty packages of the architecture's section 3, with one command that runs every check.
 **Deliverables**
 - Workspace with `packages/num`, `data`, `rules`, `save`, `services`, `bot`, `apps/game`, `tools`; TypeScript strict, lint, test runner.

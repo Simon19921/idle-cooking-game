@@ -1,0 +1,32 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "build",
+    "lib": [
+      "es2023",
+      "dom",
+      "dom.iterable"
+    ]
+  },
+  "include": [
+    "src"
+  ],
+  "references": [
+    {
+      "path": "../../packages/num"
+    },
+    {
+      "path": "../../packages/data"
+    },
+    {
+      "path": "../../packages/rules"
+    },
+    {
+      "path": "../../packages/save"
+    },
+    {
+      "path": "../../packages/services"
+    }
+  ]
+}

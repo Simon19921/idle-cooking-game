@@ -1,5 +1,5 @@
 {
-  "about": "An idle cooking game for Android, offline first, in planning: mostly documents and a pacing simulation so far. What would hurt its players most: lost progress, a purchase or reward lost or given twice, a forced ad, and a pace that stalls or runs away.",
+  "about": "An idle cooking game for Android, offline first, at its start: documents, a pacing simulation, and empty code packages with their checks. What would hurt its players most: lost progress, a purchase or reward lost or given twice, a forced ad, and a pace that stalls or runs away.",
   "tests": "\\.(test|spec)\\.|(^|/)(tests?|e2e|__tests__)/",
   "skip": "^docs/(?!GAME-DESIGN\\.md$)|^README\\.md$",
   "new_files": ["security"],

@@ -1,0 +1,29 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/num"
+    },
+    {
+      "path": "packages/data"
+    },
+    {
+      "path": "packages/rules"
+    },
+    {
+      "path": "packages/save"
+    },
+    {
+      "path": "packages/services"
+    },
+    {
+      "path": "packages/bot"
+    },
+    {
+      "path": "apps/game"
+    },
+    {
+      "path": "tools"
+    }
+  ]
+}

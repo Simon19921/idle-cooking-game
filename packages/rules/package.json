@@ -1,0 +1,11 @@
+{
+  "name": "@leftover-lane/rules",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@leftover-lane/num": "0.0.0",
+    "@leftover-lane/data": "0.0.0"
+  }
+}
