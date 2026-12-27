@@ -27,7 +27,7 @@ Run `node <the kit's folder>/src/cli.ts` in the folder of the business, or add `
 | `start <key> --action public_post --who session` | Asks to do an outside action. Also `--approval "owner, 2027-01-31"`, `--uses money_usd=5` |
 | `finish <key> done --proof "read on the page"` | Writes down how it ended, `done` or `failed` |
 
-The exit code is 0 to go on, 1 when refused, 3 when paused. So `start … && the action` never acts on a refusal.
+The exit code is 0 to go on, 1 when refused, 3 when `start` finds the action paused. So `start … && the action` never acts on a refusal.
 
 ## Policy
 - **Every key is known.** An unknown or missing one is refused, so a typo can't loosen a limit.
@@ -37,18 +37,24 @@ The exit code is 0 to go on, 1 when refused, 3 when paused. So `start … && the
 - **`paused`** lists actions to skip. Pausing `start_work_order` stops the queue.
 
 ## Work orders
-`proposed → approved → in progress → verifying → done`, or `blocked` (needs the owner) and `failed` (attempts used up). Only the owner approves, unless the policy raises `start_work_order` to A2. An order begins when all it `needs` are done, one at a time, unless they name each other in `beside`. Commit each change of state.
+`proposed → approved → in progress → verifying → done`, or `blocked` (needs the owner) and `failed` (attempts used up). Only the owner approves, unless the policy raises `start_work_order` to A2. An order begins when all it `needs` are done, one at a time, unless one names the other in `beside`. Commit each change of state.
+
+- **An attempt** is counted when an order begins, and when it goes back to work because its checks failed. Going on after the owner's answer is the same attempt.
+- **Sizes:** S is one session, M two or three, L more.
 
 ## Ledger
 1. `start` with a key that names this one action: a version code, a file's hash, `WO-07#attempt-2`.
-2. Do it only if the answer is yes.
-3. Look at the outside state, then `finish` with what you saw.
+2. If the answer is yes, commit and push that line. Otherwise a session cut off here leaves no trace, and the next one does it again.
+3. Do it.
+4. Look at the outside state, then `finish` with what you saw. If it failed, say what it really used: `--uses money_usd=0` if nothing.
+
+`pay` and `ad_test` must say how much they spend, even 0.
 
 A finished key is refused. A key that began and has no end asks to look outside first: finish it as `done` if it happened, as `failed` if it didn't, then start again. Lines are never edited, only added.
 
 **Its limits**
 - It records what it is told. An approval in it is a note, not a proof.
-- Two branches don't see each other's lines. Before an outside action, start from the newest main branch, and push the `starting` line before acting. The report shows a key done twice.
+- Two branches don't see each other's lines. Before an outside action, start from the newest main branch. The report shows a key done twice.
 - In a public repository everyone reads it: no secret, token, name or address in a key or a proof.
 
 ## Roles

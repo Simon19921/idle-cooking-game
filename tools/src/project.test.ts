@@ -29,7 +29,10 @@ test('every link between the documents works', () => {
 test('the shared kit names no business, person or address', () => {
   const business = loadPolicy(root).policy?.business ?? '';
   expect(business).not.toBe('');
-  const words = [business, business.replaceAll('-', ' '), 'cooking', 'kitchen', 'game', 'simon', '[\\w.]+@[\\w-]+\\.\\w+'];
+  // The name in the account's address on GitHub, without its digits.
+  const account = /github\.com\/([a-z]+)/i.exec(read('README.md'))?.[1] ?? '';
+  expect(account).not.toBe('');
+  const words = [business, account, business.replaceAll('-', ' '), 'cooking', 'kitchen', 'game', '[\\w.]+@[\\w-]+\\.\\w+'];
   const found = files('tools/kit/**/*.{ts,md,json}').flatMap((f) => (read(f).match(new RegExp(words.join('|'), 'gi')) ?? []).map((w) => `${f}: ${w}`));
   expect(found).toEqual([]);
 });

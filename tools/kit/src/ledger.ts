@@ -87,6 +87,13 @@ export function usedIn(entries: Entry[], month: string): Record<Budget, number> 
   return used;
 }
 
+/** The time of a key's next line: after all its others, even if the clock moved back, because their order rests on it. */
+const nextTime = (entries: Entry[], key: string, now: Date): string =>
+  new Date(Math.max(now.getTime(), ...entries.filter((e) => e.key === key).map((e) => Date.parse(e.time) + 1))).toISOString();
+
+/** These actions spend by nature: they must say how much, even 0. */
+const SPENDS: Record<string, Budget> = { pay: 'money_usd', ad_test: 'ad_tests_usd' };
+
 const no = (message: string): Answer => ({ ok: false, why: 'refused', message });
 
 /** Runs one change of the ledger alone, so that two commands at the same moment can't both start the same key. */
@@ -120,7 +127,7 @@ export function start(workspace: string, policy: Policy, job: Start, now = new D
   if (wrong.length > 0) return no(`${wrong.join('. ')}.`);
 
   return alone(workspace, (entries, write) => {
-    const time = now.toISOString();
+    const time = nextTime(entries, key, now);
     const { last, done, failed } = standing(entries, key);
     if (done) return no(`"${key}" is already done (${done.time}): ${done.proof}. Nothing to do.`);
     if (last?.result === 'starting') {
@@ -137,6 +144,8 @@ export function start(workspace: string, policy: Policy, job: Start, now = new D
     if (level === 'A0' && who !== 'owner') return no(`Only the owner does "${action}" (level A0).`);
     if (level === 'A1' && who !== 'owner' && !isText(approval)) return no(`"${action}" needs the owner's yes first (level A1${policy.approved === false ? ', because the policy is not approved yet' : ''}).`);
 
+    const spends = Object.hasOwn(SPENDS, action) ? SPENDS[action] : undefined;
+    if (spends && uses[spends] === undefined) return no(`"${action}" spends: say how much, such as --uses ${spends}=5.`);
     const used = usedIn(entries, time.slice(0, 7));
     for (const [name, n] of Object.entries(uses) as [Budget, number][]) {
       const total = used[name] + n;
@@ -145,7 +154,7 @@ export function start(workspace: string, policy: Policy, job: Start, now = new D
       if (n > 0 && total > ask && who !== 'owner' && !isText(approval)) return no(`"${name}" would reach ${total} this month, past ${ask}: ask the owner first.`);
     }
     write({ time, key, action, who, result: 'starting', ...(isText(approval) && { approval }), ...(Object.keys(uses).length > 0 && { uses }) });
-    return { ok: true, message: `"${key}" is started. Do it now, look at the outside state, then finish it.` };
+    return { ok: true, message: `"${key}" is started. Commit and push this line, do it, look at the outside state, then finish it.` };
   });
 }
 
@@ -159,10 +168,10 @@ export function finish(workspace: string, key: string, result: 'done' | 'failed'
   return alone(workspace, (entries, write) => {
     const { last } = standing(entries, key);
     if (last?.result !== 'starting') return no(`"${key}" is not started${last ? `: it is already ${last.result}` : ''}.`);
+    const silent = result === 'failed' ? Object.keys(last.uses ?? {}).filter((name) => uses?.[name as Budget] === undefined) : [];
+    if (silent.length > 0) return no(`Say what "${key}" really used, 0 if nothing: ${silent.map((name) => `--uses ${name}=0`).join(' ')}.`);
     const real = { ...last.uses, ...uses };
-    // Never earlier than its start, so that the order of the lines stays right even if the clock moved back.
-    const time = new Date(Math.max(now.getTime(), Date.parse(last.time) + 1)).toISOString();
-    write({ time, key, action: last.action, who: last.who, result, proof, ...(Object.keys(real).length > 0 && { uses: real }) });
+    write({ time: nextTime(entries, key, now), key, action: last.action, who: last.who, result, proof, ...(Object.keys(real).length > 0 && { uses: real }) });
     return { ok: true, message: `"${key}" is written down as ${result}.` };
   });
 }

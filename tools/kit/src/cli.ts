@@ -12,8 +12,8 @@ const HELP = `check                                   checks the policy, the wor
 report [--date 2027-01-31]              writes ops/reports/<date>.md
 order WO-07 "in progress" --branch ...  moves a work order; also --approval, --why, --proof
 start <key> --action ... --who ...      before an outside action; also --approval, --uses money_usd=5
-finish <key> done|failed --proof ...    after it, once the outside state was read back; also --uses
-Exit code: 0 go on, 1 refused or wrong, 3 paused.`;
+finish <key> done|failed --proof ...    after it, once the outside state was read back; also --uses, what it really used
+Exit code: 0 go on, 1 refused or wrong, 3 when start finds the action paused.`;
 
 function main(): number {
   const text = { type: 'string' } as const;

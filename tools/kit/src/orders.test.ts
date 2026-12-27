@@ -42,6 +42,33 @@ test('an order waits for the ones it needs', () => {
   expect(nextOrder(loadOrders(after).orders)?.id).toBe('WO-02');
 });
 
+test('an order that was blocked before it began still waits for the ones it needs', () => {
+  const dir = queue(order('WO-01', 'approved'), order('WO-02', 'approved', '', 'WO-01'));
+  const go = (id: string, move: Move) => moveOrder(dir, policy, id, move);
+  expect(go('WO-02', { to: 'blocked', why: 'a question' }).ok).toBe(true);
+  expect(go('WO-02', { to: 'in progress', branch: 'b' }).message).toBe('WO-02 waits for WO-01.');
+  // Without a need, it begins, and that counts as an attempt.
+  go('WO-01', { to: 'blocked', why: 'a question' });
+  expect(go('WO-01', { to: 'in progress', branch: 'b' }).ok).toBe(true);
+  expect(loadOrders(dir).orders[0]?.attempts).toBe(1);
+  // Blocked once it had begun: going on is the same attempt.
+  go('WO-01', { to: 'blocked', why: 'a question' });
+  go('WO-01', { to: 'in progress' });
+  expect(loadOrders(dir).orders[0]?.attempts).toBe(1);
+});
+
+test('going back to work after the checks failed is a new attempt', () => {
+  const dir = queue(order('WO-01', 'approved'));
+  const go = (move: Move) => moveOrder(dir, policy, 'WO-01', move);
+  go({ to: 'in progress', branch: 'b' });
+  go({ to: 'verifying' });
+  expect(go({ to: 'in progress' }).ok).toBe(true);
+  expect(loadOrders(dir).orders[0]?.attempts).toBe(2);
+  go({ to: 'verifying' });
+  expect(go({ to: 'in progress' }).message).toContain('tried 2 times');
+  expect(go({ to: 'failed', why: 'the checks still fail' }).ok).toBe(true);
+});
+
 test('one order at a time, unless they can run beside each other', () => {
   const dir = queue(order('WO-01', 'in progress', 'branch: a\n'), order('WO-02', 'approved'), order('WO-03', 'approved', 'beside: [WO-01, WO-04]\n'), order('WO-04', 'approved', 'beside: [WO-01]\n'));
   const begin = (id: string) => moveOrder(dir, policy, id, { to: 'in progress', branch: 'b' });

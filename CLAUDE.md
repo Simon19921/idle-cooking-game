@@ -20,7 +20,7 @@ This file adds to them, and wins where the two differ.
 ## Back office
 - `ops/policy.yaml` says what you may do and spend. Only the owner changes it. While it says `approved: false`, ask before anything that leaves the repository.
 - Work comes from `ops/work-orders/`: take the next approved order, and move it with the command, never by hand.
-- Anything that leaves the repository (upload, publication, spending) goes through the ledger: `start`, act, look outside, `finish`.
+- Anything that leaves the repository (upload, publication, spending) goes through the ledger: `start`, push that line, act, look outside, `finish`.
 - `tools/kit/` is meant for other projects too: no name of this game, of a person or of an account in it.
 
 ## Code and facts

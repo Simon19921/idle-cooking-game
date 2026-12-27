@@ -30,6 +30,35 @@ test('a start without an end asks to look outside first', () => {
   expect(start(dir, policy, BUILD)).toMatchObject({ ok: true });
 });
 
+test('a clock that moved back hides no step', () => {
+  const dir = workspace();
+  const clock = (time: string) => new Date(`2027-01-05T${time}:00Z`);
+  start(dir, policy, BUILD, clock('12:00'));
+  finish(dir, 'build-7', 'failed', 'not there', undefined, clock('12:05'));
+  expect(start(dir, policy, BUILD, clock('11:58')).ok).toBe(true);
+  expect(openEntries(loadLedger(dir).entries).map((e) => e.key)).toEqual(['build-7']);
+  expect(start(dir, policy, BUILD, clock('11:59'))).toMatchObject({ ok: false, why: 'check outside first' });
+  expect(finish(dir, 'build-7', 'done', 'seen', undefined, clock('11:59')).ok).toBe(true);
+  expect(lines(dir)).toEqual(['build-7 starting', 'build-7 failed', 'build-7 starting', 'build-7 done']);
+});
+
+test('a failed action says what it really used, and only that counts', () => {
+  const dir = workspace();
+  const job = { ...BUILD, approval: 'owner, 2027-01-05', uses: { money_usd: 40 } };
+  expect(start(dir, policy, job, at('2027-01-05')).ok).toBe(true);
+  expect(finish(dir, 'build-7', 'failed', 'not there', undefined, at('2027-01-05'))).toMatchObject({ ok: false, message: expect.stringContaining('money_usd=0') });
+  expect(finish(dir, 'build-7', 'failed', 'not there', { money_usd: 0 }, at('2027-01-05')).ok).toBe(true);
+  expect(usedIn(loadLedger(dir).entries, '2027-01').money_usd).toBe(0);
+  expect(start(dir, policy, job, at('2027-01-06')).ok).toBe(true);
+});
+
+test('spending says how much', () => {
+  const dir = workspace();
+  const bill = { key: 'bill', action: 'pay', who: 'owner' };
+  expect(start(dir, policy, bill)).toMatchObject({ ok: false, message: expect.stringContaining('money_usd') });
+  expect(start(dir, policy, { ...bill, uses: { money_usd: 0 } }).ok).toBe(true);
+});
+
 test('an action that failed too often goes to the owner', () => {
   const dir = workspace();
   for (let n = 0; n < 2; n++) {
@@ -59,7 +88,7 @@ test('a paused action is skipped and written down once', () => {
 
 test('the levels are respected', () => {
   const dir = workspace();
-  const job = (action: string, who = 'session', approval = '') => start(dir, policy, { key: `${action}-${who}-${approval}`, action, who, approval }).ok;
+  const job = (action: string, who = 'session', approval = '') => start(dir, policy, { key: `${action}-${who}-${approval}`, action, who, approval, ...(action === 'pay' && { uses: { money_usd: 0 } }) }).ok;
   expect(job('test_build')).toBe(true);
   expect(job('public_post')).toBe(false);
   expect(job('public_post', 'session', 'owner, 2027-01-05')).toBe(true);

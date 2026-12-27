@@ -152,14 +152,15 @@ export function moveOrder(workspace: string, policy: Policy, id: string, move: M
     if (alone.length > 0) return no(`${id} can't run beside ${alone.map((o) => o.id).join(', ')}.`);
     const most = policy.budgets.claude_sessions.parallel_max;
     if (busy.length >= most) return no(`${busy.length} orders are already in progress, the most the policy allows.`);
-    if (order.state === 'approved') {
-      const waits = waitsFor(order, orders);
-      if (waits.length > 0) return no(`${id} waits for ${waits.join(', ')}.`);
-      if (order.attempts >= policy.limits.work_order_attempts) return no(`${id} was tried ${order.attempts} times, the most the policy allows: tell the owner.`);
+    const waits = waitsFor(order, orders);
+    if (waits.length > 0) return no(`${id} waits for ${waits.join(', ')}.`);
+    // Going on after an answer is the same attempt, unless the order was blocked before it ever began.
+    if (order.state !== 'blocked' || order.attempts === 0) {
+      if (order.attempts >= policy.limits.work_order_attempts) return no(`${id} was tried ${order.attempts} times, the most the policy allows: it is failed, tell the owner.`);
       set.attempts = order.attempts + 1;
     }
   }
-  if (to === 'verifying' && order.branch === undefined) return no(`${id} was never in progress.`);
+  if (to === 'verifying' && order.attempts === 0) return no(`${id} was never in progress.`);
   if (to === 'blocked' || to === 'failed') {
     if (!isText(move.why)) return no(`Say why ${id} is ${to}.`);
     set.why = move.why;
