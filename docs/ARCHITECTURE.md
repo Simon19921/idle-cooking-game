@@ -3,7 +3,7 @@
 **Status: draft for the owner's review. Nothing here is built, and nothing gets built until the owner approves it.**
 Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [work-orders/](work-orders/README.md).
 
-**In one paragraph:** the system has two halves. The **game** (Second Helping) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
+**In one paragraph:** the system has two halves. The **game** (Leftover Lane) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
 
 ## Contents
 1. [Reading the request: what "business" means here](#1-reading-the-request)
@@ -32,7 +32,7 @@ Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toront
 
 The request asks for a system that can "support multiple businesses independently". No document in this repository names other businesses, so this draft assumes:
 
-- **A business** is one product with its own money, accounts and players: Second Helping now; the kitchen app and a next game possibly later.
+- **A business** is one product with its own money, accounts and players: Leftover Lane now; the kitchen app and a next game possibly later.
 - **"Independently"** means one business's failure, spending or data never touches another's. Each has its own repository, store account (or app), service projects, secrets, budget and ledger.
 - **"Reusable"** means the back office (policy format, queue, ledger, checks, agent instructions) lives once, in the shared tools repository, and each business uses a pinned version of it.
 - The business objectives for the game are those of the plan: learn cheaply whether players come back (gates 1 and 2), at almost no running cost, then grow only if the numbers say so.
@@ -56,7 +56,7 @@ If the owner meant something else (for example several games sharing one back en
 │        │     Checks (tests, simulation, save guard, data schema, build) ─────────┘       │
 └────────┼─────────────────┼────────────────────────────────────────────────────────────────┘
          │                 ▼
-┌────────┴──────────── THE GAME (Second Helping) ──────────────────────────────────────────┐
+┌────────┴──────────── THE GAME (Leftover Lane) ───────────────────────────────────────────┐
 │ rules ◄── data      save        app (menus, scene)        services (interfaces + fakes)   │
 │ (pure)    (tables)  (format,    android shell              ads · purchases · statistics  │
 │                      migrations)                           crashes · remote settings     │

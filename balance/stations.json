@@ -1,5 +1,5 @@
 {
-  "note": "First balance draft for Second Helping. Checked by balance/sim.mjs. Not playtested.",
+  "note": "First balance draft for Leftover Lane. Checked by balance/sim.mjs. Not playtested.",
   "stations": [
     {
       "id": "toast",

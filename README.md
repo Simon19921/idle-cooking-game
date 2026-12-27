@@ -1,6 +1,6 @@
-# Idle cooking game (working title)
+# Leftover Lane
 
-An idle cooking game for Android, somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. It is in the **planning phase**: there is no code yet.
+An idle cooking game for Android (name chosen 2026-12-26), somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. It is in the **planning phase**: there is no code yet.
 
 **Read in this order**
 1. [The full plan](docs/PLAN.md): dates, costs, release, online, and the decisions that wait for you

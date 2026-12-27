@@ -2,7 +2,7 @@
 
 Written 2026-12-25 by the main session, after reviewing [fourteen research files](research/). The dates and hours are estimates; facts about prices and store rules were checked on official pages on 2026-12-25 unless marked "to check". All money is in US dollars.
 
-**In one paragraph:** build **Second Helping** ([design](GAME-DESIGN.md)), an idle kitchen where food ages but nothing is wasted. Release it offline first, at almost no running cost. Look at real numbers 4 and 12 weeks after the worldwide launch. Only then, and only if players come back, build accounts, brigades, the banquet war and chat.
+**In one paragraph:** build **Leftover Lane** ([design](GAME-DESIGN.md), first called Second Helping), an idle kitchen where food ages but nothing is wasted. Release it offline first, at almost no running cost. Look at real numbers 4 and 12 weeks after the worldwide launch. Only then, and only if players come back, build accounts, brigades, the banquet war and chat.
 
 ## Contents
 1. [Release plan](#1-release-plan)
@@ -296,10 +296,10 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 
 ## 13. Your decisions
 
-| # | Decision | Recommendation |
-|---|---|---|
-| 1 | Which game | Second Helping (idea 1) |
-| 2 | Which look | Look 1 that turns into look 2: a kitchen ticket that becomes a paper theatre ([the six looks](LOOKS.md)) |
-| 3 | Hours you have each week | The dates assume 5 to 8 |
-| 4 | Google account: personal or organization | Decide before creating it, because of the public address |
-| 5 | Name | Check that it is free before any public page |
+| # | Decision | Recommendation | Your answer |
+|---|---|---|---|
+| 1 | Which game | Idea 1, first called Second Helping | **Idea 1** (2026-12-25) |
+| 2 | Which look | Look 1 that turns into look 2: a kitchen ticket that becomes a paper theatre ([the six looks](LOOKS.md)) | **Look 2, deeper, starting as a plain ink ticket that turns to colour station by station** (2026-12-27, [the two versions](LOOKS.md#look-2-taken-further-2026-12-26)) |
+| 3 | Hours you have each week | The dates assume 5 to 8 | open |
+| 4 | Google account: personal or organization | Decide before creating it, because of the public address | open |
+| 5 | Name | Check that it is free before any public page | **Leftover Lane** (2026-12-26, [name check](research/15-name-check.md)); a trademark lawyer should still clear it before launch |

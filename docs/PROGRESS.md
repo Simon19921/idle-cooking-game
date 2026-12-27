@@ -29,4 +29,4 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
-**Next:** the owner makes the five decisions in [section 13 of the plan](PLAN.md#13-your-decisions). Then this session ends and a new one starts the January trial.
+**Next:** the owner has chosen the game (idea 1), the name (Leftover Lane, 2026-12-26) and the look (look 2 deeper, from ink ticket to colour, 2026-12-27). Two decisions remain in [section 13 of the plan](PLAN.md#13-your-decisions): weekly hours and the Google account. Then this session ends and a new one starts the January trial.

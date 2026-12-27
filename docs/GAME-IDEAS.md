@@ -2,7 +2,7 @@
 
 Written 2026-12-25 by the main session, from the [research notes](research/). All rules and numbers are design proposals: none has been played yet. Titles are working titles, not checked for availability.
 
-**Short answer:** build idea 1, **Second Helping**. It starts like idea 2 (a plain ticket that unfolds) and gains the signature dish of idea 3 as its second big system. The other ideas are kept as future chapters, events or kitchens. The full design is in [GAME-DESIGN.md](GAME-DESIGN.md).
+**Short answer:** build idea 1, **Leftover Lane** (first called Second Helping). It starts like idea 2 (a plain ticket that unfolds) and gains the signature dish of idea 3 as its second big system. The other ideas are kept as future chapters, events or kitchens. The full design is in [GAME-DESIGN.md](GAME-DESIGN.md).
 
 ## What the three games teach
 
@@ -36,7 +36,7 @@ Freshness, the line, unfolding, the market and the clean-out come back most. All
 
 ---
 
-## 1. Second Helping (recommended)
+## 1. Leftover Lane (recommended, first called Second Helping)
 
 **In one line:** run a kitchen where nothing is wasted, and yesterday's leftovers are tomorrow's best seller.
 
@@ -230,7 +230,7 @@ Scores are the main session's judgement, 1 to 5, 5 best. "Easy to build" is for 
 
 | Idea | Original | Simple to grasp | Lasts for months | Easy to build | Ads and bundles fit | Guild war | **Total /40** |
 |---|---|---|---|---|---|---|---|
-| **1. Second Helping** | 4 | 4 | 5 | 3 | 5 | 5 | **33** |
+| **1. Leftover Lane** | 4 | 4 | 5 | 3 | 5 | 5 | **33** |
 | 12. The Everlasting Stew | 5 | 4 | 3 | 4 | 3 | 4 | 31 |
 | 3. Signature | 3 | 4 | 5 | 3 | 4 | 5 | 31 |
 | 4. Night Market | 3 | 4 | 4 | 3 | 4 | 4 | 29 |
@@ -247,7 +247,7 @@ Scores are the main session's judgement, 1 to 5, 5 best. "Easy to build" is for 
 
 Choosing idea 1 does not throw the others away:
 
-| Idea | Becomes in Second Helping |
+| Idea | Becomes in Leftover Lane |
 |---|---|
 | 2. Order Ticket | The first ten minutes, and the joke cards |
 | 3. Signature | The second big system (version 1.3) |

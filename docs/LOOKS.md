@@ -2,7 +2,9 @@
 
 Written 2026-12-25. Every look shows the same three screens with the same content: the kitchen in play, the pantry, and the banquet war between brigades. The pictures are studies drawn in code; the real game would be animated. Each file `lookN.html` in [looks/](looks/) opens in a browser and moves a little.
 
-**Recommendation: start with look 1 and let it turn into look 2.** The game opens as a black and white kitchen ticket. Each station you unlock turns into coloured paper, until the whole kitchen is a small paper theatre. The change of look *is* the reward, the way Universal Paperclips rewards you with new panels. Both looks use the same composition, so it is one set of drawings in two states. If you want a single look from the first second, choose **look 2**.
+**Chosen by the owner (2026-12-27): look 2, deeper, starting as a plain ink ticket.** The game opens in ink on plain paper, each station unlocked tears the ticket to coloured, raised paper, and the finished kitchen is the deeper look 2. These are the two versions in [Look 2, taken further](#look-2-taken-further-2026-12-26), used together. The other looks stay below for comparison. The January trial on a real phone still checks that it is smooth.
+
+**Recommendation of 2026-12-25: start with look 1 and let it turn into look 2.** The game opens as a black and white kitchen ticket. Each station you unlock turns into coloured paper, until the whole kitchen is a small paper theatre. The change of look *is* the reward, the way Universal Paperclips rewards you with new panels. Both looks use the same composition, so it is one set of drawings in two states. If you want a single look from the first second, choose **look 2**.
 
 ## Look 2, taken further (2026-12-26)
 

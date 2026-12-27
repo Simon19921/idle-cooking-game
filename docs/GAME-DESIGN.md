@@ -1,6 +1,6 @@
-# Second Helping: the recommended game
+# Leftover Lane: the recommended game
 
-Idea 1 of [GAME-IDEAS.md](GAME-IDEAS.md), in depth. Proposal of 2026-12-25; nothing here has been played. "Second Helping" is a working title: its availability must be checked before it is used publicly.
+Idea 1 of [GAME-IDEAS.md](GAME-IDEAS.md), in depth. Proposal of 2026-12-25; nothing here has been played. Its name is **Leftover Lane**, chosen by the owner on 2026-12-26 in place of the working title "Second Helping" ([name check](research/15-name-check.md)).
 
 > Run a kitchen where nothing is wasted. Yesterday's roast is today's sandwich, tomorrow's soup and next week's garden.
 

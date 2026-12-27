@@ -29,7 +29,7 @@ css = ('.reveal{animation:reveal 9s ease-in-out infinite}'
        '@keyframes reveal{0%,8%{transform:translateX(-20px)}55%,70%{transform:translateX(420px)}92%,100%{transform:translateX(-20px)}}'
        '.tearline{animation:reveal 9s ease-in-out infinite}')
 head = head.replace('@media (prefers-reduced-motion', css + '@media (prefers-reduced-motion', 1)
-head = re.sub(r'<title>.*?</title>', '<title>Second Helping: Look 2, from ticket to colour</title>', head)
+head = re.sub(r'<title>.*?</title>', '<title>Leftover Lane: Look 2, from ticket to colour</title>', head)
 
 def phone(body, label, cap):
     return (f'<figure><svg class="ph" viewBox="0 0 360 780" role="img" aria-label="{label}">{body}</svg>'
