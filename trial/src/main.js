@@ -62,10 +62,28 @@ function buildList() {
 }
 
 async function runAll() {
+  try {
+    await runSteps();
+  } catch (e) {
+    // Whatever goes wrong, the person must get the page back, with the reason on it.
+    state.runs = null;
+    state.error = String(e?.message || e).slice(0, 120);
+    save();
+  }
+  hud.hidden = true;
+  list.hidden = true;
+  panel.hidden = false;
+  render();
+  panel.scrollTop = 0;
+}
+
+async function runSteps() {
+  state.error = null;
   panel.hidden = true;
   hud.hidden = false;
   const before = await native.info();
-  const r = { when: new Date().toLocaleString() };
+  const last = state.runs?.sixty;
+  const r = { when: new Date().toLocaleString(), previousFps: last?.interrupted ? null : last?.summary?.fps ?? null };
   hud.textContent = 'Hands off the phone, please. About 1 minute.';
   scene.setCount(60);
   await measure(SECONDS.warm, scene.draw, false);
@@ -94,10 +112,6 @@ async function runAll() {
   info = after;
   state.runs = r;
   save();
-  hud.hidden = true;
-  panel.hidden = false;
-  render();
-  panel.scrollTop = 0;
 }
 
 const n = (v, d = 0) => (v == null ? '–' : v.toFixed(d));
@@ -118,6 +132,7 @@ function render() {
   const r = state.runs;
   const starts = state.starts;
   const warnings = [];
+  if (state.error) warnings.push(`The test stopped: ${state.error}`);
   if (scene && isSoftware(scene.gpu)) warnings.push('This phone draws without its graphics chip.');
   if (r?.batterySaver) warnings.push('Battery saver was on: turn it off and run again.');
   if (r?.charging) warnings.push('The phone was charging: unplug it and run again.');
@@ -130,7 +145,8 @@ function render() {
       <p>${starts.length ? starts.map((x) => `${n(x / 1000, 2)} s`).join(' · ') : 'No full start measured yet.'}${starts.length ? ` (middle: ${n(median(starts) / 1000, 2)} s)` : ''}</p>
       ${starts.length < 3 ? `<p class="small">Close the app fully (swipe it away) and open it again: ${3 - starts.length} more.</p>` : ''}</div>
     <button id="run">2. Run the speed test (1 minute)</button>
-    ${r ? `<div class="card">${frameRows('60 pictures', r.sixty)}${frameRows('List, moving by itself', r.list)}
+    ${r ? `<div class="card">${frameRows('60 pictures', r.sixty)}
+      ${r.previousFps != null ? `<p class="small">The run before: ${n(r.previousFps, 1)} a second</p>` : ''}${frameRows('List, moving by itself', r.list)}
       ${r.finger?.drawnFps != null ? `<p class="small">List, by finger: ${n(r.finger.drawnSlowPct, 1)}% late images</p>` : ''}
       ${r.many?.summary ? `<p class="small">Extra, 300 pictures: ${n(r.many.summary.fps, 1)} / ${n(r.many.drawnFps, 1)} a second (no pass needed)</p>` : ''}</div>` : ''}
     <button id="ad" class="second">3. Watch the test ad</button>
