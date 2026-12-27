@@ -32,8 +32,8 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win.
 
 **Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](work-orders/README.md), with the phone test before the back office.
 
-**Phone test (WO-04): passed on the owner's Pixel 9a (2026-12-27).** The engine stays PixiJS + Capacitor; no cheap phone was tested, by the owner's choice ([results and what remains open](DECISIONS.md)). The throwaway app is in `trial/` on the branch `claude/gifted-wozniak-ozov4d`, never merged into `main`.
+**Phone test (WO-04): passed on the owner's Pixel 9a (2026-12-27).** The engine stays PixiJS + Capacitor; no cheap phone was tested, by the owner's choice ([results and what remains open](DECISIONS.md)). The throwaway app is not in `main`; its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial).
 
 **Next:** the first decisions and the project skeleton (WO-01, WO-02), then the rules of the game.
 
-**Waits for the owner:** weekly hours and the Google account type ([section 13 of the plan](PLAN.md#13-your-decisions)); the Play account, needed for the test purchase. The steps to secure the name are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26).
+**Waits for the owner:** creating the personal Google Play account, needed only for the test purchase. All five choices of [section 13 of the plan](PLAN.md#13-your-decisions) are answered. The steps to secure the name are at the end of the [name check's deeper check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26).
