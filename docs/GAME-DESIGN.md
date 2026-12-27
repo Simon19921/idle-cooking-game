@@ -54,7 +54,7 @@ About 60 in version 1. Each is bought once, has one joke, and does one of four j
 
 ### 5. The big clean-out
 - Empties the kitchen: coins, stations, stock and cards. Keeps stars, recipes, framed cards, purchases, decor.
-- Stars earned = `25 x √(lifetime income ÷ 1 billion)`, minus those already taken. Each star adds 5% income.
+- Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as `balance/stations.json`, which the pace table below was tested with (owner's choice, 2026-12-27).
 - The button always shows the stars waiting and what they are worth.
 
 ## Currencies: four, no more
