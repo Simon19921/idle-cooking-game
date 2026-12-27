@@ -131,7 +131,7 @@ Each order is done on its own branch, one at a time unless marked "can run besid
 **Review:** the risk reviewer reads the diff. **Owner:** AdMob and RevenueCat accounts, tax and payment profiles, the store's terms, the legal pages' final wording.
 
 ## WO-16 · Feedback panel and sorting
-**Deliverables:** the panel of the plan's section 9; a Cloudflare function that rate-limits, removes duplicates and opens private GitHub issues; an AI step with no tools that only picks labels and a title; "my reports" status.
+**Deliverables:** the panel of the plan's section 9; a Cloudflare function that rate-limits, removes duplicates and opens GitHub issues in a separate private repo (the game's repo is public, so its own issues are public); an AI step with no tools that only picks labels and a title; "my reports" status.
 **Acceptance:** the same report sent twice makes one issue and a counter; no personal data in an issue (script check); the save is attached only when the box is ticked; offline reports are sent later; issue creation stays under the policy's hourly limit.
 
 ## WO-17 · Closed test and release process

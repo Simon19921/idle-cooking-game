@@ -140,7 +140,7 @@ Rhythm: a content update every 5 to 6 weeks, a fix whenever needed. Allow up to 
 
 **Dates that bind us:** apps must support Google's new memory page size from February 1, 2027; phone memory use affects store visibility from February 15, 2027. The January trial checks both.
 
-GitHub's free plan can't force checks on a private repository. The rule "no merge with a failing check" is therefore kept by Claude, not by GitHub.
+The repo is public since Dec 27, 2026, so a GitHub branch rule could force checks before merging, but none is set yet. Until one is, the rule "no merge with a failing check" is kept by Claude, not by GitHub.
 
 ## 6. Money: ads, bundles, events
 
@@ -225,7 +225,7 @@ The week-by-week version is in [file 10](research/10-marketing.md).
 | About 500 active players, or when testers ask | Discord: announcements, ideas, bugs |
 | Online | "Report a player" as well, kept separate |
 
-**The panel** sends the category, the text, the game version, the phone model, and the save only if the player ticks a box. A small server function removes duplicates, sorts reports and creates private GitHub issues that a Claude session can work from. Players see the state of their report ("fixed in 1.2"), and release notes thank them.
+**The panel** sends the category, the text, the game version, the phone model, and the save only if the player ticks a box. A small server function removes duplicates, sorts reports and creates GitHub issues that a Claude session can work from, in a separate private repo: the game's repo is public since Dec 27, 2026, so issues there would be public. Players see the state of their report ("fixed in 1.2"), and release notes thank them.
 
 ## 10. Claude: settings and when to split sessions
 
@@ -289,7 +289,7 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 | Audience | 13 and over | 16 and over, after reading Google's page |
 | Large numbers | Plain numbers, or a library from the start | Library from the start: changing later means rewriting |
 | Remote settings | Firebase | A plain file: Firebase's is no longer unlimited |
-| Checks before merging | Forced by GitHub | Not possible on a free private repository |
+| Checks before merging | Forced by GitHub | Possible with a branch rule now that the repo is public (Dec 27, 2026); none set yet |
 | Away earnings | Limit of 2, 4 or 8 to 12 hours | 4 hours at first, 12 with upgrades |
 
 **Checked 2026-12-26:** the facts about the three games were checked against their store pages and fan wikis (see the notes at the top of research files 01 to 03). A few numbers were wrong (Eatventure's station caps, vault cost and permanent boost price; Steelborn's release date and the source of its gear slots); none changes a recommendation in this plan. Screen layouts, session length and some prices are still unconfirmed: play Eatventure and Steelborn for a few days to see them.
