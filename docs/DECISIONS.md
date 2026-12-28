@@ -2,6 +2,10 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-28 · Rush hour ads stack instead of coming in lengths
+The owner asked for short, medium and full ads paying part, more or all of a reward. AdMob doesn't allow it: the ad sets its own length and a partly watched ad pays nothing (K-ADS-14, K-ADS-15). The owner chose stacking instead: each Rush hour ad gives 30 minutes of x2, and each further ad adds 30 more, within the 4 a day of [the plan's section 6](PLAN.md#6-money-ads-bundles-events). Every ad pays its own share, so stopping early loses nothing.
+**Would change if** AdMob lets an app choose the length, or players find stacking tedious in the tests.
+
 ## 2026-12-27 · The starting levels and budgets are approved (A-07, assumptions 3 and 4)
 The owner said yes to the values of [the policy](../ops/policy.yaml), the only place that holds them: what Claude does alone, reports or asks, $0 without asking and $50 at most a month, ad tests counted apart. Draft pull requests no longer need a yes; merging still does, each time.
 **Would change if** the owner raises a level as trust grows, or a budget is too tight.
