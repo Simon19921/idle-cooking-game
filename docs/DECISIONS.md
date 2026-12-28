@@ -2,6 +2,12 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-28 · Three additions after an outside review of the first blueprint
+The owner said yes to all three. The exact rules are in the files named.
+- **A speed upgrade helps the dish already cooking**, not only the next one: the player sees the effect of what they just bought ([design](GAME-DESIGN.md#1-the-line), WO-06). **Would change if** it allows a trick that beats normal play.
+- **A 90-day run of the robot player**, beside the 30-day one, to see where progress stalls (WO-08).
+- **Missing art gets a marked placeholder**, never an invented picture, so the look stays one (WO-13, WO-14).
+
 ## 2026-12-27 · The starting levels and budgets are approved (A-07, assumptions 3 and 4)
 The owner said yes to the values of [the policy](../ops/policy.yaml), the only place that holds them: what Claude does alone, reports or asks, $0 without asking and $50 at most a month, ad tests counted apart. Draft pull requests no longer need a yes; merging still does, each time.
 **Would change if** the owner raises a level as trust grows, or a budget is too tight.
