@@ -91,6 +91,13 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 | **Brigades and the banquet war** | 2.1 | See below |
 | **Chapter 3: the city** | after 2.1 | Supply lines and joke brands (ideas 5 and 10) |
 
+## The testers' board, from 0.1
+A friendly ranking for the testers of versions 0.1 to 0.9, so they can see who got furthest. It is not a system of the game: it gives nothing and is cleared at launch ([decision](DECISIONS.md#2026-12-28--a-testers-board-from-version-01)).
+- **Ranked by** kitchen (the first kitchen is 1, each clean-out adds one), then stars, then who got there first. Each row also shows the furthest dish reached.
+- **Shown** on its own screen inside the game: the top 20 and your own row.
+- **Offline:** the game keeps the last list it loaded and sends your best progress when it is online again. Playing never waits for it.
+- **Name:** chosen by the player when they first open the board, 3 to 16 letters, digits or spaces, through a word filter. Nothing is sent before that.
+
 ## Brigades (guilds) and the Banquet war
 - **Brigade:** up to 30 cooks. A Head Chef, up to 3 Sous-chefs, Cooks. Open, on request, or by invitation code.
 - **War:** 5 days, then 2 days of rest. Five brigades of similar rating per table.
