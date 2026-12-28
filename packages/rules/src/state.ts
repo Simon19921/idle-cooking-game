@@ -68,4 +68,7 @@ export const copy = (s: State): State => ({
   meter: { ...s.meter },
 });
 
+/** No dish or step goes above this level, far past anything that pays: beyond it the speeds leave the range of numbers. */
+export const MAX_LEVEL = 3000;
+
 export const levelOf = (levels: Record<string, number>, id: string): number => (Object.hasOwn(levels, id) ? (levels[id] ?? 0) : 0);

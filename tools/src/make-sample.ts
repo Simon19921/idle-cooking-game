@@ -7,7 +7,7 @@ import { encode, FORMAT } from '@leftover-lane/save';
 import { root } from './files.ts';
 
 const dir = join(root, 'packages/save');
-if ((JSON.parse(readFileSync(join(dir, 'released-formats.json'), 'utf8')) as number[]).includes(FORMAT)) {
+if (Object.hasOwn(JSON.parse(readFileSync(join(dir, 'released-formats.json'), 'utf8')) as object, FORMAT)) {
   console.error(`Format ${FORMAT} is released: its samples stay as they are. Raise FORMAT and add a migration.`);
   process.exit(1);
 }

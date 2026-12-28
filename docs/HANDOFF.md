@@ -30,5 +30,6 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after
 - Node 22 is the cloud default; this project refuses it (K-TECH-01, K-TECH-19).
 - For the Android shell in WO-10: K-TECH-03 to K-TECH-05. In the trial app the picture stopped short of the bottom of the screen, and the status bar icons were white on a light background.
 - The bot check is a first version; WO-08 completes it.
-- Saved games: until testers get a build, format 1 may change and its sample is made again. From the first build for testers on, it is listed in `released-formats.json` and never changes: WO-10 runs `check-saves.ts --for-testers`.
+- Saved games: until testers get a build, format 1 may change and its sample is made again. From the first build for testers on, it is listed with its sample's SHA-256 in `released-formats.json` and never changes: WO-10 runs `check-saves.ts --for-testers`.
+- For the save adapter in WO-10: `write` must flush to the disk before it returns, `rename` replaces, and one app open at a time (a lock), since `save` only finds a second store, it can't stop one. The app answers `broken` with a choice to start again (`startAgain`), and an import screen tries one `step` and one `away` before it replaces a game.
 - The limits on feedback issues and remote settings are in the policy, but nothing applies them before WO-16 and WO-12.

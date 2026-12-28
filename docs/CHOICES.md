@@ -4,6 +4,7 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2026-12-28 | A dish or a step stops at level 3000 | Far past anything that pays; above it the numbers of a crafted export code leave the range the rules can play with |
 | 2026-12-28 | Leftovers of the first place: roast goes into toast, toast and pie into soup, pasta and curry into pie | Simple chains that make sense on a plate |
 | 2026-12-28 | Everything in the fridge ages at the same moment, every 10 minutes; bread is dry and doesn't age | Easy to see and to plan for |
 | 2026-12-28 | Compost buys herbs: one dish sells 1.5 times better for 5 minutes | Even waste is good for something |

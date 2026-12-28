@@ -2,6 +2,9 @@
 import { type Num, parse, toText } from '@leftover-lane/num';
 import type { State } from '@leftover-lane/rules';
 
+// The outside of a saved text never changes, in any format: {"format": n, "check": CRC-32 of the body, "body": …}, in that order.
+// The checksum is tested before the format number, so an older game would take a newer outside for a damaged copy.
+
 /** The format written today. A change of what is saved raises it, with a migration below and a sample in ../samples. */
 export const FORMAT = 1;
 
@@ -47,6 +50,9 @@ export function encode(saved: Saved): string {
 const isFields = (v: unknown): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isAmount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const isCount = (v: unknown): v is number => isAmount(v) && Number.isInteger(v);
+/** The highest level of a dish or a step, the same as MAX_LEVEL in the rules (save may use only their types). Above it, a crafted code could make numbers the rules can't play with. */
+export const MAX_LEVEL = 3000;
+const isLevel = (v: unknown) => isCount(v) && v <= MAX_LEVEL;
 const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const each = (v: unknown, good: (x: unknown) => boolean): boolean => isFields(v) && Object.values(v).every(good);
 
@@ -58,8 +64,8 @@ const FIELDS: { [K in keyof State]: (v: unknown) => boolean } = {
   earned: (v) => large(v) !== undefined,
   stars: (v) => large(v) !== undefined,
   compost: isAmount,
-  stations: (v) => each(v, isCount),
-  steps: (v) => each(v, isCount),
+  stations: (v) => each(v, isLevel),
+  steps: (v) => each(v, isLevel),
   cards: isIds,
   stock: (v) => each(v, (s) => isFields(s) && isAmount(s.fresh) && isAmount(s.good) && isAmount(s.tired)),
   freezer: isIds,

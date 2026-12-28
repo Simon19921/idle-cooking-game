@@ -3,6 +3,8 @@ import { decode, encode, type Read, type Saved } from './format.ts';
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const START = 'LANE-';
+/** Far above any real game, whose code is a few thousand letters. */
+export const LONGEST = 1_000_000;
 
 export function toCode(saved: Saved): string {
   // Only plain characters go in: the others are written as \u00e9, which JSON reads back.
@@ -18,6 +20,8 @@ export function toCode(saved: Saved): string {
 
 /** Reads a pasted code. Spaces and line breaks added on the way don't matter. */
 export function fromCode(pasted: string): Read {
+  // A real code is far shorter: this only keeps a giant paste from freezing the screen.
+  if (pasted.length > LONGEST) return { kind: 'broken', why: 'it is too long' };
   const code = pasted.replace(/\s+/g, '');
   if (!code.startsWith(START)) return { kind: 'broken', why: 'it is not a code of this game' };
   let text = '';

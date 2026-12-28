@@ -1,8 +1,9 @@
 import { data } from '@leftover-lane/data';
 import { mul, num, pow } from '@leftover-lane/num';
-import { apply, newGame, step } from '@leftover-lane/rules';
+import { apply, away, MAX_LEVEL as RULES_MAX_LEVEL, newGame, step } from '@leftover-lane/rules';
 import { expect, test } from 'vitest';
-import { checksum } from './format.ts';
+import { LONGEST } from './code.ts';
+import { checksum, MAX_LEVEL } from './format.ts';
 import { decode, encode, type Files, fromCode, openStore, type Saved, toCode } from './index.ts';
 
 const saved = (ticks = 0): Saved => ({ state: { ...newGame(data, 9), ticks }, createdAt: 1, savedAt: 5, highestTimeSeen: 5 });
@@ -89,11 +90,30 @@ test.each<[string, (state: Loose) => void]>([
   ['coins that are no number', (s) => (s.coins = 'NaN')],
   ['coins under zero', (s) => (s.coins = '-5')],
   ['a level that is no number', (s) => (s.stations = { toast: '5' })],
+  ['a dish above the highest level', (s) => (s.stations = { soup: MAX_LEVEL + 1 })],
+  ['a step above the highest level', (s) => (s.steps = { cook: 1e308 })],
   ['cards that are no list', (s) => (s.cards = {})],
   ['stock without its states', (s) => (s.stock = { roast: { fresh: 1 } })],
   ['a fridge that never rings', (s) => (s.fridgeBell = 0)],
 ])('a game with %s is refused even with a good checksum', (_, spoil) => {
   expect(decode(changed((f) => spoil(f.body.state))).kind).toBe('broken');
+});
+
+test('the highest level is the same for the rules and the saves, and such a game plays', () => {
+  expect(MAX_LEVEL).toBe(RULES_MAX_LEVEL);
+  const top = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, MAX_LEVEL]));
+  const state = { ...newGame(data, 1), stations: top(data.stations.stations.map((s) => s.id)), steps: top(data.steps.map((s) => s.id)) };
+  const read = fromCode(toCode({ ...saved(), state }));
+  if (read.kind !== 'ok') throw new Error(read.kind);
+  expect(away(step(read.saved.state, 100, data), 3600_000, data).ticks).toBe(100);
+});
+
+test('the outside of a saved text is the one that every version reads', () => {
+  // It never changes: an older game tests the checksum before the format, and would take a new outside for damage.
+  const file = JSON.parse(sample);
+  expect(Object.keys(file)).toEqual(['format', 'check', 'body']);
+  expect(file.check).toBe(checksum(JSON.stringify(file.body)));
+  expect(file.check).toMatch(/^[0-9a-f]{8}$/);
 });
 
 test('an old format goes through every migration, in order', () => {
@@ -157,6 +177,91 @@ test('nothing is saved before looking for an earlier game, and an unreadable one
   expect(await openStore(memory().files).load()).toEqual({ kind: 'none' });
 });
 
+test('after copies that can not be read, nothing is saved until the player starts again, and they stay', async () => {
+  const m = memory({ 'save-00000001.json': 'x' });
+  const store = openStore(m.files);
+  expect(await store.load()).toMatchObject({ kind: 'broken' });
+  expect(await store.save(saved())).toMatchObject({ ok: false, why: 'broken' });
+  store.startAgain();
+  for (let i = 1; i <= 5; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
+  expect(m.all.get('save-00000001.json')).toBe('x');
+  expect(await ticksOf(m.files)).toBe(5);
+});
+
+test('good copies that could not be read for a moment are never removed', async () => {
+  const { all, files } = await withSaves(3);
+  const read = files.read;
+  files.read = () => Promise.reject(new Error('EIO'));
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'broken', why: 'Error: EIO' });
+  files.read = read;
+  expect(await store.save(saved(0))).toMatchObject({ ok: false, why: 'broken' });
+  store.startAgain();
+  for (let i = 0; i < 6; i++) expect(await store.save(saved(0))).toEqual({ ok: true });
+  expect([...all.keys()]).toEqual(expect.arrayContaining(['save-00000001.json', 'save-00000002.json', 'save-00000003.json']));
+  expect(all.get('save-00000003.json')).toBe(encode(saved(3)));
+});
+
+test('a newest copy that could not be read for a moment is kept, and counts again at the next start', async () => {
+  const { all, files } = await withSaves(3);
+  const read = files.read;
+  files.read = (n) => (n === 'save-00000003.json' ? Promise.reject(new Error('EIO')) : read(n));
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'ok', lost: 1, saved: { state: { ticks: 2 } } });
+  files.read = read;
+  for (let i = 4; i <= 9; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
+  expect(all.get('save-00000003.json')).toBe(encode(saved(3)));
+  // Once it reads again, it is one more good copy, and goes like the others.
+  const next = openStore(files);
+  await next.load();
+  await next.save(saved(10));
+  expect([...all.keys()].sort()).toEqual([8, 9, 10].map((n) => `save-${String(n).padStart(8, '0')}.json`));
+});
+
+test('a game opened twice never writes over what a newer version saved since', async () => {
+  const { all, files, store } = await withSaves(2);
+  all.set('save-00000003.json', changed((f) => (f.format = 2)));
+  const before = new Map(all);
+  expect(await store.save(saved(9))).toMatchObject({ ok: false, why: 'changed' });
+  expect(all).toEqual(before);
+  expect(await store.load()).toEqual({ kind: 'newer', format: 2 });
+  expect(await ticksOf(files)).toBe('newer');
+});
+
+test('a game opened twice never writes over what the other one saved', async () => {
+  const { files, store: a } = await withSaves(1);
+  const b = openStore(files);
+  await b.load();
+  for (let i = 2; i <= 6; i++) expect(await b.save(saved(5000 + i))).toEqual({ ok: true });
+  expect(await a.save(saved(2))).toMatchObject({ ok: false, why: 'changed' });
+  expect(await ticksOf(files)).toBe(5006);
+  // Once it has loaded again, it saves after the other one.
+  await a.load();
+  expect(await a.save(saved(7))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(7);
+});
+
+test('one copy that can not be removed does not stop the cleaning', async () => {
+  const { all, files, store } = await withSaves(3);
+  const remove = files.remove;
+  files.remove = (n) => (n === 'save-00000001.json' ? Promise.reject(new Error('locked')) : remove(n));
+  for (let i = 4; i <= 9; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
+  expect([...all.keys()].sort()).toEqual([1, 7, 8, 9].map((n) => `save-0000000${n}.json`));
+});
+
+test('a rename that worked but said it failed still counts, and saving goes on', async () => {
+  const { files, store } = await withSaves(2);
+  const rename = files.rename;
+  files.rename = async (a, b) => {
+    await rename(a, b);
+    throw new Error('EEXIST');
+  };
+  expect(await store.save(saved(3))).toEqual({ ok: true });
+  files.rename = rename;
+  expect(await store.save(saved(4))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(4);
+});
+
 test('saves asked at the same time are written one after the other', async () => {
   const { files, store } = await withSaves(1);
   await Promise.all([store.save(saved(2)), store.save(saved(3)), store.save(saved(4))]);
@@ -175,5 +280,6 @@ test('a code survives line breaks, and a wrong one is refused', () => {
   const code = toCode({ ...saved(8), note: 'crème brûlée' } as Saved);
   expect(code).toMatch(/^LANE-[\w-]+$/);
   expect(fromCode(` ${code.replace(/(.{40})/g, '$1\n')}`)).toMatchObject({ kind: 'ok', saved: { state: { ticks: 8 }, note: 'crème brûlée' } });
+  expect(fromCode('LANE-'.padEnd(LONGEST + 1, 'A'))).toEqual({ kind: 'broken', why: 'it is too long' });
   for (const wrong of ['', 'hello', 'LANE-', code.slice(0, -4), code.replace('A', '!'), code.slice(5)]) expect(fromCode(wrong).kind).toBe('broken');
 });
