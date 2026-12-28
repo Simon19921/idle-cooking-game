@@ -54,7 +54,7 @@ The screen starts almost empty and grows. Each step below adds one thing.
 About 60 in version 1. Each is bought once, has one joke, and does one of four jobs: multiply, automate, open a system, or tell a bit of story. Costs mix coins and compost. **Once bought, a card is kept for good,** through every place and lap. Up to 5 can be "framed on the wall": a framed card counts double, and the player changes them freely.
 
 ### 5. The big clean-out: moving to the next place
-- Packs up the kitchen and opens the next place of [the tour](#the-tour-the-loop-that-never-ends). Leaves behind coins, stations and stock. Keeps stars, recipe cards, purchases, decor.
+- Packs up the kitchen and opens the next place of [the tour](#the-tour-the-loop-that-never-ends). Leaves behind coins, stations and stock. Keeps stars, recipe cards, the [garden](#the-kitchen-garden-10), purchases, decor.
 - It opens when the stars waiting are at least the stars already held, plus 50 (so 50 for the first place). The player can stay longer for more; nothing is lost by waiting.
 - Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as `balance/stations.json`, which the pace table below was tested with (owner's choice, 2026-12-27).
 - The button always shows the stars waiting and what they are worth.
@@ -111,7 +111,7 @@ The owner's request: more animation, stations that act on each other, faster as 
 | Currency | Earned by | Spent on |
 |---|---|---|
 | **Coins** | Dishes | Stations, steps |
-| **Compost** | Scraps, chains | Cards, garden |
+| **Compost** | Scraps, chains | Cards, [the garden](#the-kitchen-garden-10) |
 | **Stars** | Clean-out | Nothing: they simply count |
 | **Spice** | Play (goals, events, daily jar), small amounts in bundles | Decor, extra framed card, event entry. Never war power |
 
@@ -140,6 +140,7 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 
 | System | Version | Summary |
 |---|---|---|
+| **Kitchen garden** | 1.0 | Compost grows small bonuses kept for good: the first talent system ([below](#the-kitchen-garden-10)) |
 | **Event kitchens** | 1.0 | A small separate kitchen for 7 to 10 days with one twisted rule and its own economy. Dates come from a calendar inside the app |
 | **Chapter 2: the street** | 1.1 | Up to five finished places reopen as kitchens you delegate; a van moves leftovers between them and the place you are in |
 | **Regulars** | 1.2 | Eight guests with tastes and written requests; friendship brings small permanent perks |
@@ -147,6 +148,28 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 | **Chapter 3: the city** | 1.4 | Supply lines and joke brands (ideas 5 and 10) |
 | **New places** | every update | One or two more stops on the tour, each with its dishes, scenery and rule |
 | **Brigades and the banquet war** | 2.1, only if gate 2 says go | See below |
+
+## The kitchen garden (1.0)
+The first talent system, chosen by the owner on 2026-12-28 ([decision](DECISIONS.md#2026-12-28--the-kitchen-garden-is-the-first-talent-system)). Nothing is wasted, not even the waste: compost grows small bonuses that are kept for good, through every place and lap.
+
+- **Opens** when you leave the first place, so the first place stays as it is. Three beds at first, one more each lap, up to nine.
+- **One bed, one plant.** Planting a seed costs compost. It grows on game time, also while you are away, and works the moment it is grown: there is nothing to collect.
+- **Ranks:** each plant grows to rank III in its own bed. The next rank costs 3 times the compost and takes twice as long to grow.
+- **Nothing is sold:** no seeds, no faster growth, no extra bed. Spice and ads never touch the garden.
+- **Look:** an empty bed is printed in ink. Planting tears it into coloured paper, and the plant rises as it grows, like every other unlock.
+- **New places** each bring one plant of their own, so the beds after the fifth have something to hold.
+
+| Plant | Rank I costs | Grows in | Each rank gives |
+|---|---|---|---|
+| Thyme | 400 compost | 8 h | Income +4% |
+| Rosemary | 700 compost | 12 h | Away earnings +1 h |
+| Tomato vine | 1,200 compost | 24 h | Stations and steps 6% cheaper |
+| Bay tree | 2,500 compost | 3 days | No-waste meter max +0.1 |
+| Lemon tree | 4,000 compost | 5 days | Fridge +30%, tips +20% |
+
+**Fully grown** (all five at rank III): income +12%, prices 17% lower, 3 more hours away, meter up to x2.3, fridge 2.2 times larger, tips 1.7 times larger. The lemon tree alone takes 35 days to grow its three ranks, so a full garden takes over a month.
+
+**Pace, first estimate.** The robot player of WO-08, with the garden added as changes to its tables (2026-12-28, not yet in the checks): the first place is unchanged; in the first lap later places get 20% shorter for the light player and 7 to 8% for the normal and keen ones; from place 19 on, about a fifth shorter for light and normal, and no change for keen. The garden helps most those who visit least.
 
 ## Brigades (guilds) and the Banquet war
 *Everything from here to "Regions" waits until the single-player game is complete and players come back.*

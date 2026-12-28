@@ -2,6 +2,12 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-28 · The kitchen garden is the first talent system
+The owner asked for talent ideas that fit the design, and picked the first one to add: the [kitchen garden](GAME-DESIGN.md#the-kitchen-garden-10). Compost plants beds that grow on game time, also while away, into small bonuses kept for good. It adds no currency, gives compost a lasting use, and leaves the first place as it is. Built in [WO-28](../ops/work-orders/WO-28.md), for 1.0.
+
+Kept for later: an apron of patches earned at each move (a classic tree), a travelling crew with mentors, a recipe notebook that colours in by itself, and techniques picked at each move.
+**Would change if** players find the timers a chore, or the robot player shows the garden shortens a lap by a quarter or more.
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 

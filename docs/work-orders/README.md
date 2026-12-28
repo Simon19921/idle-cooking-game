@@ -29,3 +29,4 @@
 - [WO-25, Regulars](../../ops/work-orders/WO-25.md)
 - [WO-26, Signature dish and service rush](../../ops/work-orders/WO-26.md)
 - [WO-27, The city (chapter 3)](../../ops/work-orders/WO-27.md)
+- [WO-28, The kitchen garden](../../ops/work-orders/WO-28.md)
