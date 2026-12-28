@@ -1,11 +1,33 @@
-// Until the robot player exists (WO-08), this only proves that the first simulation still runs and gives real numbers.
-import { spawnSync } from 'node:child_process';
+// The robot player plays 30 days with each kind of player on the real rules, and fails when the pace misses a target (WO-08).
+// The result table goes to ops/reports/pace.md, for the report.
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { judge, table } from '@leftover-lane/bot';
+import { data } from '@leftover-lane/data';
+import { playAll } from './bot-runs.ts';
 import { finish, root } from './files.ts';
 
-const run = spawnSync(process.execPath, [join(root, 'balance/sim.mjs')], { encoding: 'utf8', timeout: 60_000 });
+const DAYS = 30;
+const LIMIT = 30; // seconds, from the work order
+
 const problems: string[] = [];
-if (run.status !== 0) problems.push(`the simulation stopped: ${run.error?.message ?? run.stderr}`);
-else if (!run.stdout.includes('length of each kitchen') || /NaN|Infinity|undefined/.test(run.stdout)) problems.push('the simulation gave no usable result: run node balance/sim.mjs to see it');
-else if (run.stdout.includes('more than 60 days')) problems.push('the simulated player gets stuck in a kitchen for more than 60 days: run node balance/sim.mjs to see where');
-finish('bot', problems, 'the pacing simulation runs (its targets come with WO-08)');
+try {
+  const { runs, seconds } = await playAll(DAYS);
+  const second = data.stations.stations[1]?.id ?? '';
+  const verdicts = judge(runs, second);
+  const text = [
+    '# Pace of the robot player',
+    '',
+    `Written by \`npm run check\` from ${DAYS} days played on the real rules. Don't edit it. How the robot player plays is in [packages/bot](../../packages/bot/src/play.ts); the 90-day run is \`npm run pace\`.`,
+    '',
+    table(verdicts, DAYS),
+    '',
+  ].join('\n');
+  writeFileSync(join(root, 'ops/reports/pace.md'), text);
+  for (const v of verdicts.filter((x) => !x.ok)) problems.push(`${v.measure} for the ${v.player} player misses its target: see ops/reports/pace.md`);
+  if (seconds > LIMIT) problems.push(`${DAYS} days took ${seconds.toFixed(0)} s to play, over ${LIMIT} s`);
+  console.log(`bot: ${DAYS} days played in ${seconds.toFixed(1)} s`);
+} catch (e) {
+  problems.push(String(e));
+}
+finish('bot', problems, 'every pacing target is kept (ops/reports/pace.md)');

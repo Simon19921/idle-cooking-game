@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@leftover-lane/bot": "0.0.0",
     "@leftover-lane/data": "0.0.0",
     "back-office-kit": "file:kit"
   }

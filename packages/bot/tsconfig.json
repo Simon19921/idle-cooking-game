@@ -2,7 +2,10 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "rootDir": "src",
-    "outDir": "build"
+    "outDir": "build",
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "src"
@@ -13,6 +16,9 @@
     },
     {
       "path": "../data"
+    },
+    {
+      "path": "../num"
     }
   ]
 }

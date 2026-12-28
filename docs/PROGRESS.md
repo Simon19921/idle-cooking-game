@@ -44,6 +44,7 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win. Their verified 
 | [Six looks](LOOKS.md) | done, drawn by Sonnet agents, checked by the main session |
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
+| [Robot player](../packages/bot/src/play.ts) and [its pace](../ops/reports/pace.md) | WO-08: plays the real rules in every check; waits for Claude's review |
 
 **Adapted (2026-12-27):** design, plan and work orders now put single player first, with the endless tour and the living kitchen. WO-20 to WO-27 are new and proposed: they wait for the owner's yes.
 

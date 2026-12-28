@@ -135,6 +135,8 @@ The draft numbers are in [the stations table](../packages/data/src/tables/statio
 - In one kitchen the seventh and eighth dishes came long after the best moment to leave. So each place has six dishes.
 - A curious player sees the six places in 8 days to 3 weeks. After that, the new mixes of rules carry the interest: they must feel different, and only players can say so.
 
+**On the real rules (WO-08):** the robot player now plays the rules themselves in every check, against targets drawn from this table; [its latest pace](../ops/reports/pace.md). It is faster than this table, most of all for the keen player (about a day a place), because the line, the meter and the guests pay more than the first simulation counted.
+
 ## Later systems, one per update
 **All of the single-player ones come before anything multiplayer** (owner, 2026-12-27).
 

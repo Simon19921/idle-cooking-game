@@ -1,4 +1,5 @@
 // Plays the balance draft with a simple player who always buys the purchase that pays back fastest.
+// The first draft, kept for the design's pace table. Since WO-08 the checks use packages/bot, which plays the real rules.
 // Run: node balance/sim.mjs
 import { readFileSync } from 'node:fs';
 const d = JSON.parse(readFileSync(new URL('../packages/data/src/tables/stations.json', import.meta.url)));
