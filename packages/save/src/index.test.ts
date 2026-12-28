@@ -197,7 +197,7 @@ test('after copies that can not be read, nothing is saved until the player start
   const store = openStore(m.files);
   expect(await store.load()).toMatchObject({ kind: 'broken' });
   expect(await store.save(saved())).toMatchObject({ ok: false, why: 'broken' });
-  expect(await store.startAgain()).toBe(true);
+  expect(await store.startAgain()).toBe('started');
   for (let i = 1; i <= 5; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
   expect(m.all.get('kept-save-00000001.json')).toBe('x');
   expect(await ticksOf(m.files)).toBe(5);
@@ -211,7 +211,7 @@ test('good copies that could not be read for a moment are never removed', async 
   expect(await store.load()).toMatchObject({ kind: 'broken', why: 'Error: EIO' });
   files.read = read;
   expect(await store.save(saved(0))).toMatchObject({ ok: false, why: 'broken' });
-  expect(await store.startAgain()).toBe(true);
+  expect(await store.startAgain()).toBe('started');
   for (let i = 0; i < 6; i++) expect(await store.save(saved(0))).toEqual({ ok: true });
   expect([...all.keys()]).toEqual(expect.arrayContaining(['kept-save-00000001.json', 'kept-save-00000002.json', 'kept-save-00000003.json']));
   expect(all.get('kept-save-00000003.json')).toBe(encode(saved(3)));
@@ -224,7 +224,7 @@ test('the real game is still there on the starts after a read error and a new ga
   const second = openStore(files);
   expect(await second.load()).toMatchObject({ kind: 'broken' });
   files.read = read;
-  expect(await second.startAgain()).toBe(true);
+  expect(await second.startAgain()).toBe('started');
   for (let i = 1; i <= 2; i++) expect(await second.save(saved(i))).toEqual({ ok: true });
   // The next start reads everything again, and saves many times.
   const third = openStore(files);
@@ -241,12 +241,66 @@ test('a new game waits while a copy that can not be read can not be moved aside'
   expect(await store.load()).toMatchObject({ kind: 'broken' });
   const rename = m.files.rename;
   m.files.rename = () => Promise.reject(new Error('read-only'));
-  expect(await store.startAgain()).toBe(false);
+  expect(await store.startAgain()).toBe('failed');
   expect(await store.save(saved())).toMatchObject({ ok: false, why: 'broken' });
   m.files.rename = rename;
-  expect(await store.startAgain()).toBe(true);
+  expect(await store.startAgain()).toBe('started');
   expect(await store.save(saved(1))).toEqual({ ok: true });
   expect(m.all.get('kept-save-00000001.json')).toBe('x');
+});
+
+test('starting again does nothing when another load found the game in between', async () => {
+  const { all, files } = await withSaves(3);
+  const read = files.read;
+  files.read = () => Promise.reject(new Error('EIO'));
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'broken' });
+  files.read = read;
+  expect(await store.load()).toMatchObject({ kind: 'ok', saved: { state: { ticks: 3 } } });
+  expect(await store.startAgain()).toBe('not broken');
+  for (let i = 4; i <= 6; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(6);
+  expect([...all.keys()].some((n) => n.startsWith('kept-'))).toBe(false);
+});
+
+test('moving a copy aside that worked but said it failed is seen at the next try', async () => {
+  const m = memory({ 'save-00000001.json': 'x', 'save-00000002.json': 'y' });
+  const store = openStore(m.files);
+  expect(await store.load()).toMatchObject({ kind: 'broken' });
+  const rename = m.files.rename;
+  m.files.rename = async (a, b) => {
+    await rename(a, b);
+    throw new Error('EIO');
+  };
+  expect(await store.startAgain()).toBe('failed');
+  m.files.rename = rename;
+  expect(await store.startAgain()).toBe('started');
+  expect(await store.save(saved(1))).toEqual({ ok: true });
+  expect(m.all.get('kept-save-00000001.json')).toBe('x');
+  expect(m.all.get('kept-save-00000002.json')).toBe('y');
+});
+
+test('a copy already kept is never replaced', async () => {
+  // An older build, that didn't know kept copies, may have given number 1 again.
+  const m = memory({ 'kept-save-00000001.json': 'real game', 'save-00000001.json': 'x' });
+  const store = openStore(m.files);
+  expect(await store.load()).toMatchObject({ kind: 'broken' });
+  expect(await store.startAgain()).toBe('started');
+  expect(m.all.get('kept-save-00000001.json')).toBe('real game');
+  expect(m.all.get('kept-save-00000001-2.json')).toBe('x');
+  expect(await store.save(saved(1))).toEqual({ ok: true });
+  expect([...m.all.keys()]).toContain('save-00000002.json');
+});
+
+test('a draft whose rename failed is removed', async () => {
+  const { all, files, store } = await withSaves(1);
+  const rename = files.rename;
+  files.rename = () => Promise.reject(new Error('ENOSPC'));
+  expect(await store.save(saved(2))).toMatchObject({ ok: false, why: 'failed' });
+  files.rename = rename;
+  expect([...all.keys()].some((n) => n.endsWith('.part'))).toBe(false);
+  expect(await store.save(saved(3))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(3);
 });
 
 test('starting again is not undone by a load asked just before', async () => {
@@ -255,7 +309,7 @@ test('starting again is not undone by a load asked just before', async () => {
   const first = store.load();
   const again = store.startAgain();
   expect(await first).toMatchObject({ kind: 'broken' });
-  expect(await again).toBe(true);
+  expect(await again).toBe('started');
   expect(await store.save(saved(1))).toEqual({ ok: true });
 });
 

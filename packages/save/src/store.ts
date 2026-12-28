@@ -27,18 +27,25 @@ export type Kept = { ok: true } | { ok: false; why: 'not loaded' | 'broken' | 'n
 export const COPIES = 3;
 const NAME = /^save-(\d{8,})\.json$/;
 /** A copy that couldn't be read when the player started again: kept out of the way, never removed, never read as the game. */
-const KEPT = /^kept-save-(\d{8,})\.json$/;
+const KEPT = /^kept-save-(\d{8,})(?:-\d+)?\.json$/;
 const nameOf = (n: number) => `save-${String(n).padStart(8, '0')}.json`;
-const keptOf = (n: number) => `kept-${nameOf(n)}`;
+/** The first free name for a copy put aside: one already kept is never replaced (an older build may have reused its number). */
+const keptOf = (n: number, taken: string[]) => {
+  let name = `kept-${nameOf(n)}`;
+  for (let i = 2; taken.includes(name); i++) name = `kept-${nameOf(n).replace('.json', `-${i}.json`)}`;
+  return name;
+};
 
 export type Store = {
   load(): Promise<Loaded>;
   save(saved: Saved): Promise<Kept>;
   /**
    * After a `broken` load, the player chose a new game. The copies that couldn't be read are renamed to kept-save-N.json,
-   * out of reach of the cleaning, for a later screen or a later version. True when save() works again.
+   * out of reach of the cleaning, for a later screen or a later version. `started`: save() works again. `not broken`: the
+   * latest load() didn't answer `broken` (another load came between), so show what it answered. `failed`: a copy couldn't
+   * be moved aside and nothing is saved; try again, or load again.
    */
-  startAgain(): Promise<boolean>;
+  startAgain(): Promise<'started' | 'not broken' | 'failed'>;
 };
 
 // Two stores on the same files (two tabs, two copies of the app) are found before each write, not prevented:
@@ -127,7 +134,10 @@ export function openStore(files: Files): Store {
       if (renaming) last = number;
       // A rename can take effect and still report an error: then the copy is there, and it counts.
       const there = renaming && (await files.read(final).then((t) => t === text, () => false));
-      if (!there) return { ok: false, why: 'failed', message: String(e) };
+      if (!there) {
+        await files.remove(`${final}.part`).catch(() => undefined); // a full disk is the likely cause: free the space
+        return { ok: false, why: 'failed', message: String(e) };
+      }
     }
     last = number;
     good.push(number);
@@ -145,18 +155,24 @@ export function openStore(files: Files): Store {
     return { ok: true };
   }
 
-  async function startAgain(): Promise<boolean> {
-    if (!broken) return good !== undefined;
+  async function startAgain(): Promise<'started' | 'not broken' | 'failed'> {
+    if (!broken) return 'not broken';
     for (const n of [...unreadable]) {
       try {
-        await files.rename(nameOf(n), keptOf(n));
+        const names = await files.list();
+        // Already moved, by a rename that worked but reported an error.
+        if (!names.includes(nameOf(n))) {
+          unreadable = unreadable.filter((x) => x !== n);
+          continue;
+        }
+        await files.rename(nameOf(n), keptOf(n, names));
         unreadable = unreadable.filter((x) => x !== n);
       } catch {
-        return false; // Still broken: nothing is saved while a copy that can't be read could later be cleaned away.
+        return 'failed'; // Still broken: nothing is saved while a copy that can't be read could later be cleaned away.
       }
     }
     broken = false;
-    return true;
+    return 'started';
   }
 
   return {
