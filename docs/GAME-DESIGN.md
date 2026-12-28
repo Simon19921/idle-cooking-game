@@ -55,7 +55,7 @@ About 60 in version 1. Each is bought once, has one joke, and does one of four j
 
 ### 5. The big clean-out: moving to the next place
 - Packs up the kitchen and opens the next place of [the tour](#the-tour-the-loop-that-never-ends). Leaves behind coins, stations and stock. Keeps stars, recipe cards, purchases, decor.
-- It opens when the stars would double (50 for the first place). The player can stay longer for more; nothing is lost by waiting.
+- It opens when the stars waiting are at least the stars already held, plus 50 (so 50 for the first place). The player can stay longer for more; nothing is lost by waiting.
 - Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as `balance/stations.json`, which the pace table below was tested with (owner's choice, 2026-12-27).
 - The button always shows the stars waiting and what they are worth.
 
@@ -74,11 +74,11 @@ Six places at launch. Each has six dishes, its own cut-paper scenery, and **one 
 **The next laps.** After the Banquet Hall the tour comes back to the Corner Kitchen, with bigger numbers:
 - **Laps 2 to 5:** each place also borrows one rule from another place, a different one each lap.
 - **Laps 6 to 11:** two borrowed rules. No place ever has more than three rules at once.
-- **After that** the mixes return in another order, forever. Two rules that make a place impossible or trivial together are never dealt: the robot player tries every mix.
+- **After that** the mixes return in another order, forever. The robot player tries every mix. When two rules make a place impossible or trivial together, the strength of one is changed for that pair, so that no mix is dropped and none comes back early.
 - **To see it change:** each lap has its own paper and light (day, evening, autumn, snow), and a stamp in the passport.
-- **At four visits a day,** the first eleven laps take about three and a half months, each with a new mix.
+- **At four visits a day,** the first eleven laps take almost four months, each with a new mix.
 
-**Why the numbers can go on for ever.** Each place is 4 times dearer and 2 times richer than the one before, while the stars about double. The three cancel out, so a place always takes about the same time ([the simulation](#does-the-pace-work-first-simulation)). Large numbers are exact enough for this from the start.
+**Why the numbers can go on for ever.** Each place is 4 times dearer (the second one 6 times, because the first is a quick start) and 2 times richer than the one before, while the stars about double. The three cancel out, so a place always takes about the same time ([the simulation](#does-the-pace-work-first-simulation)). Large numbers are exact enough for this from the start.
 
 **Old places are not lost.** From the second lap a cook stays behind in each place you finished: it sends a postcard with a small gift each day you play. Chapter 2 turns this into real kitchens you delegate.
 
@@ -124,16 +124,16 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 | Third dish | 5 min | 4 min | 3 min |
 | Fourth dish | next morning | 19 min | 13 min |
 | Clean-out worth doing (+50 stars) | 4 days | 42 h | 37 h |
-| Each later place of the tour | about 3.6 days | about 40 h | about 37 h |
-| First lap of six places | 22 days | 10 days | 9 days |
-| Tenth lap | 21.5 days | 9.5 days | 9 days |
+| Each later place of the tour | about 3.6 days | about 42 h | about 27 h |
+| First lap of six places | 23 days | 10.5 days | 8 days |
+| Twentieth lap | 21.5 days | 10.5 days | 7 days |
 
 **What it taught:**
 - The +2% per star found in other games is too weak here. At +5%, each new kitchen takes about as long as the last while the numbers double.
 - Typical wait between purchases in the first five minutes: 2 to 3 seconds. That is busy; the cards and the line will take part of that attention.
-- **The loop holds:** the tenth lap takes as long as the second, with no wall and no runaway.
+- **The loop holds:** the twentieth lap takes as long as the second, with no wall and no runaway, even when the player leaves late with more stars than needed.
 - In one kitchen the seventh and eighth dishes came long after the best moment to leave. So each place has six dishes.
-- A curious player sees the six places in 10 days to 3 weeks. After that, the new mixes of rules carry the interest: they must feel different, and only players can say so.
+- A curious player sees the six places in 8 days to 3 weeks. After that, the new mixes of rules carry the interest: they must feel different, and only players can say so.
 
 ## Later systems, one per update
 **All of the single-player ones come before anything multiplayer** (owner, 2026-12-27).

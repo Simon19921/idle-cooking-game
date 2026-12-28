@@ -55,7 +55,7 @@ function run(player, stars, days, place = FIRST) {
       s.gaps.push([s.t, s.t - s.last]); s.last = s.t;
       if (n[b.i] === 1) mark(dishes[b.i].id);
       if (starsNow() >= stars + 25) mark('clean-out ready (+25 stars)');
-      if (starsNow() >= stars * 2 + 50) mark('clean-out worth double');
+      if (starsNow() >= stars * 2 + 50) { mark('clean-out worth double'); s.leaveWith ??= starsNow(); }
       s.t += 0.4; // time to tap
     }
   };
@@ -104,9 +104,11 @@ for (const [name, p] of Object.entries(PLAYERS)) {
   let stars = 0;
   const times = [];
   for (let i = 0; i < T.places * T.lapsToTest; i++) {
-    const t = run(p, stars, 60, placeAt(i)).log['clean-out worth double'];
+    // Leaves with the stars really held, more than the target after a night away: a drift would show here.
+    const r = run(p, stars, 60, placeAt(i));
+    const t = r.log['clean-out worth double'];
     if (!t) { console.log(`  ${name}: place ${i + 1} takes more than 60 days`); break; }
-    times.push(t); stars = stars * 2 + 50;
+    times.push(t); stars = r.leaveWith;
   }
   const lap = (l) => times.slice(l * T.places, (l + 1) * T.places).reduce((a, b) => a + b, 0);
   console.log(`  ${name.padEnd(7)} first places ${times.slice(0, 6).map(fmt).join(', ')} | lap 1: ${fmt(lap(0))}, lap 2: ${fmt(lap(1))}, lap ${T.lapsToTest}: ${fmt(lap(T.lapsToTest - 1))} | longest later place ${fmt(Math.max(...times.slice(1)))}`);

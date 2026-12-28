@@ -60,6 +60,15 @@ test('cents add up exactly', () => {
   expect(usedIn(loadLedger(dir).entries, '2027-01').money_usd).toBe(0.3);
 });
 
+test('an amount too small to add up is refused, not lost', () => {
+  const dir = workspace();
+  expect(start(dir, policy, { ...BUILD, key: 'crumb', uses: { money_usd: 0.004 } })).toMatchObject({ ok: false, message: expect.stringContaining('two decimals') });
+  expect(start(dir, policyWith('ask: 10', 'ask: 0'), { ...BUILD, key: 'cent', uses: { money_usd: 0.01 } }).ok).toBe(false); // the owner's yes
+  expect(start(dir, policy, BUILD).ok).toBe(true);
+  expect(finish(dir, 'build-7', 'done', 'seen', { money_usd: 0.004 }).ok).toBe(false);
+  expect(loadLedger(dir).entries).toHaveLength(1);
+});
+
 test('spending says how much', () => {
   const dir = workspace();
   const bill = { key: 'bill', action: 'pay', who: 'owner' };

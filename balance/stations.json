@@ -75,6 +75,6 @@
     "dishes": 6,
     "costPerPlace": 4,
     "secondPlaceCost": 1.5,
-    "lapsToTest": 10
+    "lapsToTest": 20
   }
 }

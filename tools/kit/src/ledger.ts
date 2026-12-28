@@ -25,11 +25,15 @@ export type Answer = { ok: true; message: string } | { ok: false; why: 'refused'
 
 const FILE = 'ops/ledger.jsonl';
 
+const cents = (n: number) => Math.round(n * 100) / 100;
+
 export function usesProblems(uses: unknown): string[] {
   if (!isFields(uses)) return ['"uses" must hold budgets and numbers'];
   return Object.entries(uses).flatMap(([name, n]) => [
     ...(isBudget(name) ? [] : [`"${name}" is not a budget of the policy`]),
     ...(typeof n === 'number' && Number.isFinite(n) && n >= 0 ? [] : [`"uses.${name}" must be a number of 0 or more`]),
+    // Finer amounts would be lost when sums are rounded, and slip under the limits.
+    ...(typeof n === 'number' && Number.isFinite(n) && cents(n) !== n ? [`"uses.${name}" has more than two decimals: round it up`] : []),
   ]);
 }
 
@@ -77,8 +81,6 @@ export const openEntries = (entries: Entry[]): Entry[] =>
   });
 
 /** Two decimals: 0.1 + 0.2 is 0.3. */
-const cents = (n: number) => Math.round(n * 100) / 100;
-
 /** What the ledger shows as used in a month (2027-01): the real use of what ended, the expected use of what is still open. */
 export function usedIn(entries: Entry[], month: string): Record<Budget, number> {
   const used: Record<Budget, number> = { money_usd: 0, ad_tests_usd: 0, github_minutes: 0 };

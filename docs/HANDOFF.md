@@ -13,7 +13,7 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after
 2. Then WO-20, 14, 22 and 23: the whole tour. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
-- Nothing blocks the next order.
+- **A yes to the eight new work orders** (WO-20 to WO-27: the tour, the living kitchen, the six places, events, the street, the regulars, the signature dish, the city). WO-13, the first playable version, needs WO-21.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).
 - Before anything is sold: look again at the public address and phone number a personal Google account shows (plan section 13, K-ACC-09, K-ACC-11).
