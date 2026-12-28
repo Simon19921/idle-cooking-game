@@ -21,6 +21,7 @@ test.each<[string, Break, string]>([
   ['no stars', (t) => delete (t.stations as Partial<Tables['stations']>).stars, 'stations.json, stars'],
   ['places that never get dearer', (t) => (t.stations.tour.costPerPlace = 1), 'stations.json, tour.costPerPlace'],
   ['more dishes in a place than there are', (t) => (t.stations.tour.dishes = 9), 'stations.json, tour.dishes'],
+  ['leftovers for a dish that does not exist', (t) => (t.kitchen.leftovers[0]!.into = 'sushi'), 'kitchen.json: there is no station "sushi"'],
   ['an unknown field', (t) => Object.assign(t.steps[0]!, { sped: 2 }), 'steps.json, 0'],
   ['a step that gets no faster', (t) => (t.steps[0]!.speedPerLevel = 1), 'steps.json, 0.speedPerLevel'],
   ['a card for no station', (t) => (t.cards[1]!.job = { kind: 'multiply', target: 'sushi', by: 2 }), 'there is no station "sushi"'],
