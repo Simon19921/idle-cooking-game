@@ -16,7 +16,7 @@ export type Loaded =
   | { kind: 'none' }
   /** `lost` is how many newer copies could not be read. */
   | { kind: 'ok'; lost: number; saved: Saved }
-  /** There are copies and none can be read. Nothing is saved until the player chooses to start again (startAgain), and the copies stay. */
+  /** There are copies and none can be read. Nothing is saved until the player chooses to start again (startAgain), and the copies are kept. */
   | { kind: 'broken'; why: string }
   /** Written by a newer version of the game: nothing is saved over it. */
   | { kind: 'newer'; format: number };
@@ -26,13 +26,19 @@ export type Kept = { ok: true } | { ok: false; why: 'not loaded' | 'broken' | 'n
 
 export const COPIES = 3;
 const NAME = /^save-(\d{8,})\.json$/;
+/** A copy that couldn't be read when the player started again: kept out of the way, never removed, never read as the game. */
+const KEPT = /^kept-save-(\d{8,})\.json$/;
 const nameOf = (n: number) => `save-${String(n).padStart(8, '0')}.json`;
+const keptOf = (n: number) => `kept-${nameOf(n)}`;
 
 export type Store = {
   load(): Promise<Loaded>;
   save(saved: Saved): Promise<Kept>;
-  /** After a `broken` load, the player chose a new game: save() works again. The copies that can't be read are kept. */
-  startAgain(): void;
+  /**
+   * After a `broken` load, the player chose a new game. The copies that couldn't be read are renamed to kept-save-N.json,
+   * out of reach of the cleaning, for a later screen or a later version. True when save() works again.
+   */
+  startAgain(): Promise<boolean>;
 };
 
 // Two stores on the same files (two tabs, two copies of the app) are found before each write, not prevented:
@@ -40,6 +46,8 @@ export type Store = {
 export function openStore(files: Files): Store {
   /** The copies known to be good, the oldest first. Undefined until load() has looked. Only these are ever removed. */
   let good: number[] | undefined;
+  /** The copies that load() could not read, newest first. */
+  let unreadable: number[] = [];
   let last = 0;
   let newer = false;
   let broken = false;
@@ -51,12 +59,16 @@ export function openStore(files: Files): Store {
     return result;
   };
 
-  const numbers = async () => (await files.list()).flatMap((n) => Number(NAME.exec(n)?.[1] ?? NaN) || []).sort((a, b) => a - b);
+  const matching = (names: string[], pattern: RegExp) => names.flatMap((n) => Number(pattern.exec(n)?.[1] ?? NaN) || []).sort((a, b) => a - b);
+  const numbers = async () => matching(await files.list(), NAME);
   const changedSince = async () => (await numbers()).some((n) => n > last);
 
   async function load(): Promise<Loaded> {
-    const all = await numbers();
-    last = all.at(-1) ?? 0;
+    const names = await files.list();
+    const all = matching(names, NAME);
+    // A kept copy's number is never given again, so that nothing is ever renamed over it.
+    last = Math.max(all.at(-1) ?? 0, matching(names, KEPT).at(-1) ?? 0);
+    unreadable = [];
     newer = false;
     broken = false;
     const fine: number[] = [];
@@ -76,6 +88,7 @@ export function openStore(files: Files): Store {
         best ??= { kind: 'ok', lost, saved: read.saved };
       } else if (read.kind === 'newer') tooNew ??= read.format;
       else {
+        unreadable.push(n);
         why ||= read.why;
         if (!best) lost++;
       }
@@ -99,6 +112,7 @@ export function openStore(files: Files): Store {
     const text = encode(saved);
     const number = last + 1;
     const final = nameOf(number);
+    let renaming = false;
     try {
       if (await changedSince()) return changed;
       const draft = `${final}.part`;
@@ -106,16 +120,20 @@ export function openStore(files: Files): Store {
       // Read back before it counts: a full disk can keep only the start.
       if ((await files.read(draft)) !== text || decode(text).kind !== 'ok') return { ok: false, why: 'failed', message: 'The copy did not read back as it was written.' };
       if (await changedSince()) return changed;
+      renaming = true;
       await files.rename(draft, final);
     } catch (e) {
+      // Once a rename was tried, its number is taken, whatever came of it: the next save takes the one after.
+      if (renaming) last = number;
       // A rename can take effect and still report an error: then the copy is there, and it counts.
-      const there = await files.read(final).then((t) => t === text, () => false);
+      const there = renaming && (await files.read(final).then((t) => t === text, () => false));
       if (!there) return { ok: false, why: 'failed', message: String(e) };
     }
     last = number;
     good.push(number);
     // The older good copies go only now, behind three good ones, each on its own: one that won't go doesn't keep the others.
-    // A copy that could not be read is never removed: a passing read error, or a later version, may open it.
+    // A copy that could not be read is never removed: a passing read error, or a later version, may open it. startAgain() moves such
+    // copies aside, so that the next start doesn't take them for old copies of the new game.
     for (const n of good.slice(0, -COPIES)) {
       try {
         await files.remove(nameOf(n));
@@ -127,11 +145,23 @@ export function openStore(files: Files): Store {
     return { ok: true };
   }
 
+  async function startAgain(): Promise<boolean> {
+    if (!broken) return good !== undefined;
+    for (const n of [...unreadable]) {
+      try {
+        await files.rename(nameOf(n), keptOf(n));
+        unreadable = unreadable.filter((x) => x !== n);
+      } catch {
+        return false; // Still broken: nothing is saved while a copy that can't be read could later be cleaned away.
+      }
+    }
+    broken = false;
+    return true;
+  }
+
   return {
     load: () => inTurn(load),
     save: (saved) => inTurn(() => save(saved)),
-    startAgain: () => {
-      broken = false;
-    },
+    startAgain: () => inTurn(startAgain),
   };
 }

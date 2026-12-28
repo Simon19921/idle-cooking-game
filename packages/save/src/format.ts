@@ -53,6 +53,14 @@ const isCount = (v: unknown): v is number => isAmount(v) && Number.isInteger(v);
 /** The highest level of a dish or a step, the same as MAX_LEVEL in the rules (save may use only their types). Above it, a crafted code could make numbers the rules can't play with. */
 export const MAX_LEVEL = 3000;
 const isLevel = (v: unknown) => isCount(v) && v <= MAX_LEVEL;
+/**
+ * What one dish may hold in stock, all states together: far above a fridge or a freezer (hundreds). The rules never add stock
+ * above the fridge's size, so a game read with less stays below, and its ageing can't leave the range of numbers.
+ */
+export const MOST_STOCK = 1e6;
+/** Compost and the meter only grow by what the stock gives, so this only keeps a crafted code away from the very end of numbers. */
+const isBounded = (v: unknown) => isAmount(v) && v <= 1e300;
+const isStock = (s: unknown) => isFields(s) && isAmount(s.fresh) && isAmount(s.good) && isAmount(s.tired) && s.fresh + s.good + s.tired <= MOST_STOCK;
 const isIds = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
 const each = (v: unknown, good: (x: unknown) => boolean): boolean => isFields(v) && Object.values(v).every(good);
 
@@ -63,16 +71,16 @@ const FIELDS: { [K in keyof State]: (v: unknown) => boolean } = {
   coins: (v) => large(v) !== undefined,
   earned: (v) => large(v) !== undefined,
   stars: (v) => large(v) !== undefined,
-  compost: isAmount,
+  compost: isBounded,
   stations: (v) => each(v, isLevel),
   steps: (v) => each(v, isLevel),
   cards: isIds,
-  stock: (v) => each(v, (s) => isFields(s) && isAmount(s.fresh) && isAmount(s.good) && isAmount(s.tired)),
+  stock: (v) => each(v, isStock),
   freezer: isIds,
   favourite: (v) => v === null || typeof v === 'string',
   fridgeBell: (v) => isCount(v) && v > 0,
   herbs: (v) => v === null || (isFields(v) && typeof v.station === 'string' && isCount(v.ticks) && v.ticks > 0),
-  meter: (v) => isFields(v) && isAmount(v.used) && isAmount(v.wasted),
+  meter: (v) => isFields(v) && isBounded(v.used) && isBounded(v.wasted),
 };
 
 function large(v: unknown): Num | undefined {
