@@ -240,6 +240,9 @@ The week-by-week version is in [file 10](research/10-marketing.md).
 
 New for the game: a pacing simulator (first version already in [`balance/`](../balance/)), a guard that opens every old save, a content adder. A ready draft of the short instruction file is in [file 11](research/11-claude-setup.md), section 5. **Sharing between projects:** copy by hand for now; after the first release, one private plugin collection holds what both projects use.
 
+### The team (owner, 2026-12-28)
+Each work order has one lead, its main session, and up to eight specialists it calls when the order needs them: game designer, architect, engine, content, interface, art, testing and balance, release. Who owns which folders, what only the lead decides, and how the stages below match ChatGPT's waves are in [the team](TEAM.md). The limits stay the policy's: two sessions and four subagents at once.
+
 ### When to leave the main session
 **Start a new session when any one of these is true:**
 1. A milestone is finished.

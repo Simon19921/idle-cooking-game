@@ -2,6 +2,10 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-28 · One lead, eight specialists
+The owner asked to use the multi-agent plan of ChatGPT's review: each work order has a lead session and eight specialist roles, each owning its folders, with shared contracts changed only through the lead. Written in [the team](TEAM.md), with `.claude/agents/`, `.claude/rules/` and a hook that sends a session back while `npm run check` fails. Kept from this project: the work orders as the schedule, the policy's limits and models, the reviewers. Left out: Claude Code agent teams (experimental, terminal only), and Haiku for data until the owner adds a policy line.
+**Would change if** the roles cost more than they save at 8 hours a week, or agent teams leave the experimental stage.
+
 ## 2026-12-27 · The starting levels and budgets are approved (A-07, assumptions 3 and 4)
 The owner said yes to the values of [the policy](../ops/policy.yaml), the only place that holds them: what Claude does alone, reports or asks, $0 without asking and $50 at most a month, ad tests counted apart. Draft pull requests no longer need a yes; merging still does, each time.
 **Would change if** the owner raises a level as trust grows, or a budget is too tight.

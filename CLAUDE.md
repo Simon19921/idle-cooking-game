@@ -11,6 +11,11 @@ This file adds to them, and wins where the two differ.
 - Read `docs/HANDOFF.md` (where things stand) and `docs/BRIEF.md` (what the owner asked). Open `docs/PLAN.md`, `docs/GAME-DESIGN.md` and the research only for the part you need: search first.
 - The choices in section 13 of the plan are the owner's. Don't treat a recommendation as decided until they answered.
 
+## The team (owner, 2026-12-28)
+- One lead, eight specialists: [`docs/TEAM.md`](docs/TEAM.md) says who owns which folders, what only the lead decides, and how parts run at once. Every session follows it, and any AI that takes over.
+- The main session of a work order is the lead. It hands parts to the roles in `.claude/agents/`, passing the model of the policy role the table names.
+- `.claude/rules/` loads short rules for the folder being read or edited. `.claude/settings.json` sends a session back while `npm run check` fails.
+
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
