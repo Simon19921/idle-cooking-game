@@ -37,7 +37,7 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 | Mar 29 to Apr 25 | **0.8 Tour and shop** | **All six places**, each with its rule and scenery. Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | Every mix of rules can be finished; a purchase, a refund and a reinstall all behave; airplane mode works everywhere |
 | Apr 26 to May 16 | **0.9 Closed test** | 20 to 25 testers on Google Play (at least 12 must stay 14 days in a row) | 14 days reached, no lost save |
 | May 17 to 30 | Google's review | Usually 7 days or less. Meanwhile: web demo, store page | Production access given |
-| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines | Crash rate under 0.5% |
+| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines. With the kitchen garden: compost grows bonuses kept for good | Crash rate under 0.5% |
 | **Jun 28** | **1.1 Worldwide**, "The Street" | Chapter 2 (finished places reopen as kitchens you delegate). The first lap lasts 8 days to 3 weeks, so something new must be ready | Live in all chosen countries |
 | Jul 26 | Gate 1 | Small fixes in between | Section 2 |
 | Aug 9 | **1.2 Regulars** | Eight guests with requests, second event kitchen, one new place | |
