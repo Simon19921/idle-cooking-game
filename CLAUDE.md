@@ -1,6 +1,6 @@
 # Idle cooking game
 
-An idle cooking game for Android, offline first. The code is a skeleton: the packages are still empty.
+An idle cooking game for Android, offline first. The code is at its start: what exists is in `docs/HANDOFF.md`.
 
 ## Shared rules
 The general rules are in one place for all projects. If "Shared rules for all my projects" is not already in your context, read it before anything else and follow it:
@@ -32,6 +32,7 @@ This file adds to them, and wins where the two differ.
 
 ## Code and facts
 - What each package owns and may use is in `docs/ARCHITECTURE.md`, section 3. `rules`, `num` and `data` never read a date, a timer or a random number: the check refuses it, and a comment can't switch it off.
+- Every number, text, card and event is a table in `packages/data/src/tables/`, with its schema beside it. A text always has its French.
 - Versions are pinned exactly. TypeScript stays on 6.0 for now (K-TECH-16).
 - A checked fact has one home, `knowledge/`: cite its id, such as K-PLAY-07, instead of repeating it. Its rules are in `knowledge/README.md`. Decisions go in `docs/DECISIONS.md`.
 - When a work order ends, rewrite `docs/HANDOFF.md` (under 40 lines) and update `docs/PROGRESS.md`.

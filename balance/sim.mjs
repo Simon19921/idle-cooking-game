@@ -1,7 +1,7 @@
 // Plays the balance draft with a simple player who always buys the purchase that pays back fastest.
 // Run: node balance/sim.mjs
 import { readFileSync } from 'node:fs';
-const d = JSON.parse(readFileSync(new URL('./stations.json', import.meta.url)));
+const d = JSON.parse(readFileSync(new URL('../packages/data/src/tables/stations.json', import.meta.url)));
 const H = 3600;
 
 const PLAYERS = {

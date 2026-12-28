@@ -4,6 +4,8 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2026-12-28 | Names of the first dishes and cards, in English and French as written in Québec (rôties, cari, fin de semaine) | The game is made in Québec |
+| 2026-12-28 | First prices of the three steps and of the first three cards | A start for the robot player to test, not a judgement |
 | 2026-12-27 | Six places at launch: Corner Kitchen, Bakery, Harbour Grill, Mountain Hut, Night Market, Banquet Hall | Each gives its rule a natural reason, and looks different in cut paper |
 | 2026-12-27 | Six dishes in each place, instead of eight in one kitchen | In the simulation the seventh dish came long after the best moment to leave |
 | 2026-12-27 | A place lasts about a day and a half with four visits a day, and a lap ten days | Keeps the length already planned for one kitchen |
