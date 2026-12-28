@@ -4,6 +4,8 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2026-12-28 | The three steps cost 10 million times more, and each level 10 times the one before (was 2.2) | With the first prices the robot player could leave the first place after 16 minutes. The line now waits until late in each place, and the plan's 1.5 to 4 days hold |
+| 2026-12-28 | The robot player's targets: from half to twice the design's pace table, and the plan's 1.5 to 4 days for the first place | The table came from a first simulation, so it guides more than it binds |
 | 2026-12-28 | Leftovers of the first place: roast goes into toast, toast and pie into soup, pasta and curry into pie | Simple chains that make sense on a plate |
 | 2026-12-28 | Everything in the fridge ages at the same moment, every 10 minutes; bread is dry and doesn't age | Easy to see and to plan for |
 | 2026-12-28 | Compost buys herbs: one dish sells 1.5 times better for 5 minutes | Even waste is good for something |
