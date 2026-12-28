@@ -69,5 +69,12 @@
     "scale": 25,
     "lifetimeAtScale": 2000000000.0,
     "bonusPerStar": 0.05
+  },
+  "tour": {
+    "places": 6,
+    "dishes": 6,
+    "costPerPlace": 4,
+    "secondPlaceCost": 1.5,
+    "lapsToTest": 10
   }
 }

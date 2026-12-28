@@ -37,6 +37,14 @@ export function balanceProblems(data: unknown): string[] {
     if (!isRow(g)) problems.push(`${group} is missing`);
     else for (const k of keys) above(g, k, 0, group);
   }
+  const tour = data.tour;
+  if (!isRow(tour)) problems.push('tour is missing');
+  else {
+    for (const k of ['places', 'dishes', 'lapsToTest']) if (!Number.isInteger(tour[k]) || (tour[k] as number) < 1) problems.push(`tour.${k} must be a whole number of 1 or more`);
+    above(tour, 'costPerPlace', 1, 'tour');
+    above(tour, 'secondPlaceCost', 0, 'tour');
+    if (typeof tour.dishes === 'number' && tour.dishes > stations.length) problems.push(`tour.dishes must not be above the ${stations.length} stations`);
+  }
   // The design: the meter never goes under x1 and stops at its maximum.
   const w = data.wasteMeter;
   if (isRow(w)) {

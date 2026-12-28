@@ -11,20 +11,23 @@ const PLAYERS = {
   keen:   { sessions: [[7, 5], [10, 5], [12, 8], [15, 5], [18, 10], [21, 15]], waste: d.wasteMeter.engaged, boost: 1.5, firstDay: 40 },
 };
 
+// A place of the tour: its dishes, and how much dearer (cost) and richer (income) it is than the first one.
+const FIRST = { dishes: d.stations, cost: 1, income: 1 };
 const mult = (n) => d.milestoneMultiplier ** d.milestones.filter((m) => n >= m).length;
-const income = (n) => d.stations.reduce((s, st, i) => s + st.income * n[i] * mult(n[i]), 0);
 
-function run(player, stars, days) {
-  const n = d.stations.map(() => 0);
+function run(player, stars, days, place = FIRST) {
+  const dishes = place.dishes.map((st) => ({ ...st, cost: st.cost * place.cost, income: st.income * place.income }));
+  const income = (n) => dishes.reduce((s, st, i) => s + st.income * n[i] * mult(n[i]), 0);
+  const n = dishes.map(() => 0);
   // stars come from lifetime earnings, so a new kitchen starts from what was already earned
-  const s = { t: 0, cash: 6, life: (stars / d.stars.scale) ** 2 * d.stars.lifetimeAtScale, log: {}, gaps: [], last: 0 };
+  const s = { t: 0, cash: 6 * place.cost, life: (stars / d.stars.scale) ** 2 * d.stars.lifetimeAtScale, log: {}, gaps: [], last: 0 };
   const global = (1 + d.stars.bonusPerStar * stars) * player.waste;
   const mark = (k) => { s.log[k] ??= s.t; };
   const starsNow = () => Math.floor(d.stars.scale * Math.sqrt(s.life / d.stars.lifetimeAtScale));
 
   const best = () => {
     let b = null;
-    d.stations.forEach((st, i) => {
+    dishes.forEach((st, i) => {
       if (i > 0 && n[i - 1] < 5) return; // the next station shows after 5 levels of the one before
       const next = d.milestones.find((m) => m > n[i]);
       for (const target of [n[i] + 1, next]) {
@@ -42,7 +45,7 @@ function run(player, stars, days) {
   const play = (seconds) => {
     const end = s.t + seconds;
     while (s.t < end) {
-      const rate = Math.max(income(n) * global * player.boost, 0.5); // 0.5/s = making toast by hand
+      const rate = Math.max(income(n) * global * player.boost, 0.5 * place.income * global); // making the first dish by hand
       const b = best();
       const wait = Math.max(0, (b.step - s.cash) / rate);
       const dt = Math.min(wait, end - s.t);
@@ -50,7 +53,7 @@ function run(player, stars, days) {
       if (s.t >= end) break;
       s.cash -= b.step; n[b.i]++;
       s.gaps.push([s.t, s.t - s.last]); s.last = s.t;
-      if (n[b.i] === 1) mark(d.stations[b.i].id);
+      if (n[b.i] === 1) mark(dishes[b.i].id);
       if (starsNow() >= stars + 25) mark('clean-out ready (+25 stars)');
       if (starsNow() >= stars * 2 + 50) mark('clean-out worth double');
       s.t += 0.4; // time to tap
@@ -91,4 +94,20 @@ for (const [name, p] of Object.entries(PLAYERS)) {
     total += t; steps.push(`${stars} stars: ${fmt(t)}`); stars = stars * 2 + 50;
   }
   console.log(`  length of each kitchen         ${steps.join(' | ')} | total ${fmt(total)}`);
+}
+
+// The tour: each place is left when its stars would double (plus 50), and the next one is dearer and richer.
+const T = d.tour;
+const placeAt = (i) => ({ dishes: d.stations.slice(0, T.dishes), cost: i === 0 ? 1 : T.secondPlaceCost * T.costPerPlace ** i, income: Math.sqrt(T.costPerPlace) ** i });
+console.log(`\n== the tour, ${T.places} places a lap, ${T.lapsToTest} laps`);
+for (const [name, p] of Object.entries(PLAYERS)) {
+  let stars = 0;
+  const times = [];
+  for (let i = 0; i < T.places * T.lapsToTest; i++) {
+    const t = run(p, stars, 60, placeAt(i)).log['clean-out worth double'];
+    if (!t) { console.log(`  ${name}: place ${i + 1} takes more than 60 days`); break; }
+    times.push(t); stars = stars * 2 + 50;
+  }
+  const lap = (l) => times.slice(l * T.places, (l + 1) * T.places).reduce((a, b) => a + b, 0);
+  console.log(`  ${name.padEnd(7)} first places ${times.slice(0, 6).map(fmt).join(', ')} | lap 1: ${fmt(lap(0))}, lap 2: ${fmt(lap(1))}, lap ${T.lapsToTest}: ${fmt(lap(T.lapsToTest - 1))} | longest later place ${fmt(Math.max(...times.slice(1)))}`);
 }

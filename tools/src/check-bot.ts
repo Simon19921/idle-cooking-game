@@ -7,4 +7,5 @@ const run = spawnSync(process.execPath, [join(root, 'balance/sim.mjs')], { encod
 const problems: string[] = [];
 if (run.status !== 0) problems.push(`the simulation stopped: ${run.error?.message ?? run.stderr}`);
 else if (!run.stdout.includes('length of each kitchen') || /NaN|Infinity|undefined/.test(run.stdout)) problems.push('the simulation gave no usable result: run node balance/sim.mjs to see it');
+else if (run.stdout.includes('more than 60 days')) problems.push('the simulated player gets stuck in a kitchen for more than 60 days: run node balance/sim.mjs to see where');
 finish('bot', problems, 'the pacing simulation runs (its targets come with WO-08)');

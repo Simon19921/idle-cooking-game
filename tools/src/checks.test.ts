@@ -21,6 +21,8 @@ test.each<[string, (d: ReturnType<typeof balance>) => void]>([
   ['a waste meter under x1', (d) => (d.wasteMeter.passive = 0.5)],
   ['a waste meter past its maximum', (d) => (d.wasteMeter.engaged = 3)],
   ['no stars', (d) => delete d.stars],
+  ['places that never get dearer', (d) => (d.tour.costPerPlace = 1)],
+  ['more dishes in a place than there are', (d) => (d.tour.dishes = 9)],
 ])('%s is refused', (_, spoil) => {
   const d = balance();
   spoil(d);

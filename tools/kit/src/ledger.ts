@@ -76,13 +76,16 @@ export const openEntries = (entries: Entry[]): Entry[] =>
     return last?.result === 'starting' ? [last] : [];
   });
 
+/** Two decimals: 0.1 + 0.2 is 0.3. */
+const cents = (n: number) => Math.round(n * 100) / 100;
+
 /** What the ledger shows as used in a month (2027-01): the real use of what ended, the expected use of what is still open. */
 export function usedIn(entries: Entry[], month: string): Record<Budget, number> {
   const used: Record<Budget, number> = { money_usd: 0, ad_tests_usd: 0, github_minutes: 0 };
   const counted = [...entries.filter((e) => e.result === 'done' || e.result === 'failed'), ...openEntries(entries)];
   for (const e of counted) {
     if (!e.time.startsWith(month)) continue;
-    for (const [name, n] of Object.entries(e.uses ?? {})) used[name as Budget] += n;
+    for (const [name, n] of Object.entries(e.uses ?? {})) used[name as Budget] = cents(used[name as Budget] + n);
   }
   return used;
 }
@@ -148,7 +151,7 @@ export function start(workspace: string, policy: Policy, job: Start, now = new D
     if (spends && uses[spends] === undefined) return no(`"${action}" spends: say how much, such as --uses ${spends}=5.`);
     const used = usedIn(entries, time.slice(0, 7));
     for (const [name, n] of Object.entries(uses) as [Budget, number][]) {
-      const total = used[name] + n;
+      const total = cents(used[name] + n);
       const { ask, hard } = policy.budgets[name];
       if (total > hard) return no(`"${name}" would reach ${total} this month, past its hard limit of ${hard}. Only a change of the policy by the owner allows it.`);
       if (n > 0 && total > ask && who !== 'owner' && !isText(approval)) return no(`"${name}" would reach ${total} this month, past ${ask}: ask the owner first.`);

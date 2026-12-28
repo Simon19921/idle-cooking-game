@@ -9,7 +9,7 @@ What must exist for Claude to do almost everything alone, from section 15 of [th
 - [x] Your yes to the starting levels and budgets in [the policy](policy.yaml), on 2026-12-27
 
 ## Before the first Android build (WO-10)
-1. [ ] Create a personal [Google Play developer account](https://play.google.com/console/signup). It costs $25 once, and Google checks your identity. Know first what everyone will see: your legal name, your country and the developer email; and once the game earns money, your full address too.
+1. [ ] Create a personal [Google Play developer account](https://play.google.com/console/signup). It costs $25 once, and Google checks your identity. Know first what everyone will see: your legal name, your country and the developer email; and once the game earns money, your full address and a phone number too.
 2. [ ] Make the signing key. Claude prepares the steps then; you keep the key and its password somewhere safe, outside the project.
 3. [ ] Put the key and its password in [the project's secrets on GitHub](https://github.com/Simon19921/idle-cooking-game/settings/secrets/actions).
 4. [ ] Create the service account that lets a script upload test builds, with [Google's guide](https://developers.google.com/android-publisher/getting_started), and put its key on the same secrets page.
