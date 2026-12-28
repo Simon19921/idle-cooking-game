@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { loadFacts, readFacts, staleFacts } from './knowledge.ts';
+import { readFacts, staleFacts } from './knowledge.ts';
 
 const HEAD = '| id | fact | status | source | read | recheck_by | kept by |\n|---|---|---|---|---|---|---|\n';
 const GOOD = ['K-TEST-01', 'A fact.', 'verified', '[page](https://example.com/)', '2026-12-25', '2027-03-28', 'Claude'];
@@ -42,8 +42,4 @@ test('only facts past their date are listed, the oldest first', () => {
   const { facts } = readFacts({ 'a.md': file(GOOD, ['K-TEST-02', 'Older.', ...GOOD.slice(2, 5), '2027-01-31', 'Claude']) });
   expect(staleFacts(facts, '2027-01-31')).toEqual([]);
   expect(staleFacts(facts, '2027-03-29').map((f) => f.id)).toEqual(['K-TEST-02', 'K-TEST-01']);
-});
-
-test("the project's own facts are complete", () => {
-  expect(loadFacts().problems).toEqual([]);
 });

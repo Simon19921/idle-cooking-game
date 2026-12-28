@@ -6,7 +6,8 @@
   "workspaces": [
     "packages/*",
     "apps/*",
-    "tools"
+    "tools",
+    "tools/kit"
   ],
   "engines": {
     "node": ">=24"
@@ -17,7 +18,9 @@
     "lint": "eslint . --max-warnings 0",
     "types": "tsc -b",
     "test": "vitest run",
-    "facts": "node tools/src/facts.ts"
+    "facts": "node tools/src/facts.ts",
+    "office": "node tools/kit/src/cli.ts",
+    "report": "node tools/kit/src/cli.ts report"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

@@ -2,6 +2,10 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-27 · The starting levels and budgets are approved (A-07, assumptions 3 and 4)
+The owner said yes to the values of [the policy](../ops/policy.yaml), the only place that holds them: what Claude does alone, reports or asks, $0 without asking and $50 at most a month, ad tests counted apart. Draft pull requests no longer need a yes; merging still does, each time.
+**Would change if** the owner raises a level as trust grows, or a budget is too tight.
+
 ## 2026-12-27 · The architecture is approved (A-01 to A-10)
 The owner approved [the architecture](ARCHITECTURE.md) with its work orders, the phone test before the back office. The reasons, and what would change each one, are in [its section 17](ARCHITECTURE.md#17-decisions).
 
@@ -13,12 +17,12 @@ The owner approved [the architecture](ARCHITECTURE.md) with its work orders, the
 | A-04 | Scripts decide whether work is done; AI review is advice | approved 2026-12-27 |
 | A-05 | Every outside service behind an interface with a fake | approved 2026-12-27 |
 | A-06 | One pure rules package for the game, the robot player and a later server | approved 2026-12-27 |
-| A-07 | Autonomy levels in a policy file, raised by the owner only | approved 2026-12-27; the levels themselves are confirmed in WO-03 |
+| A-07 | Autonomy levels in a policy file, raised by the owner only | approved 2026-12-27; the levels themselves too, see above |
 | A-08 | Separate test and production projects for every service | approved 2026-12-27 |
 | A-09 | Nothing runs on a local PC | approved 2026-12-27 |
 | A-10 | The engine is PixiJS + Capacitor | approved, then confirmed by the phone test below |
 
-**The seven assumptions of [section 18](ARCHITECTURE.md#18-assumptions-to-confirm)** were approved with the rest of the document, not answered one by one. The owner answered part of number 6 (hours, account) directly. Numbers 3 and 4 (levels, money budget) are asked again in WO-03, before anything relies on them. Until then nothing is spent without asking.
+**The seven assumptions of [section 18](ARCHITECTURE.md#18-assumptions-to-confirm)** were approved with the rest of the document, not answered one by one. The owner answered part of number 6 (hours, account) directly. Numbers 3 and 4 (levels, money budget) were asked again in WO-03 and answered the same day, see above.
 
 ## 2026-12-25 to 2026-12-27 · The plan's five choices
 The full answers are in [section 13 of the plan](PLAN.md#13-your-decisions).

@@ -13,8 +13,15 @@ This file adds to them, and wins where the two differ.
 
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
-- `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
-- `npm start`: the game in a browser. `npm run facts`: the facts to read again.
+- `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
+- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report.
+- `npm run office -- …`: moves a work order, and goes around every outside action ([how](tools/kit/README.md#commands)).
+
+## Back office
+- `ops/policy.yaml` says what you may do and spend. Only the owner changes it. While it says `approved: false`, ask before anything that leaves the repository.
+- Work comes from `ops/work-orders/`: take the next approved order, and move it with the command, never by hand.
+- Anything that leaves the repository (upload, publication, spending) goes through the ledger: `start`, push that line, act, look outside, `finish`.
+- `tools/kit/` is meant for other projects too: no name of this game, of a person or of an account in it.
 
 ## Code and facts
 - What each package owns and may use is in `docs/ARCHITECTURE.md`, section 3. `rules`, `num` and `data` never read a date, a timer or a random number: the check refuses it, and a comment can't switch it off.

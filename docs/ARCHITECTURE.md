@@ -1,7 +1,7 @@
 # Master architecture (Work Order 00)
 
 **Status: approved by the owner on 2026-12-27, with the work orders.** The phone test (WO-04) comes before the back office (WO-03).
-Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [work-orders/](work-orders/README.md).
+Written 2026-12-26 from the owner's Work Order 00 (sent 2026-12-25, 21:38 Toronto time), [the plan](PLAN.md), [the design](GAME-DESIGN.md) and [the research](research/). The numbered work orders are in [ops/work-orders/](../ops/work-orders/).
 
 **In one paragraph:** the system has two halves. The **game** (Leftover Lane) is a set of small modules around one pure rules package, with every outside service behind an interface. The **back office** is what builds and runs it: a verified knowledge base, work orders as a persistent queue, a policy file that holds budgets, permissions and autonomy levels, an append-only ledger that prevents duplicate actions, and checks that a script can run. The back office knows nothing about cooking, so the same kit can run another business (the kitchen app, a next game) in its own workspace, with its own money, accounts and limits.
 
@@ -108,7 +108,7 @@ Each module is its own package with its own tests, and can be tested with no scr
 
 ```text
 packages/num  packages/data  packages/rules  packages/save  packages/services  packages/bot
-apps/game     android/       edge/           tools/
+apps/game     android/       edge/           tools/        tools/kit (the shared back-office kit)
 ops/          (the back office files of this business, section 9)
 knowledge/    (the verified facts, section 5)
 ```
@@ -203,7 +203,7 @@ Every kind of action has a level. Levels live in the policy file, so the owner r
 
 ## 8. Budgets, permissions and limits
 
-One file per business, `ops/policy.yaml`, read by every session and every script. Example with the proposed starting values:
+One file per business, [`ops/policy.yaml`](../ops/policy.yaml), read by every session and every script. **That file has the values that count;** this is the example first proposed:
 
 ```yaml
 business: leftover-lane
@@ -236,7 +236,7 @@ paused: []                      # e.g. [feedback_triage, android_build]
 
 ## 9. Jobs, queues, retries and recovery
 
-**The queue is the repository.** It survives every session, needs no server and costs nothing. The planning list in [work-orders/](work-orders/README.md) moves into this format in WO-03.
+**The queue is the repository.** It survives every session, needs no server and costs nothing. The planning list moved into this format in WO-03; how to use it is in [the back office](../ops/README.md).
 
 ```text
 ops/

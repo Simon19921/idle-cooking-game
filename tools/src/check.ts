@@ -17,6 +17,7 @@ const checks: [string, () => string[]][] = [
   ['save guard', () => ['tools/src/check-saves.ts']],
   ['bot', () => ['tools/src/check-bot.ts']],
   ['knowledge', () => ['tools/src/check-knowledge.ts']],
+  ['back office', () => ['tools/kit/src/cli.ts', 'check']],
 ];
 
 if (Number(process.versions.node.split('.')[0]) < 24) {

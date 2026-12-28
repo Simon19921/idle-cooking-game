@@ -6,8 +6,9 @@ What is done. What comes next, and what waits for the owner, is in [the handover
 
 | Order | State |
 |---|---|
-| [WO-01, knowledge base and first decisions](work-orders/README.md#wo-01--knowledge-base-and-first-decisions) | done 2026-12-27 |
-| [WO-02, skeleton and checks](work-orders/README.md#wo-02--repository-skeleton-and-checks) | done 2026-12-27 |
+| [WO-01, knowledge base and first decisions](../ops/work-orders/WO-01.md) | done 2026-12-27 |
+| [WO-02, skeleton and checks](../ops/work-orders/WO-02.md) | done 2026-12-27 |
+| [WO-03, back-office kit](../ops/work-orders/WO-03.md) | done 2026-12-27 |
 | [WO-04, phone test](DECISIONS.md) | passed 2026-12-27 on the owner's Pixel 9a; the test purchase is still to do. The throwaway app is not in `main`: its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial) |
 
 ## Research
@@ -42,4 +43,4 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win. Their verified 
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
-**Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](work-orders/README.md), with the phone test before the back office.
+**Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](../ops/work-orders/), with the phone test before the back office.
