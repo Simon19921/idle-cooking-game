@@ -9,7 +9,13 @@
   ],
   "references": [
     {
+      "path": "../num"
+    },
+    {
       "path": "../rules"
+    },
+    {
+      "path": "../data"
     }
   ]
 }

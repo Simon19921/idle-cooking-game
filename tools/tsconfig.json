@@ -16,6 +16,12 @@
     },
     {
       "path": "../packages/data"
+    },
+    {
+      "path": "../packages/rules"
+    },
+    {
+      "path": "../packages/save"
     }
   ]
 }
