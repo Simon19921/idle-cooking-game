@@ -160,10 +160,12 @@ The repo is public since Dec 27, 2026, so a GitHub branch rule could force check
 | Ad the player may choose | Reward | Per day |
 |---|---|---|
 | On return | Away earnings x2 | 4 |
-| Rush hour | Income x2 for 30 minutes | 4 |
+| Rush hour | Income x2 for 30 minutes. Each ad adds 30 more, so up to 2 hours in a row | 4 |
 | Delivery truck | A crate, shown before | 3 |
 | Event | A second try, tickets | 2 |
 | Errand taxi, from 1.1 | Every errand cook home 3 hours early | 1 |
+
+Ads can't be chosen by length, and a partly watched ad pays nothing (K-ADS-14, K-ADS-15). A bigger reward comes from more ads, each paying its own share (decision of 2026-12-28).
 
 **Shop**
 

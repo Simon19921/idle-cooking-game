@@ -38,6 +38,10 @@ It is an exception to K-OWN-04 and to the plan's "an offline save is never ranke
 Left out: Play Games (needs the Play account and our own plugin for Capacitor 9, and only works in installed Play builds, so not before about April); Supabase now (its free tier pauses after 7 quiet days and keeps no backups, K-SERV-13 and K-SERV-14).
 **Would change if** strangers or cheating spoil the board, the free limits are reached, or the owner wants the board after launch: then it moves to the 2.0 plan, with scores checked by the server.
 
+## 2026-12-28 · Rush hour ads stack instead of coming in lengths
+The owner asked for short, medium and full ads paying part, more or all of a reward. AdMob doesn't allow it: the ad sets its own length and a partly watched ad pays nothing (K-ADS-14, K-ADS-15). The owner chose stacking instead: each Rush hour ad gives 30 minutes of x2, and each further ad adds 30 more, within the 4 a day of [the plan's section 6](PLAN.md#6-money-ads-bundles-events). Every ad pays its own share, so stopping early loses nothing.
+**Would change if** AdMob lets an app choose the length, or players find stacking tedious in the tests.
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 
