@@ -1,28 +1,19 @@
-// The game in the browser: a new kitchen that grows, as in the design's first ten minutes (WO-13).
+// The game in the browser: the saved kitchen, or a new one that grows, as in the design's first ten minutes (WO-13).
 // The kitchen scene above, the menus below; both only read the game, and every tap goes to the rules as an action.
 import { data, type Language } from '@leftover-lane/data';
-import { type Action, newGame, type State } from '@leftover-lane/rules';
+import type { Action } from '@leftover-lane/rules';
+import type { Storage } from '@leftover-lane/services';
 import { Application } from 'pixi.js';
 import { Loop } from './loop.ts';
 import { MenusView } from './menus/dom.ts';
 import { wordsFor } from './menus/format.ts';
+import { NoticeView } from './notice.ts';
 import { KitchenView } from './scene/draw.ts';
 import { HEIGHT, WIDTH } from './scene/layout.ts';
 import { KitchenScene, type Options } from './scene/model.ts';
-
-/**
- * WHERE A SAVE SESSION PLUGS IN (WO-07): it gives the game to start from, and is told after each action the rules took.
- * Until it exists, every visit is a new game and nothing is kept.
- */
-export type Session = {
-  readonly start: State;
-  acted(state: Readonly<State>, action: Action): void;
-};
-export function session(): Session {
-  // The seed only decides the guests' tips: any number will do.
-  const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
-  return { start: newGame(data, seed), acted: () => undefined };
-}
+import { browserClock } from './services.ts';
+import { startSession, watchPage } from './session.ts';
+import { webStorage } from './storage.ts';
 
 /** How often the menus are filled again, in milliseconds: about four times a second. */
 const MENUS_EVERY_MS = 250;
@@ -37,11 +28,20 @@ const options: Options = {
   light: query.has('light'),
 };
 
-const game = session();
+// The saved game, kept in the browser's storage. A browser that refuses storage (some private windows) plays on, unsaved, and says so.
+let storage: Storage | null = null;
+try {
+  storage = webStorage(localStorage);
+} catch {
+  storage = null;
+}
+// The seed only decides the guests' tips of a new game: any number will do.
+const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
+const game = await startSession({ storage, clock: browserClock, data, seed });
 const loop = new Loop(game.start, data);
-const act = (action: Action) => {
-  if (!loop.act(action)) game.acted(loop.state, action);
-};
+game.play(loop);
+watchPage(game, { win: window, doc: document });
+const act = (action: Action) => void loop.act(action);
 
 const scene = new KitchenScene(data);
 const app = new Application();
@@ -56,6 +56,7 @@ root.style.cssText = 'margin:0 auto;max-width:480px;font:16px Georgia,serif;colo
 app.canvas.style.cssText = 'display:block;width:100%;height:auto;touch-action:manipulation';
 
 const menus = new MenusView(data, words, () => loop.state, act);
+const notice = new NoticeView(game, words);
 
 // The "less movement" setting: it shows with the kitchen, since nothing moves before.
 const less = document.createElement('label');
@@ -65,10 +66,11 @@ box.type = 'checkbox';
 box.checked = options.motion === 'less';
 box.addEventListener('change', () => (options.motion = box.checked ? 'less' : 'full'));
 less.append(box, words('setting.less-movement'));
-root.append(menus.top, app.canvas, menus.panels, less);
+root.append(menus.top, notice.box, app.canvas, menus.panels, less);
 
 const refresh = () => {
   const m = menus.render();
+  notice.render();
   // `hidden` alone loses to the inline display rule of the canvas.
   app.canvas.style.display = m.kitchen ? 'block' : 'none';
   less.style.display = m.kitchen ? '' : 'none';

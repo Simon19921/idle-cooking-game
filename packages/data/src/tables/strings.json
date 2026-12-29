@@ -68,5 +68,17 @@
   "postcard.condition": { "en": "Opens when {need} stars are waiting. Now: {have}.", "fr": "S'ouvre quand {need} étoiles attendent. Pour l'instant : {have}." },
   "postcard.go": { "en": "Pack up and move on", "fr": "Plier bagage et repartir" },
   "postcard.gain": { "en": "+{n} stars, +{p}% income", "fr": "+{n} étoiles, +{p} % de revenus" },
-  "postcard.confirm": { "en": "Tap again: you keep stars and cards, and leave coins and dishes behind", "fr": "Touchez encore : vous gardez étoiles et fiches, et laissez pièces et plats derrière vous" }
+  "postcard.confirm": { "en": "Tap again: you keep stars and cards, and leave coins and dishes behind", "fr": "Touchez encore : vous gardez étoiles et fiches, et laissez pièces et plats derrière vous" },
+  "time.hours-minutes": { "en": "{h} h {m} min", "fr": "{h} h {m} min" },
+  "time.minutes": { "en": "{m} min", "fr": "{m} min" },
+  "notice.away": { "en": "While you were away ({time}), the kitchen made {n} coins.", "fr": "Pendant votre absence ({time}), la cuisine a gagné {n} pièces." },
+  "notice.held": { "en": "{time} away is waiting for a time check before it pays.", "fr": "{time} d'absence sont en attente d'une vérification de l'heure avant de rapporter." },
+  "notice.seen": { "en": "Got it", "fr": "Compris" },
+  "notice.broken": { "en": "Your saved game could not be read, so a new one started. The old copies are kept aside.", "fr": "Votre partie sauvegardée n'a pas pu être lue : une nouvelle partie a commencé. Les anciennes copies sont gardées de côté." },
+  "notice.start-again": { "en": "Save this new game", "fr": "Sauvegarder cette nouvelle partie" },
+  "notice.start-failed": { "en": "The old copies could not be put aside, so the game isn't being saved yet.", "fr": "Les anciennes copies n'ont pas pu être mises de côté : la partie n'est pas encore sauvegardée." },
+  "notice.newer": { "en": "This game was saved by a newer version. Nothing is saved over it here.", "fr": "Cette partie a été sauvegardée par une version plus récente. Rien n'est sauvegardé par-dessus ici." },
+  "notice.not-saving": { "en": "The game isn't being saved right now.", "fr": "La partie n'est pas sauvegardée en ce moment." },
+  "notice.reloaded": { "en": "This game was saved in another window, so it goes on from there.", "fr": "Cette partie a été sauvegardée dans une autre fenêtre : elle reprend à partir de là." },
+  "notice.older-copy": { "en": "The latest save could not be read, so an earlier one was loaded.", "fr": "La dernière sauvegarde n'a pas pu être lue : une sauvegarde plus ancienne a été chargée." }
 }
