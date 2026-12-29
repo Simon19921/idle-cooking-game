@@ -6,18 +6,21 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
 - The project is set up: empty packages, one check command, a page that only says it starts.
 - [The back office](../ops/README.md) exists: policy, queue, ledger, report. The owner approved its levels and budgets.
+- **New direction (2026-12-27):** single player first, a tour of places that never ends, a livelier kitchen ([decisions](DECISIONS.md)). Claude works through the orders and merges on its own ([how](../CLAUDE.md)); its choices are in [the list](CHOICES.md).
 
 ## Next
-1. **WO-05, large numbers and data tables**, then WO-06, the rules of the game.
+1. **WO-05, large numbers and data tables**, then WO-06 (rules), then WO-07, 08, 09 and 21, and WO-13: the first playable version, in the browser.
+2. Then WO-20, 14, 22 and 23: the whole tour. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
-- Nothing blocks the next order.
+- **A yes to the eight new work orders** (WO-20 to WO-27: the tour, the living kitchen, the six places, events, the street, the regulars, the signature dish, the city). WO-13, the first playable version, needs WO-21.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
-- Later: create the personal Google Play account. The test purchase needs it (rest of WO-04).
-- Before anything is sold: look again at the public address a personal Google account shows (plan section 13, K-ACC-09).
+- Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).
+- Before anything is sold: look again at the public address and phone number a personal Google account shows (plan section 13, K-ACC-09, K-ACC-11).
 - Before launch: the steps to secure the name, at the end of [the name check](research/15-name-check.md#chosen-name-leftover-lane-deeper-check-2026-12-26).
 
 ## Open risks
+- The simulation says the endless tour holds, but it leaves out cards and the rules of the places. WO-20 proves it on the real rules.
 - No cheap phone was tested, by the owner's choice. Look again when testers join in version 0.1.
 - Three Google dates fall in February 2027 (K-ACC-12, K-REL-15, K-REL-18): `npm run facts -- 2027-02-15` shows them.
 - The ledger is a file in git: two branches don't see each other's lines. WO-10 must decide where the build workflow writes its line before it uploads anything.

@@ -43,4 +43,6 @@ Where files 13 and 14 differ from an earlier one, 13 and 14 win. Their verified 
 | [The full plan](PLAN.md) | done |
 | [First pacing simulation](../balance/) | first draft; leaves out the line, freshness choices and cards |
 
+**Adapted (2026-12-27):** design, plan and work orders now put single player first, with the endless tour and the living kitchen. WO-20 to WO-27 are new and proposed: they wait for the owner's yes.
+
 **Approved (2026-12-27):** the owner approved the [architecture](ARCHITECTURE.md) and the [work orders](../ops/work-orders/), with the phone test before the back office.

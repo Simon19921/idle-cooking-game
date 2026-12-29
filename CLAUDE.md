@@ -11,6 +11,13 @@ This file adds to them, and wins where the two differ.
 - Read `docs/HANDOFF.md` (where things stand) and `docs/BRIEF.md` (what the owner asked). Open `docs/PLAN.md`, `docs/GAME-DESIGN.md` and the research only for the part you need: search first.
 - The choices in section 13 of the plan are the owner's. Don't treat a recommendation as decided until they answered.
 
+## Working alone (owner, 2026-12-27)
+- Go from one work order to the next without waiting. An order that needs something only the owner can give is marked `blocked`, and the next one is taken.
+- Merge by yourself only when every check passes and **Claude approval** is on that exact commit. Four review rounds at most, then stop that part and tell the owner.
+- Details of the game are yours to decide, within the design and the look: add each one to `docs/CHOICES.md`.
+- Single player first: nothing multiplayer (K-OWN-08).
+- Still always asked: money, accounts, terms, keys, store releases, anything in the tools repository.
+
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.

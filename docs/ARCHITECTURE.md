@@ -181,6 +181,8 @@ The research already marks facts as read on a source, second-hand, or a guess. T
 
 ## 7. Autonomy and when a human must step in
 
+**Raised by the owner on 2026-12-27:** merging to `main` is now A2, the details of the game are Claude's to choose ([the choices](CHOICES.md)), and the owner's tests on the phone no longer hold the next order ([A-11](DECISIONS.md)). The table keeps the starting values.
+
 Every kind of action has a level. Levels live in the policy file, so the owner raises them one kind at a time as trust grows ("progressive autonomy").
 
 | Level | Meaning | Starting examples |

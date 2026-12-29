@@ -10,3 +10,4 @@ node_modules/
 *.keystore
 *.tsbuildinfo
 /ops/*.lock
+.claude/worktrees/
