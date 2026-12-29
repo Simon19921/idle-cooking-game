@@ -1,5 +1,5 @@
 // The interfaces to every outside service, each with a fake (WO-09, docs/ARCHITECTURE.md section 3).
-// The game and the tests use only these. Real adapters come with the Android shell and the accounts (WO-10 to WO-12, WO-16, WO-20).
+// The game and the tests use only these. Real adapters come with the Android shell and the accounts (WO-10 to WO-12, WO-16, WO-29).
 // Contract tests that any real adapter must pass: '@leftover-lane/services/contracts'.
 import { FakeAds, type Ads } from './ads.ts';
 import { FakeBoard, type Board } from './board.ts';

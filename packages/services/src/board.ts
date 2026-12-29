@@ -1,4 +1,4 @@
-// The testers' board, from version 0.1 to 0.9 (docs/DECISIONS.md, 2026-12-28; built in WO-20). The real adapter calls an edge function with a D1 table.
+// The testers' board, from version 0.1 to 0.9 (docs/DECISIONS.md, 2026-12-28; built in WO-29). The real adapter calls an edge function with a D1 table.
 import { failed, ok, type Result } from './result.ts';
 
 /** One line of the board. `stars` is the large number as text (packages/num). `at`: when the row was reached, by the server's clock. */
