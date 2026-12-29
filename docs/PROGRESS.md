@@ -11,6 +11,7 @@ What is done. What comes next, and what waits for the owner, is in [the handover
 | [WO-03, back-office kit](../ops/work-orders/WO-03.md) | done 2026-12-27 |
 | [WO-05, large numbers and data tables](../ops/work-orders/WO-05.md) | done 2026-12-28 |
 | [WO-04, phone test](DECISIONS.md) | passed 2026-12-27 on the owner's Pixel 9a; the test purchase is still to do. The throwaway app is not in `main`: its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial) |
+| [WO-09, service interfaces and fakes](../ops/work-orders/WO-09.md) | built 2026-12-28 on `claude/wo-09-services`; waits for Claude's review |
 
 ## Research
 
