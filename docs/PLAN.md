@@ -175,6 +175,7 @@ Ads can't be chosen by length, and a partly watched ad pays nothing (K-ADS-14, K
 | Rush hour | Income x2 for 3 minutes, which stacks like the ad |
 | Delivery truck | A tenth of each item in the crate, at least one |
 | Event | A tenth of the tickets, no second try |
+| Errand taxi, from 1.1 | Every errand cook home 18 minutes early |
 
 **Shop**
 
