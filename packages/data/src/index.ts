@@ -2,6 +2,7 @@
 import cardsTable from './tables/cards.json' with { type: 'json' };
 import eventsTable from './tables/events.json' with { type: 'json' };
 import kitchenTable from './tables/kitchen.json' with { type: 'json' };
+import sceneTable from './tables/scene.json' with { type: 'json' };
 import stationsTable from './tables/stations.json' with { type: 'json' };
 import stepsTable from './tables/steps.json' with { type: 'json' };
 import stringsTable from './tables/strings.json' with { type: 'json' };
@@ -22,4 +23,4 @@ function freeze<T>(value: T): T {
   return value;
 }
 
-export const data = freeze({ version: 1, stations: stationsTable, kitchen: kitchenTable, steps: stepsTable, cards: cardsTable, events: eventsTable, strings: stringsTable }) as Data;
+export const data = freeze({ version: 1, stations: stationsTable, kitchen: kitchenTable, steps: stepsTable, cards: cardsTable, events: eventsTable, strings: stringsTable, scene: sceneTable }) as Data;

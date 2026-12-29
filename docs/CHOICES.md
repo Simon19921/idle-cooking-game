@@ -15,6 +15,11 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 | 2026-12-28 | A dish or a step stops at level 3000 | Far past anything that pays; above it the numbers of a crafted export code leave the range the rules can play with |
 | 2026-12-28 | The three steps cost 10 million times more, and each level 10 times the one before (was 2.2) | With the first prices the robot player could leave the first place after 16 minutes. The line now waits until late in each place, and the plan's 1.5 to 4 days hold |
 | 2026-12-28 | The robot player's targets: from half to twice the design's pace table, and the plan's 1.5 to 4 days for the first place | The table came from a first simulation, so it guides more than it binds |
+| 2026-12-28 | Steps play their movements faster at levels 2, 4, 7 and 10 (1.2 times each, 1.8 at most) | Felt early, and reaches the limit before the steps get dear |
+| 2026-12-28 | Past the top speed: fuller trays from a dish's second milestone, a second pair of hands from its fourth | A strong kitchen looks busier, not faster |
+| 2026-12-28 | One paper piece for each portion the rules make; only when the screen is full does one piece carry several | What is seen is what is earned |
+| 2026-12-28 | A small moment is tried every 40 seconds, half the time: tasting, sweeping, or a nap when there is no work | Rare enough to stay a surprise |
+| 2026-12-28 | The lighter scene (80 moving pieces) starts by itself after two seconds of frames slower than 24 ms | A slow phone stays smooth without a setting |
 | 2026-12-28 | Leftovers of the first place: roast goes into toast, toast and pie into soup, pasta and curry into pie | Simple chains that make sense on a plate |
 | 2026-12-28 | Everything in the fridge ages at the same moment, every 10 minutes; bread is dry and doesn't age | Easy to see and to plan for |
 | 2026-12-28 | Compost buys herbs: one dish sells 1.5 times better for 5 minutes | Even waste is good for something |

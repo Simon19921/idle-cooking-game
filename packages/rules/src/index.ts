@@ -2,4 +2,4 @@
 export { type Action, apply, type Refusal, type Result } from './actions.ts';
 export { type Amount, cleanOut, isOpen, levels, meterFactor, portionValue, slowest, speedOf, starsFor, stationCost, stepCost } from './prices.ts';
 export { type Freshness, levelOf, MAX_LEVEL, newGame, type State, type Stock, TICKS } from './state.ts';
-export { away, incomePerSecond, step } from './time.ts';
+export { away, flow, incomePerSecond, step } from './time.ts';

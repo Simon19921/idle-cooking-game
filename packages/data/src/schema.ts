@@ -73,10 +73,33 @@ export const events = z.array(z.discriminatedUnion('kind', [
   z.strictObject({ id, kind: z.literal('season'), from: day, days: count.max(60) }),
 ])).refine((rows) => new Set(rows.map((r) => r.id)).size === rows.length, 'has the same id twice');
 
+/** The shapes the app knows how to cut out of paper. A new one needs drawing code; a new dish doesn't. */
+export const SHAPES = ['loaf', 'slice', 'board', 'pot', 'bowl', 'tray', 'dome', 'plate'] as const;
+const shape = z.enum(SHAPES);
+const ms = z.int().min(1);
+const ascending = (m: number[]) => m.every((v, i) => i === 0 || v > (m[i - 1] ?? v));
+
+/** The living kitchen: what moves, how fast, and how much at once (WO-21, docs/GAME-DESIGN.md#a-living-kitchen). */
+export const scene = z.strictObject({
+  note: z.string(),
+  // The design: each milestone of a step makes its movements faster, up to a limit, and never more.
+  speed: z.strictObject({ perMilestone: above(1), max: above(1).max(1.8), stepMilestones: z.array(count).min(1).refine(ascending, 'must go up') }),
+  // Past the top speed, efficiency shows as fuller trays and more hands.
+  loads: z.array(z.strictObject({ fromMilestone: z.int().min(0), portions: count.max(5), hands: count.max(2) })).min(1)
+    .refine((l) => l[0]?.fromMilestone === 0, 'must start at milestone 0')
+    .refine((l) => ascending(l.map((x) => x.fromMilestone)), 'must go up'),
+  pieces: z.strictObject({ max: count.max(150), light: count, slowFrameMs: above(0) }).refine((p) => p.light < p.max, { path: ['light'], message: 'must be under max' }),
+  handOver: z.strictObject({ prep: ms, cook: ms, serve: ms, fridge: ms, colourMs: ms }),
+  dishes: list(z.strictObject({ id, prep: shape, cook: shape, serve: shape, leftover: shape, colour: z.string().regex(/^#[0-9a-f]{6}$/, 'must be written like #c8642c') })),
+  helping: list(z.strictObject({ id, ms })),
+  reacting: list(z.strictObject({ id, on: z.enum(['milestone', 'new-dish']), ms, msPerCook: z.int().min(0) })),
+  moments: z.strictObject({ everySeconds: above(0), chance: above(0).max(1), list: list(z.strictObject({ id, ms, idleOnly: z.boolean() })) }),
+});
+
 const text = z.string().trim().min(1);
 export const strings = z.record(z.string().regex(/^[a-z]+(\.[a-z0-9-]+)+$/, 'must be written like card.label-maker'), z.strictObject({ en: text, fr: text }));
 
-export const tables = { stations, kitchen, steps, cards, events, strings };
+export const tables = { stations, kitchen, steps, cards, events, strings, scene };
 export type Tables = { [K in keyof typeof tables]: z.infer<(typeof tables)[K]> };
 
 /** Everything wrong in the tables, in words: each one alone, then what they say about each other. */
@@ -96,11 +119,17 @@ export function tableProblems(raw: Record<keyof Tables, unknown>): string[] {
   for (const e of t.events) if (e.kind === 'weekend' && !dishes.has(e.station)) problems.push(`events.json, ${e.id}: there is no station "${e.station}"`);
   const inKitchen = [...t.kitchen.dry, ...t.kitchen.leftovers.flatMap((l) => [l.from, l.into])];
   for (const s of new Set(inKitchen)) if (!dishes.has(s)) problems.push(`kitchen.json: there is no station "${s}"`);
+  for (const d of t.scene.dishes) if (!dishes.has(d.id)) problems.push(`scene.json, ${d.id}: there is no station "${d.id}"`);
+  // The first three dishes are the ones of the first ten minutes: they must move.
+  for (const s of t.stations.stations.slice(0, 3)) if (!t.scene.dishes.some((d) => d.id === s.id)) problems.push(`scene.json, dishes: "${s.id}" has no movements`);
   const needed = [
     ...[...dishes].map((s) => `station.${s}`),
     ...t.steps.map((s) => `step.${s.id}`),
     ...t.cards.flatMap((c) => [`card.${c.id}`, `card.${c.id}.joke`]),
     ...t.events.map((e) => `event.${e.id}`),
+    'scene.fridge',
+    'scene.slowest',
+    'setting.less-movement',
   ];
   for (const key of needed) if (!Object.hasOwn(t.strings, key)) problems.push(`strings.json, ${key}: is missing`);
   return problems;

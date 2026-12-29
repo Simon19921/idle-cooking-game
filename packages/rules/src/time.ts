@@ -30,8 +30,11 @@ type Plan = ReturnType<typeof plan>;
 
 const total = (s: Stock) => s.fresh + s.good + s.tired;
 
-/** One stretch of time, short enough that nothing but amounts changes in it. Changes `s`. */
-function pass(s: State, data: Data, { dishes, order }: Plan, ticks: number, away: boolean): void {
+/** Portions moved in a stretch of time, for whoever watches the kitchen. */
+type Moved = Record<string, { made: number; kept: number; taken: Record<string, number> }>;
+
+/** One stretch of time, short enough that nothing but amounts changes in it. Changes `s`, and adds to `moved` if given. */
+function pass(s: State, data: Data, { dishes, order }: Plan, ticks: number, away: boolean, moved?: Moved): void {
   const k = data.kitchen;
   const seconds = ticks / TICKS;
   const factor = meterFactor(s, data);
@@ -40,6 +43,7 @@ function pass(s: State, data: Data, { dishes, order }: Plan, ticks: number, away
   let income: Num = ZERO;
 
   for (const d of dishes) {
+    const seen = moved && (moved[d.id] ??= { made: 0, kept: 0, taken: {} });
     let portions = (1 - d.unsold) * k.sold.fresh * seconds;
     // Leftovers of other dishes become more of this one.
     let room = d.takes * seconds;
@@ -52,10 +56,12 @@ function pass(s: State, data: Data, { dishes, order }: Plan, ticks: number, away
         room -= taken;
         used += taken;
         portions += taken * k.cooked[state];
+        if (seen) seen.taken[source] = (seen.taken[source] ?? 0) + taken;
       }
     }
     const herbs = s.herbs?.station === d.id ? k.herbs.by : 1;
     income = add(income, mul(d.value, portions * herbs));
+    if (seen) seen.made += portions;
 
     if (d.unsold > 0) {
       const stock = (s.stock[d.id] ??= { fresh: 0, good: 0, tired: 0 });
@@ -63,6 +69,7 @@ function pass(s: State, data: Data, { dishes, order }: Plan, ticks: number, away
       const made = d.unsold * seconds;
       const kept = Math.min(made, Math.max(0, size - total(stock)));
       stock.fresh += kept;
+      if (seen) seen.kept += kept;
       // What finds no place is composted at once. Away, nothing is wasted: it is simply not cooked.
       if (!away) wasted += made - kept;
     }
@@ -109,6 +116,16 @@ export function incomePerSecond(state: State, data: Data): Num {
   s.coins = ZERO;
   pass(s, data, plan(s, data), TICKS, true);
   return s.coins;
+}
+
+/**
+ * What goes along the line in a second, as the kitchen is now: for each open dish, the portions sent out,
+ * those put in the fridge, and those taken back from it by source. The scene shows these; it never decides them.
+ */
+export function flow(state: State, data: Data): Moved {
+  const moved: Moved = {};
+  pass(copy(state), data, plan(state, data), TICKS, false, moved);
+  return moved;
 }
 
 /** Time in the game, tick by tick: one call of 1,000 ticks gives exactly what 1,000 calls of one give. */
