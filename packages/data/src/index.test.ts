@@ -36,6 +36,10 @@ test.each<[string, Break, string]>([
   ['one of the first three dishes without movements', (t) => (t.scene.dishes = t.scene.dishes.slice(1)), 'scene.json, dishes: "toast" has no movements'],
   ['loads that do not start at the first milestone', (t) => (t.scene.loads[0]!.fromMilestone = 1), 'scene.json, loads: must start at milestone 0'],
   ['a card without its joke', (t) => delete t.strings['card.label-maker.joke'], 'strings.json, card.label-maker.joke: is missing'],
+  ['screen pieces out of the design\'s order', (t) => ([t.reveal.pieces[1]!.id, t.reveal.pieces[2]!.id] = ['soup', 'upgrades']), 'reveal.json, pieces: must list every piece once'],
+  ['a screen piece that waits for a dish that does not exist', (t) => (t.reveal.pieces[1]!.when = { kind: 'level', station: 'sushi', level: 1 }), 'reveal.json, upgrades: there is no station "sushi"'],
+  ['a screen piece that waits for a card that does not exist', (t) => (t.reveal.pieces[1]!.when = { kind: 'card', card: 'magic-pan' }), 'reveal.json, upgrades: there is no card "magic-pan"'],
+  ['a screen piece that waits for something the game does not count', (t) => (t.reveal.pieces[1]!.when = { kind: 'coins', coins: 5 } as never), 'reveal.json, pieces.1.when'],
 ])('%s is refused, and the message says where', (_, spoil, said) => {
   const t = copy();
   spoil(t);

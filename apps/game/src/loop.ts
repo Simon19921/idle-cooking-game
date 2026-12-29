@@ -33,6 +33,13 @@ export class Loop {
     for (const w of this.watchers) w(this.state, this.flow, ms);
   }
 
+  /** The game goes on from another state the rules gave: time away paid on return, or a game loaded again (session.ts). */
+  replace(state: State): void {
+    this.state = state;
+    this.flow = flow(state, this.data);
+    this.carry = 0;
+  }
+
   /** Does what the player asked, or answers why not. */
   act(action: Action): Refusal | undefined {
     const { state, refused } = apply(this.state, action, this.data);

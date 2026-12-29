@@ -96,10 +96,36 @@ export const scene = z.strictObject({
   moments: z.strictObject({ everySeconds: above(0), chance: above(0).max(1), list: list(z.strictObject({ id, ms, idleOnly: z.boolean() })) }),
 });
 
+/** The pieces of the screen, in the order the first ten minutes show them. A new one needs screen code; a new condition doesn't. */
+export const PIECES = ['ticket', 'upgrades', 'soup', 'line', 'roast', 'fridge', 'card', 'goals'] as const;
+
+/** The first ten minutes: when each piece of the screen first shows (docs/GAME-DESIGN.md#the-first-ten-minutes). */
+export const reveal = z.strictObject({
+  note: z.string(),
+  // How far from the design's time a piece may first show in the test that plays them: the larger of the two.
+  tolerance: z.strictObject({ share: above(0).max(1), seconds: z.number().min(0) }),
+  pieces: z.array(z.strictObject({
+    id: z.enum(PIECES),
+    designSeconds: z.number().min(0),
+    // The dish this piece brings into the upgrade row.
+    dish: id.optional(),
+    // Only amounts that never go down within a place, so a piece never hides again.
+    when: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('start') }),
+      z.strictObject({ kind: z.literal('earned'), coins: above(0) }),
+      z.strictObject({ kind: z.literal('level'), station: id, level: count }),
+      z.strictObject({ kind: z.literal('open'), station: id }),
+      z.strictObject({ kind: z.literal('card'), card: id }),
+    ]),
+  }))
+    .refine((rows) => rows.map((r) => r.id).join() === PIECES.join(), `must list every piece once, in this order: ${PIECES.join(', ')}`)
+    .refine((rows) => ascending(rows.map((r) => r.designSeconds)), 'designSeconds must go up'),
+});
+
 const text = z.string().trim().min(1);
 export const strings = z.record(z.string().regex(/^[a-z]+(\.[a-z0-9-]+)+$/, 'must be written like card.label-maker'), z.strictObject({ en: text, fr: text }));
 
-export const tables = { stations, kitchen, steps, cards, events, strings, scene };
+export const tables = { stations, kitchen, steps, cards, events, strings, scene, reveal };
 export type Tables = { [K in keyof typeof tables]: z.infer<(typeof tables)[K]> };
 
 /** Everything wrong in the tables, in words: each one alone, then what they say about each other. */
@@ -122,6 +148,12 @@ export function tableProblems(raw: Record<keyof Tables, unknown>): string[] {
   for (const d of t.scene.dishes) if (!dishes.has(d.id)) problems.push(`scene.json, ${d.id}: there is no station "${d.id}"`);
   // The first three dishes are the ones of the first ten minutes: they must move.
   for (const s of t.stations.stations.slice(0, 3)) if (!t.scene.dishes.some((d) => d.id === s.id)) problems.push(`scene.json, dishes: "${s.id}" has no movements`);
+  for (const p of t.reveal.pieces) {
+    const station = p.when.kind === 'level' || p.when.kind === 'open' ? p.when.station : undefined;
+    for (const s of [station, p.dish]) if (s !== undefined && !dishes.has(s)) problems.push(`reveal.json, ${p.id}: there is no station "${s}"`);
+    const w = p.when;
+    if (w.kind === 'card' && !t.cards.some((c) => c.id === w.card)) problems.push(`reveal.json, ${p.id}: there is no card "${w.card}"`);
+  }
   const needed = [
     ...[...dishes].map((s) => `station.${s}`),
     ...t.steps.map((s) => `step.${s.id}`),
