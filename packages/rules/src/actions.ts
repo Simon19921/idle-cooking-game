@@ -2,7 +2,7 @@
 import type { Data } from '@leftover-lane/data';
 import { add, atLeast, mul, type Num, num, sub, ZERO } from '@leftover-lane/num';
 import { type Amount, cleanOut, isOpen, levels, portionValue, stationCost, stepCost } from './prices.ts';
-import { copy, levelOf, minutes, type State } from './state.ts';
+import { copy, levelOf, MAX_LEVEL, minutes, type State } from './state.ts';
 
 export type Action =
   | { type: 'tap' }
@@ -14,7 +14,7 @@ export type Action =
   | { type: 'herbs'; id: string }
   | { type: 'clean out' };
 
-export type Refusal = 'unknown' | 'closed' | 'too dear' | 'already' | 'too many' | 'not yet';
+export type Refusal = 'unknown' | 'closed' | 'too dear' | 'already' | 'too many' | 'not yet' | 'full';
 export type Result = { state: State; refused?: Refusal };
 
 export function apply(state: State, action: Action, data: Data): Result {
@@ -43,6 +43,7 @@ export function apply(state: State, action: Action, data: Data): Result {
       const cost = stationCost(s, data, action.id, count);
       if (!cost) return no('unknown');
       if (!isOpen(s, data, action.id)) return no('closed');
+      if (levelOf(s.stations, action.id) + count > MAX_LEVEL) return no('full');
       if (!pay(cost)) return no('too dear');
       s.stations[action.id] = levelOf(s.stations, action.id) + count;
       return { state: s };
@@ -50,6 +51,7 @@ export function apply(state: State, action: Action, data: Data): Result {
     case 'buy step': {
       const cost = stepCost(s, data, action.id);
       if (!cost) return no('unknown');
+      if (levelOf(s.steps, action.id) >= MAX_LEVEL) return no('full');
       if (!pay(cost)) return no('too dear');
       s.steps[action.id] = levelOf(s.steps, action.id) + 1;
       return { state: s };

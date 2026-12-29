@@ -34,6 +34,7 @@ This file adds to them, and wins where the two differ.
 - What each package owns and may use is in `docs/ARCHITECTURE.md`, section 3. `rules`, `num` and `data` never read a date, a timer or a random number: the check refuses it, and a comment can't switch it off.
 - Every number, text, card and event is a table in `packages/data/src/tables/`, with its schema beside it. A text always has its French.
 - Versions are pinned exactly. TypeScript stays on 6.0 for now (K-TECH-16).
+- **Saved games** are never lost: a change of what is saved raises `FORMAT` in `packages/save`, adds a migration and a sample. Before the first build for testers, format 1 may still change.
 - A checked fact has one home, `knowledge/`: cite its id, such as K-PLAY-07, instead of repeating it. Its rules are in `knowledge/README.md`. Decisions go in `docs/DECISIONS.md`.
 - When a work order ends, rewrite `docs/HANDOFF.md` (under 40 lines) and update `docs/PROGRESS.md`.
 
