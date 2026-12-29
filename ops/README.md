@@ -8,6 +8,7 @@ What runs this project, apart from the game itself. The kit and its formats are 
 | The work orders, one file each | [work-orders/](work-orders/) |
 | Actions that left the repository | [ledger.jsonl](ledger.jsonl) |
 | Status reports | [reports/](reports/) |
+| Who does which part of a work order | [the team](../docs/TEAM.md) |
 | What the owner sets up, step by step | [SETUP.md](SETUP.md) |
 
 - `npm run report` writes the report of today: the list of all orders by state, and which is next.

@@ -18,7 +18,7 @@ You need [Node.js](https://nodejs.org/en/download) 24 or newer.
 | `tools/` | The checks, and the [back-office kit](tools/kit/README.md) |
 | `ops/` | [The back office](ops/README.md): policy, work orders, ledger, reports |
 | `knowledge/` | [Verified facts](knowledge/README.md) |
-| `balance/` | First numbers and pacing simulation: `node balance/sim.mjs` |
+| `balance/` | The first pacing simulation: `node balance/sim.mjs` |
 | `docs/` | Everything below |
 
 ## Read in this order

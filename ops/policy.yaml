@@ -8,7 +8,7 @@ budgets: # for each calendar month (UTC): asked past "ask", never past "hard"
   ad_tests_usd: { ask: 0, hard: 300 } # only after launch (plan, section 8)
   github_minutes: { ask: 1200, hard: 1800 } # free while the repository is public: this only catches runaway jobs
   claude_sessions: { parallel_max: 2, subagents_max: 4 }
-  review_runs: { per_pr_max: 2 }
+  review_runs: { per_pr_max: 4 } # 2 before the owner raised it, 2026-12-27
 
 limits:
   work_order_attempts: 3 # then the order fails and the owner is told
@@ -31,12 +31,12 @@ autonomy: # A0 only the owner, A1 asked each time, A2 done and reported, A3 done
   delete_store_listing: A0
   production_release: A0
   start_work_order: A1
-  merge_main: A1
   outside_testers_build: A1
   public_post: A1
   ad_test: A1
   price_change: A1
   remote_settings_prod: A1
+  merge_main: A2 # raised by the owner, 2026-12-27: only with every check green and Claude approval on that exact commit
   internal_build: A2
   feedback_triage: A2
   knowledge_update: A2

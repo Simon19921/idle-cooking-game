@@ -21,3 +21,10 @@
 
 ## Way of working
 - Many agents investigate, on cheaper models suited to each task. The main session reviews everything and makes sure it all fits together.
+
+# Added by the owner on 2026-12-27
+- **On its own:** Claude works alone for as long as possible. What it needs to know is asked at once, beforehand.
+- **More life in the kitchen:** more animations, and more interactions between the stations, all in the cut-out paper style. The animations speed up as a station gets more efficient, but not so much that the details are lost.
+- **Single player first:** as much as possible for one player before anything multiplayer. It must be playable for a long time, if not forever, a bit like Eatventure, whose levels end up looping. Multiplayer is thought about once that loop exists.
+
+The answers given the same day are in [the decisions](DECISIONS.md).
