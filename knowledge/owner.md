@@ -13,3 +13,5 @@ What the owner asked for, as short rules. Choices with a reason and an alternati
 | K-OWN-07 | The repository is public: no personal detail and no unfixed security fault is written in it. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
 | K-OWN-08 | Single player first: nothing multiplayer is built before the endless tour and the later single-player systems are out. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
 | K-OWN-09 | The kitchen is lively and its stations act on each other, in cut paper. Movements speed up with efficiency, never so much that the details are lost. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
+| K-OWN-10 | From the early builds, a leaderboard shows who got furthest, for a sense of competition. The game stays single player first. | owner decision | owner | 2026-12-28 | 2027-05-30 | owner |
+| K-OWN-11 | Changing the phone's time or time zone never moves the game's time forward or back. | owner decision | owner | 2026-12-28 | 2027-05-30 | owner |

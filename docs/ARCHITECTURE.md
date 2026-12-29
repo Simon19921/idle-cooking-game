@@ -85,7 +85,7 @@ Each module is its own package with its own tests, and can be tested with no scr
 | G7 | `android` | The Capacitor shell, the real service adapters, signing | `app` | Adapters implement `services` interfaces |
 | G8 | `bot` | The robot player and pacing targets | `rules`, `data` | Command line: plays N simulated days, prints times, fails outside targets |
 | G9 | `tools` | Data validator, save guard, asset check, release notes | the packages | Command line, exit code 0 or 1 |
-| G10 | `edge` (from 0.8) | Small Cloudflare functions: remote settings file, feedback intake | `data` schema, `services` types | HTTPS with a versioned path (`/v1/…`) |
+| G10 | `edge` (from 0.1) | Small Cloudflare functions: the testers' board (0.1), remote settings file, feedback intake (0.8) | `data` schema, `services` types | HTTPS with a versioned path (`/v1/…`) |
 | G11 | `server` (only after gate 2) | Accounts, cloud save, brigades, war scores | `rules` (the same package checks submissions) | Versioned API; expand first, remove later |
 
 **Service interfaces (G5)**, each with a fake for tests and the browser build:
@@ -93,14 +93,25 @@ Each module is its own package with its own tests, and can be tested with no scr
 | Interface | Real adapter | What the fake does |
 |---|---|---|
 | `Storage` | Capacitor Filesystem, atomic write | Keeps files in memory; can simulate a crash mid-write |
-| `Clock` | Monotonic and wall clocks | Time moves only when the test says so; can jump backwards |
+| `Clock` | Start-up clock, boot count, server time, wall clock ([game time](#game-time)) | Time moves only when the test says so; the wall clock and the time zone can jump either way; the phone can restart; the server can be out of reach |
 | `Ads` | AdMob rewarded | Grants or fails on command; can send "closed" without "rewarded" |
 | `Purchases` | RevenueCat or Play Billing | Pending, bought, refunded, restored on command |
 | `Stats` | Firebase Analytics | Records events in a list for tests to read |
 | `Crashes` | Crashlytics | Records |
 | `RemoteSettings` | Signed file on Cloudflare | Returns a given file, a broken one, or nothing |
 | `Feedback` | Edge function | Queues; can be offline for days |
+| `Board` | Edge function and D1 table (testers' board, 0.1 to 0.9) | Returns a given list, an error, or nothing; can be offline for days; refuses a name |
 | `Consent` | Google's consent form | Answers yes, no or "not asked" |
+
+### Game time
+The owner's rule ([decision](DECISIONS.md#2026-12-28--changing-the-phones-clock-never-moves-game-time)): **changing the phone's time or time zone never moves the game's time forward or back.** `rules` never reads a clock; the `Clock` service hands it milliseconds already checked, worked out like this:
+
+1. **While the game runs,** time comes only from the start-up clock: `SystemClock.elapsedRealtime` on Android, which counts deep sleep and can't be set (K-TECH-20), and `performance.now` in the browser. The wall clock and the time zone are never read for game time. Saved times are UTC milliseconds; the time zone only formats dates on screen.
+2. **Away, phone not restarted:** each save keeps the start-up clock and the boot count (K-TECH-21). If the boot count is the same on return, time away is the difference of the start-up clock, whatever the wall clock says.
+3. **Online:** every answer of the edge functions carries the server's time. The game keeps the latest one with the start-up clock at that moment, and from then on "now" is that time plus the start-up clock since. Daily rewards, event dates and the board use this "now".
+4. **Away after a restart, or in the browser between visits:** only then is the wall clock used, counted from `highestTimeSeen`, the latest time ever seen, so turning the clock back gives nothing and is never counted twice. That time is **held**: shown as "waiting for a time check" and paid at the next connection, as much of it as the server's time confirms, never more than the away cap. The rest is dropped.
+5. **Never lost:** a clock that moved back takes nothing away, and earnings already paid are never taken back.
+6. **Seen, not punished:** when the wall clock and the server's time differ by more than 5 minutes, statistics count a `clock_moved` event, to know how often it happens.
 
 **How modules talk:** only through these interfaces and the action list of `rules`. Screens never change state directly; they send an action, and `rules` returns the new state. This is what lets the robot player, the away earnings and, later, the server's checks all use the same code.
 

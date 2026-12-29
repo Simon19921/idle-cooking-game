@@ -24,6 +24,20 @@ The owner said yes to all three. The exact rules are in the files named.
 The owner asked to use the multi-agent plan of ChatGPT's review: each work order has a lead session and eight specialist roles, each owning its folders, with shared contracts changed only through the lead. Written in [the team](TEAM.md), with `.claude/agents/`, `.claude/rules/` and a hook that sends a session back while `npm run check` fails. Kept from this project: the work orders as the schedule, the policy's limits and models, the reviewers. Left out: Claude Code agent teams (experimental, terminal only), and Haiku for data until the owner adds a policy line.
 **Would change if** the roles cost more than they save at 8 hours a week, or agent teams leave the experimental stage.
 
+## 2026-12-28 · Changing the phone's clock never moves game time
+The owner's rule (K-OWN-11): changing the phone's time or time zone must never move the game's time forward or back, because in an idle game time is the reward. Game time comes from the phone's clock that counts from start-up and that nobody can set (K-TECH-20), from the server's time when online, and only as a last resort from the wall clock, then held until checked. How it works: [the architecture](ARCHITECTURE.md#game-time). Built in WO-06, WO-07, WO-09, WO-10 and WO-29.
+
+The cost for an honest player: after the phone was restarted while offline, away earnings wait for the next connection, shown on screen, instead of being paid at once.
+**Would change if** testers find the wait after a restart annoying, or a phone or browser can't give a start-up clock: then a smaller part could be paid at once.
+
+## 2026-12-28 · A testers' board from version 0.1
+The owner wants a leaderboard from the early builds on, so testers see who got furthest and feel some competition, while the game stays single player first. The game has no floors: the board ranks by **kitchen** (one more after each clean-out), then stars, then who got there first, and shows the furthest dish. The owner chose a small Cloudflare function with a D1 table over Play Games leaderboards and an early Supabase project, because only it reaches the 0.1 testers in the browser and on the phone, at $0 within K-SERV-04 and K-SERV-25. Built in [WO-29](../ops/work-orders/WO-29.md); rules in [the design](GAME-DESIGN.md#the-testers-board-from-01).
+
+It is an exception to K-OWN-04 and to the plan's "an offline save is never ranked" ([section 7](PLAN.md#7-brigades-war-chat-regions)), and only for this: the game plays fully offline, the board never gives a reward, and it is cleared at launch. Moving the phone's clock can't lift a row, because of [the rule on game time](#2026-12-28--changing-the-phones-clock-never-moves-game-time).
+
+Left out: Play Games (needs the Play account and our own plugin for Capacitor 9, and only works in installed Play builds, so not before about April); Supabase now (its free tier pauses after 7 quiet days and keeps no backups, K-SERV-13 and K-SERV-14).
+**Would change if** strangers or cheating spoil the board, the free limits are reached, or the owner wants the board after launch: then it moves to the 2.0 plan, with scores checked by the server.
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 

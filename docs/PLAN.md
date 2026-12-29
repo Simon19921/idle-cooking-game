@@ -32,7 +32,7 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 | When (2027) | Version | What is in it | Done when |
 |---|---|---|---|
 | Jan 4 to 17 | **Trial** | Choices of section 13. A throwaway screen on your phone: 60 moving pictures, a fast list, one test ad, one test purchase | At least 50 images a second on your phone and on a cheap one, starts in under 3 s, ad and purchase work. Otherwise switch to Godot |
-| Jan 18 to Feb 14 | **0.1 Taste** | The first ten minutes: toast, soup, roast, the line, freshness, the first leftover chain, and a kitchen that lives: stations that hand over, help and react. Plays in the browser, then on the phone | 5 to 10 people try it without help; at least half open it again the next day by themselves |
+| Jan 18 to Feb 14 | **0.1 Taste** | The first ten minutes: toast, soup, roast, the line, freshness, the first leftover chain, and a kitchen that lives: stations that hand over, help and react. The testers' board. Plays in the browser, then on the phone | 5 to 10 people try it without help; at least half open it again the next day by themselves |
 | Feb 15 to Mar 28 | **0.5 Kitchen** | The first place complete (six dishes), about 60 recipe cards, **the tour and its endless laps**, stars, away earnings, safe saves, sound, English and French | The robot player leaves the first place after 1.5 to 4 days, and its tenth lap takes about as long as its second; a save from every earlier build still opens |
 | Mar 29 to Apr 25 | **0.8 Tour and shop** | **All six places**, each with its rule and scenery. Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | Every mix of rules can be finished; a purchase, a refund and a reinstall all behave; airplane mode works everywhere |
 | Apr 26 to May 16 | **0.9 Closed test** | 20 to 25 testers on Google Play (at least 12 must stay 14 days in a row) | 14 days reached, no lost save |
@@ -95,6 +95,8 @@ Read 30 days after the worldwide launch and again at week 12. Thresholds are our
 | Purchases | Google Play Billing through RevenueCat, or a direct plugin | RevenueCat is free up to $2,500 of sales a month, then 1% |
 | Crashes and statistics | Firebase Crashlytics and Analytics | Free. Works after an offline session |
 | Remote settings and events | One file on Cloudflare | Free, unlimited reads |
+| Game time | The phone's start-up clock, the server's time when online, the wall clock only as a held last resort ([rule](ARCHITECTURE.md#game-time)) | Changing the phone's time or time zone never moves the game forward or back (owner's rule) |
+| Testers' board, from 0.1 | A small Cloudflare function and a D1 table ([decision](DECISIONS.md#2026-12-28--a-testers-board-from-version-01)) | Free within K-SERV-04 and K-SERV-25; works in the browser and on the phone; cleared at launch |
 | Online part, later | Supabase, in its own organization, separate from Kitchen Inventory | Already known; suits brigades, scores and weekly resets |
 
 **Weak point:** no Google Play Games sign-in plugin is proven on Capacitor 9. It is only needed for version 2.0; we would write a small one or use another sign-in.
@@ -202,7 +204,7 @@ The 12-month calendar is in [file 09](research/09-monetization-and-rules.md). De
 The rules are in [GAME-DESIGN.md](GAME-DESIGN.md#brigades-guilds-and-the-banquet-war). For planning:
 
 - **War:** three small orders a day, five days, five brigades per table, scored by the server on a share of what is possible. No live play, so it is cheap and fits every time zone.
-- **Fair by design:** everyone has the same basket; purchases, ads and offline progress don't count. This also solves cheating: an offline save can never be trusted, so it is never ranked.
+- **Fair by design:** everyone has the same basket; purchases, ads and offline progress don't count. This also solves cheating: an offline save can never be trusted, so it is never ranked. The one exception is the testers' board of 0.1 to 0.9, which gives no reward and is cleared at launch ([decision](DECISIONS.md#2026-12-28--a-testers-board-from-version-01)).
 - **Chat in steps:** preset phrases first. Free text brings real duties: accepted terms, reporting, blocking, daily moderation, European and British rules (in Europe, a paid legal representative). A lawyer looks at it first.
 - **Regions:** one world, three war windows. Separate servers per region would mean empty brigades. Revisit above 100,000 players.
 - **Computer rivals** fill empty places and are always labelled as such.

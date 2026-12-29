@@ -17,7 +17,7 @@ What must exist for Claude to do almost everything alone, from section 15 of [th
 
 ## When its order comes
 6. [ ] Two [Firebase](https://console.firebase.google.com/) projects, one for tests and one for the real game (WO-11).
-7. [ ] A [Cloudflare](https://dash.cloudflare.com/sign-up) account (WO-12).
+7. [ ] A [Cloudflare](https://dash.cloudflare.com/sign-up) account (WO-29 for the testers' board in 0.1, then WO-12).
 8. [ ] An [AdMob](https://admob.google.com/home/) and a [RevenueCat](https://app.revenuecat.com/signup) account, with tax and payment details (WO-15).
 9. [ ] 20 to 25 testers (WO-17).
 10. [ ] Legal and tax advice, before anything is sold.
