@@ -1,0 +1,22 @@
+{
+  "handmade": 0.5,
+  "nextStationAt": 5,
+  "unsold": 0.2,
+  "used": 0.15,
+  "favoured": 2,
+  "fridge": { "size": 600, "minutesPerState": 10 },
+  "freezer": { "size": 300, "slots": 1 },
+  "sold": { "fresh": 1.5, "good": 1, "tired": 0.7 },
+  "cooked": { "fresh": 1, "good": 1, "tired": 1.2 },
+  "dry": ["toast"],
+  "leftovers": [
+    { "from": "roast", "into": "toast" },
+    { "from": "toast", "into": "soup" },
+    { "from": "pie", "into": "soup" },
+    { "from": "pasta", "into": "pie" },
+    { "from": "curry", "into": "pie" }
+  ],
+  "meter": { "memoryMinutes": 60, "warmUp": 60 },
+  "herbs": { "compost": 10, "by": 1.5, "minutes": 5 },
+  "guest": { "everyMinutes": 1, "chance": 0.2, "tipSeconds": 20 }
+}

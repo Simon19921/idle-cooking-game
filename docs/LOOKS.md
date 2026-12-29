@@ -15,6 +15,7 @@ Made after the owner's notes of 2026-12-25: look 2 with more of a 3D effect, a m
 
 - **Depth:** every paper piece has a visible edge, casts a soft shadow on the layer behind it, and catches light from the top left. A warm stage light falls on the back wall and the floor darkens under the counter.
 - **Motion** ([open the moving version](looks/look2-depth.html)): the back wall drifts slowly against the cooks, so the layers separate. The prep cook chops, the cook rocks while stirring, the pot rattles, the server lifts the plate, a covered plate slides from Cook to Serve, the diners shift on their feet, the Soup card rises and falls, the coin turns, and the Slowest flag flutters.
+- **Since 2026-12-27, more of it:** the stations hand over, help and react to each other, and speed up a little as they improve ([a living kitchen](GAME-DESIGN.md#a-living-kitchen)). Each place of the tour has its own scenery in the same paper.
 - **Not look 5:** the cooks stay paper puppets in a theatre, seen from the front. Nobody walks around a cutaway room, so the motion stays ours.
 - **Cost on a phone:** in the game these shadows would be drawn into the pictures in advance, not computed live.
 

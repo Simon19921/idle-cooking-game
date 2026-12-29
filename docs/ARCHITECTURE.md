@@ -78,8 +78,8 @@ Each module is its own package with its own tests, and can be tested with no scr
 |---|---|---|---|---|
 | G1 | `num` | Large numbers (wraps break_eternity.js) | nothing | `Num` type, `toString`/`parse` |
 | G2 | `data` | Balance tables, recipes, cards, events calendar, strings, each with a schema | `num` | Validated, read-only objects; a version number |
-| G3 | `rules` | The game itself: state, actions, time | `num`, `data` | `apply(state, action, data)`, `step(state, ticks, data)`, `away(state, ms, data)`. No date, no randomness except a seeded generator in the state, no input or output |
-| G4 | `save` | Save format, checksum, migrations, export code | `rules` (types only) | `encode(state)`, `decode(bytes)` with result codes, `migrate(old)`. Never throws away unknown fields |
+| G3 | `rules` | The game itself: state, actions, time | `num`, `data` | `apply(state, action, data)`, `step(state, ticks, data)`, `away(state, ms, data)`, and `flow(state, data)` for the scene. No date, no randomness except a seeded generator in the state, no input or output |
+| G4 | `save` | Save format, checksum, migrations, export code | `rules` (types only), `num` | `encode(saved)`, `decode(text)` with result codes and migrations, `openStore(files)`, `toCode`, `fromCode`. Never throws away unknown fields |
 | G5 | `services` | The interfaces below and their fakes | nothing | Typed interfaces; each call returns a result, never a crash |
 | G6 | `app` | Menus (React), kitchen scene (PixiJS), sound, the game loop | all above | Reads state, sends actions to `rules`; calls `services` only |
 | G7 | `android` | The Capacitor shell, the real service adapters, signing | `app` | Adapters implement `services` interfaces |
@@ -186,11 +186,14 @@ The research already marks facts as read on a source, second-hand, or a guess. T
 
 **Not depending on one model or one service:**
 - Agent instructions are plain Markdown that name a role ("planner", "builder", "reviewer"), not a model. The model for each role is a line in the policy file.
+- Since 2026-12-28 the AI sessions work as one lead and eight specialists, each owning its folders: [the team](TEAM.md).
 - Every gate is a script, so a different AI tool (or a person) can do the same work and be judged the same way.
 - Every service is swappable through its interface. Known alternatives: Godot for the engine, Play Billing directly for RevenueCat, a plain file for Firebase's remote settings (already chosen), Cloudflare D1 or Supabase for the online part.
 - Nothing is stored only inside a chat or a Claude session: state lives in the repository.
 
 ## 7. Autonomy and when a human must step in
+
+**Raised by the owner on 2026-12-27:** merging to `main` is now A2, the details of the game are Claude's to choose ([the choices](CHOICES.md)), and the owner's tests on the phone no longer hold the next order ([A-11](DECISIONS.md)). The table keeps the starting values.
 
 Every kind of action has a level. Levels live in the policy file, so the owner raises them one kind at a time as trust grows ("progressive autonomy").
 

@@ -142,16 +142,18 @@ export function moveOrder(workspace: string, policy: Policy, id: string, move: M
     }
     if (order.state === 'failed') set.attempts = 0;
   }
-  if (to === 'in progress') {
-    if (policy.paused.includes('start_work_order')) return no(`Work orders are paused in the policy: ${id} was skipped.`);
-    const branch = move.branch ?? order.branch;
-    if (!isText(branch)) return no(`Name the branch of ${id}.`);
-    set.branch = branch;
+  if (to === 'in progress' || (to === 'verifying' && order.state === 'blocked')) {
     const busy = orders.filter((o) => o.id !== id && (o.state === 'in progress' || o.state === 'verifying'));
     const alone = busy.filter((o) => !order.beside?.includes(o.id) && !o.beside?.includes(id));
     if (alone.length > 0) return no(`${id} can't run beside ${alone.map((o) => o.id).join(', ')}.`);
     const most = policy.budgets.claude_sessions.parallel_max;
     if (busy.length >= most) return no(`${busy.length} orders are already in progress, the most the policy allows.`);
+  }
+  if (to === 'in progress') {
+    if (policy.paused.includes('start_work_order')) return no(`Work orders are paused in the policy: ${id} was skipped.`);
+    const branch = move.branch ?? order.branch;
+    if (!isText(branch)) return no(`Name the branch of ${id}.`);
+    set.branch = branch;
     const waits = waitsFor(order, orders);
     if (waits.length > 0) return no(`${id} waits for ${waits.join(', ')}.`);
     // Going on after an answer is the same attempt, unless the order was blocked before it ever began.

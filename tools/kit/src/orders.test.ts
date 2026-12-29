@@ -75,6 +75,9 @@ test('one order at a time, unless they can run beside each other', () => {
   expect(begin('WO-02').message).toContain("can't run beside WO-01");
   expect(begin('WO-03').ok).toBe(true);
   expect(begin('WO-04').message).toContain('2 orders are already in progress');
+  // Coming back from "blocked" to be verified takes a place too.
+  const back = queue(order('WO-01', 'in progress', 'branch: a\n'), order('WO-02', 'blocked', 'why: a question\nbranch: b\n').replace('attempts: 0', 'attempts: 1'));
+  expect(moveOrder(back, policy, 'WO-02', { to: 'verifying' }).message).toContain("can't run beside WO-01");
 });
 
 test('an order stops after the attempts of the policy, and when orders are paused', () => {
