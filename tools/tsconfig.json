@@ -13,6 +13,9 @@
   "references": [
     {
       "path": "kit"
+    },
+    {
+      "path": "../packages/data"
     }
   ]
 }

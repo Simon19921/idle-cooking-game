@@ -1,0 +1,5 @@
+[
+  { "id": "prep", "cost": 40, "growth": 2.2, "speedPerLevel": 1.25 },
+  { "id": "cook", "cost": 60, "growth": 2.2, "speedPerLevel": 1.25 },
+  { "id": "serve", "cost": 50, "growth": 2.2, "speedPerLevel": 1.25 }
+]

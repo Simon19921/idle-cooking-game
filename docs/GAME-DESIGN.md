@@ -56,7 +56,7 @@ About 60 in version 1. Each is bought once, has one joke, and does one of four j
 ### 5. The big clean-out: moving to the next place
 - Packs up the kitchen and opens the next place of [the tour](#the-tour-the-loop-that-never-ends). Leaves behind coins, stations and stock. Keeps stars, recipe cards, the [garden](#the-kitchen-garden-10), purchases, decor.
 - It opens when the stars waiting are at least the stars already held, plus 50 (so 50 for the first place). The player can stay longer for more; nothing is lost by waiting.
-- Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as `balance/stations.json`, which the pace table below was tested with (owner's choice, 2026-12-27).
+- Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as the stations table, which the pace table below was tested with (owner's choice, 2026-12-27).
 - The button always shows the stars waiting and what they are worth.
 
 ## The tour: the loop that never ends
@@ -116,7 +116,7 @@ The owner's request: more animation, stations that act on each other, faster as 
 | **Spice** | Play (goals, events, daily jar), small amounts in bundles | Decor, extra framed card, event entry. Never war power |
 
 ## Does the pace work? First simulation
-The draft numbers are in [`balance/stations.json`](../balance/stations.json) and were played by a simple robot player ([`balance/sim.mjs`](../balance/sim.mjs)). It buys whatever pays back fastest and leaves out the line, freshness choices, cards and the rules of the places, so it checks the skeleton only, not the fun.
+The draft numbers are in [the stations table](../packages/data/src/tables/stations.json) and were played by a simple robot player ([`balance/sim.mjs`](../balance/sim.mjs)). It buys whatever pays back fastest and leaves out the line, freshness choices, cards and the rules of the places, so it checks the skeleton only, not the fun.
 
 | | Light: 2 short visits a day | Normal: 4 visits | Keen: 6 visits, with boosts |
 |---|---|---|---|
