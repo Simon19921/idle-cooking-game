@@ -2,6 +2,18 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-29 · Small moments and long goals
+The owner had 32 features of the idle game Idle Slayer judged for fit with Leftover Lane, then asked for the strong ones in the plan, the ones that fit with changes where Claude judges them a good fit, and nothing for the rest. Seventeen join the [design](GAME-DESIGN.md#small-moments-and-long-goals), from 0.1 to 1.2: callers and parcels at the back door, Full steam, certificates, the inspector's visit, errand cooks, house rules and ten smaller ones. Five are kept in mind without a date. Their names, art and text are our own (the brief's rule on originals).
+
+They add no currency and are never sold; the only new ad is the errand taxi. Temporary boosts add instead of multiplying, so the Rush hour ad keeps its worth.
+**Would change if** the robot player shows that callers, parcels and Full steam shorten a place by more than a quarter for the keen player, or testers find the knocks a chore.
+
+## 2026-12-28 · The kitchen garden is the first talent system
+The owner asked for talent ideas that fit the design, and picked the first one to add: the [kitchen garden](GAME-DESIGN.md#the-kitchen-garden-10). Compost plants beds that grow on game time, also while away, into small bonuses kept for good. It adds no currency, gives compost a lasting use, and leaves the first place as it is. Built in [WO-28](../ops/work-orders/WO-28.md), for 1.0.
+
+Kept for later: an apron of patches earned at each move (a classic tree), a travelling crew with mentors, a recipe notebook that colours in by itself, and techniques picked at each move.
+**Would change if** players find the timers a chore, or the robot player shows the garden shortens a lap by a quarter or more.
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 
