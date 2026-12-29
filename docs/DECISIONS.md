@@ -14,6 +14,12 @@ The owner asked for talent ideas that fit the design, and picked the first one t
 Kept for later: an apron of patches earned at each move (a classic tree), a travelling crew with mentors, a recipe notebook that colours in by itself, and techniques picked at each move.
 **Would change if** players find the timers a chore, or the robot player shows the garden shortens a lap by a quarter or more.
 
+## 2026-12-28 · Three additions after an outside review of the first blueprint
+The owner said yes to all three. The exact rules are in the files named.
+- **A speed upgrade helps the dish already cooking**, not only the next one: the player sees the effect of what they just bought ([design](GAME-DESIGN.md#1-the-line), WO-06). **Would change if** it allows a trick that beats normal play.
+- **A 90-day run of the robot player**, beside the 30-day one, to see where progress stalls (WO-08).
+- **Missing art gets a marked placeholder**, never an invented picture, so the look stays one (WO-13, WO-14).
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 

@@ -31,6 +31,7 @@ The screen starts almost empty and grows. Each step below adds one thing.
 ### 1. The line
 - Dishes are **stations**, six in each place (in the first: toast, soup, roast, pie, pasta, curry). Levels cost more each time; output doubles at 10, 25, 50, 100, 150, 200.
 - Every dish goes through Prep, Cook and Serve. Each step has a speed; income follows the slowest. One upgrade button per step, the slowest marked with a sign and a colour.
+- A speed upgrade helps the dish already on that step at once: it keeps the share already done, and the rest runs at the new speed.
 - Buy x1, x10 or up to the next milestone. Hold to repeat.
 
 ### 2. Freshness and storage
