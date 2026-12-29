@@ -29,6 +29,12 @@ test.each<[string, Break, string]>([
   ['a date that does not exist', (t) => (t.events[1] = { id: 'sugar-shack', kind: 'season', from: '02-30', days: 3 }), 'events.json, 1.from'],
   ['a text without its French', (t) => delete (t.strings['station.soup'] as Partial<Tables['strings'][string]>).fr, 'strings.json, station.soup.fr'],
   ['an empty French text', (t) => (t.strings['station.soup']!.fr = ' '), 'strings.json, station.soup.fr'],
+  ['movements faster than the design allows', (t) => (t.scene.speed.max = 2), 'scene.json, speed.max'],
+  ['more moving pieces than the design allows', (t) => (t.scene.pieces.max = 300), 'scene.json, pieces.max'],
+  ['a shape the app can not draw', (t) => (t.scene.dishes[0]!.cook = 'wok' as never), 'scene.json, dishes.0.cook'],
+  ['movements for a dish that does not exist', (t) => t.scene.dishes.push({ ...t.scene.dishes[0]!, id: 'sushi' }), 'scene.json, sushi: there is no station'],
+  ['one of the first three dishes without movements', (t) => (t.scene.dishes = t.scene.dishes.slice(1)), 'scene.json, dishes: "toast" has no movements'],
+  ['loads that do not start at the first milestone', (t) => (t.scene.loads[0]!.fromMilestone = 1), 'scene.json, loads: must start at milestone 0'],
   ['a card without its joke', (t) => delete t.strings['card.label-maker.joke'], 'strings.json, card.label-maker.joke: is missing'],
 ])('%s is refused, and the message says where', (_, spoil, said) => {
   const t = copy();

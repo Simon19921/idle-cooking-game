@@ -8,10 +8,11 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@leftover-lane/num": "0.0.0",
     "@leftover-lane/data": "0.0.0",
+    "@leftover-lane/num": "0.0.0",
     "@leftover-lane/rules": "0.0.0",
     "@leftover-lane/save": "0.0.0",
-    "@leftover-lane/services": "0.0.0"
+    "@leftover-lane/services": "0.0.0",
+    "pixi.js": "8.24.0"
   }
 }

@@ -1,7 +1,7 @@
 import { data } from '@leftover-lane/data';
 import { add, compare, div, mul, num, sub, toNumber } from '@leftover-lane/num';
 import { expect, test } from 'vitest';
-import { type Action, apply, away, cleanOut, incomePerSecond, isOpen, levelOf, meterFactor, newGame, starsFor, step, type State, stepCost, TICKS } from './index.ts';
+import { type Action, apply, away, cleanOut, flow, incomePerSecond, isOpen, levelOf, meterFactor, newGame, starsFor, step, type State, stepCost, TICKS } from './index.ts';
 import { passAway } from './time.ts';
 
 const MINUTE = 60 * TICKS;
@@ -167,4 +167,23 @@ test('coins never go under zero, whatever is done', () => {
   expect(isOpen(s, data, 'soup')).toBe(true);
   expect(compare(add(s.coins, 0), mul(s.earned, 1))).toBeLessThanOrEqual(0);
   expect(stepCost(s, data, 'nothing')).toBeUndefined();
+});
+
+test('the flow of a second is what a second of play moves, and changes nothing', () => {
+  const s = step(three(), 5 * MINUTE, data);
+  const before = JSON.stringify(s);
+  const f = flow(s, data);
+  expect(JSON.stringify(s)).toBe(before);
+  expect(Object.keys(f).sort()).toEqual(['roast', 'soup', 'toast']);
+  // Within the same fridge period, a second of play puts in and takes out exactly what the flow says.
+  const after = step(s, TICKS, data);
+  const total = (x: State, id: string) => { const k = x.stock[id]; return k ? k.fresh + k.good + k.tired : 0; };
+  for (const id of ['roast', 'toast']) {
+    const taken = Object.values(f).reduce((sum, d) => sum + (d.taken[id] ?? 0), 0);
+    expect(total(after, id) - total(s, id)).toBeCloseTo((f[id]?.kept ?? 0) - taken, 9);
+  }
+  expect(f.roast!.kept).toBeGreaterThan(0); // roast goes to the fridge...
+  expect(f.toast!.taken.roast).toBeGreaterThan(0); // ...and comes back as toast
+  expect(f.soup!.kept).toBe(0); // nothing uses soup: it is made to order
+  for (const d of Object.values(f)) expect(d.made).toBeGreaterThan(0);
 });

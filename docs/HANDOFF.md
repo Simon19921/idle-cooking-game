@@ -1,19 +1,19 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after WO-06.
+Rewritten at the end of each work order, under 40 lines. Last: 2026-12-28, after WO-21 was built.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
-- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`) and the rules of one place (`packages/rules`) are real; the other packages are empty, and the page only says it starts.
+- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`) and the rules of one place (`packages/rules`) are real. The page shows the living kitchen (WO-21), with buttons in place of menus until WO-13.
 - [The back office](../ops/README.md) exists: policy, queue, ledger, report. The owner approved its levels and budgets.
 - **New direction (2026-12-27):** single player first, a tour of places that never ends, a livelier kitchen ([decisions](DECISIONS.md)). Claude works through the orders and merges on its own ([how](../CLAUDE.md)); its choices are in [the list](CHOICES.md).
 
 ## Next
-1. **WO-07, saved games**, then WO-08, 09 and 21, and WO-13: the first playable version, in the browser.
+1. **WO-07, saved games**, then WO-08 and 09, and WO-13: the first playable version, in the browser. WO-21 is built; a session with a browser still measures a frame and runs the screen reviewer.
 2. Then WO-20, 14, 22 and 23: the whole tour. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
-- **A yes to the eight new work orders** (WO-20 to WO-27: the tour, the living kitchen, the six places, events, the street, the regulars, the signature dish, the city). WO-13, the first playable version, needs WO-21.
+- **A yes to seven new work orders** (WO-20, WO-22 to WO-27: the tour, the six places, events, the street, the regulars, the signature dish, the city). The owner said yes to WO-21 on 2026-12-28.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).
 - Before anything is sold: look again at the public address and phone number a personal Google account shows (plan section 13, K-ACC-09, K-ACC-11).
@@ -27,6 +27,7 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-27, after
 - The ledger is a file in git: two branches don't see each other's lines. WO-10 must decide where the build workflow writes its line before it uploads anything.
 
 ## Traps found
+- Pictures of the scene without a browser: PixiJS's canvas drawing runs in Node on `@napi-rs/canvas` (how in [WO-21](../ops/work-orders/WO-21.md)); it is not a project package.
 - Node 22 is the cloud default; this project refuses it (K-TECH-01, K-TECH-19).
 - For the Android shell in WO-10: K-TECH-03 to K-TECH-05. In the trial app the picture stopped short of the bottom of the screen, and the status bar icons were white on a light background.
 - The save and bot checks are first versions; WO-07 and WO-08 complete them.
