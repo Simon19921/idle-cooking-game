@@ -79,7 +79,7 @@ Each module is its own package with its own tests, and can be tested with no scr
 | G1 | `num` | Large numbers (wraps break_eternity.js) | nothing | `Num` type, `toString`/`parse` |
 | G2 | `data` | Balance tables, recipes, cards, events calendar, strings, each with a schema | `num` | Validated, read-only objects; a version number |
 | G3 | `rules` | The game itself: state, actions, time | `num`, `data` | `apply(state, action, data)`, `step(state, ticks, data)`, `away(state, ms, data)`. No date, no randomness except a seeded generator in the state, no input or output |
-| G4 | `save` | Save format, checksum, migrations, export code | `rules` (types only) | `encode(state)`, `decode(bytes)` with result codes, `migrate(old)`. Never throws away unknown fields |
+| G4 | `save` | Save format, checksum, migrations, export code | `rules` (types only), `num` | `encode(saved)`, `decode(text)` with result codes and migrations, `openStore(files)`, `toCode`, `fromCode`. Never throws away unknown fields |
 | G5 | `services` | The interfaces below and their fakes | nothing | Typed interfaces; each call returns a result, never a crash |
 | G6 | `app` | Menus (React), kitchen scene (PixiJS), sound, the game loop | all above | Reads state, sends actions to `rules`; calls `services` only |
 | G7 | `android` | The Capacitor shell, the real service adapters, signing | `app` | Adapters implement `services` interfaces |
