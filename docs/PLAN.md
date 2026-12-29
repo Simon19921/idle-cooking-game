@@ -167,6 +167,15 @@ The repo is public since Dec 27, 2026, so a GitHub branch rule could force check
 
 Ads can't be chosen by length, and a partly watched ad pays nothing (K-ADS-14, K-ADS-15). A bigger reward comes from more ads, each paying its own share (decision of 2026-12-28).
 
+**Skip choice:** every ad button offers "Watch" for the full reward or "Skip" for 10% of it, and Skip plays no ad at all. It uses one of the day's tries, so the limits above hold. An ad closed before its end still pays nothing (K-ADS-15): the 10% comes only from Skip, chosen before anything plays. The Skip label only says what it gives (K-ADS-08). With the Golden Apron, Collect already pays in full, so Skip isn't shown.
+
+| Ad | Skip gives |
+|---|---|
+| On return | Away earnings x1.1 |
+| Rush hour | Income x2 for 3 minutes, which stacks like the ad |
+| Delivery truck | A tenth of each item in the crate, at least one |
+| Event | A tenth of the tickets, no second try |
+
 **Shop**
 
 | Item | Price | Content |

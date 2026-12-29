@@ -8,6 +8,10 @@ The owner had 32 features of the idle game Idle Slayer judged for fit with Lefto
 They add no currency and are never sold; the only new ad is the errand taxi. Temporary boosts add instead of multiplying, so the Rush hour ad keeps its worth.
 **Would change if** the robot player shows that callers, parcels and Full steam shorten a place by more than a quarter for the keen player, or testers find the knocks a chore.
 
+## 2026-12-29 · Skipping an ad still pays 10%
+The owner asked to be able to skip an ad entirely and still get about 10% of its reward. Each ad button now offers Skip beside Watch, before any ad plays, as set out in [the plan's section 6](PLAN.md#6-money-ads-bundles-events). AdMob's rules for rewarded ads don't cover a reward given without an ad, and saying no must not get in the way of the game (K-ADS-17). An ad closed early still pays nothing, because AdMob reports no partial watch (K-ADS-15).
+**Would change if** too few players watch ads in the tests (the plan's target is 35% a day), or AdMob's rules start to cover it.
+
 ## 2026-12-28 · The kitchen garden is the first talent system
 The owner asked for talent ideas that fit the design, and picked the first one to add: the [kitchen garden](GAME-DESIGN.md#the-kitchen-garden-10). Compost plants beds that grow on game time, also while away, into small bonuses kept for good. It adds no currency, gives compost a lasting use, and leaves the first place as it is. Built in [WO-28](../ops/work-orders/WO-28.md), for 1.0.
 
