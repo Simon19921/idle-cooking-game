@@ -1,8 +1,10 @@
 # The plan
 
+**Adapted on 2026-12-27:** single player first, with an endless tour ([decisions](DECISIONS.md)).
+
 Written 2026-12-25 by the main session, after reviewing [fourteen research files](research/). The dates and hours are estimates; facts about prices and store rules were checked on official pages on 2026-12-25 unless marked "to check". All money is in US dollars.
 
-**In one paragraph:** build **Leftover Lane** ([design](GAME-DESIGN.md), first called Second Helping), an idle kitchen where food ages but nothing is wasted. Release it offline first, at almost no running cost. Look at real numbers 4 and 12 weeks after the worldwide launch. Only then, and only if players come back, build accounts, brigades, the banquet war and chat.
+**In one paragraph:** build **Leftover Lane** ([design](GAME-DESIGN.md), first called Second Helping), an idle kitchen where food ages but nothing is wasted, and a tour of places that never ends. Release it offline, once that loop is done, at almost no running cost. Then keep adding to the single-player game, and look at real numbers 4 and 12 weeks after the worldwide launch. Only when the single-player game is complete, and only if players come back, build accounts, brigades, the banquet war and chat.
 
 ## Contents
 1. [Release plan](#1-release-plan)
@@ -25,28 +27,34 @@ Written 2026-12-25 by the main session, after reviewing [fourteen research files
 
 Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time (choosing, testing on the phone, finding testers). What sets the calendar is testing, Google's waiting times and learning from players, not writing the code. If you have less time, the dates slide but the order stays.
 
+**The loop comes before the date** (your answer of 2026-12-27): May 31 is the target for the launch, and it moves if the endless tour is not good enough. Claude builds the versions one after the other without waiting for your tests; your remarks are handled first when they come.
+
 | When (2027) | Version | What is in it | Done when |
 |---|---|---|---|
 | Jan 4 to 17 | **Trial** | Choices of section 13. A throwaway screen on your phone: 60 moving pictures, a fast list, one test ad, one test purchase | At least 50 images a second on your phone and on a cheap one, starts in under 3 s, ad and purchase work. Otherwise switch to Godot |
-| Jan 18 to Feb 14 | **0.1 Taste** | The first ten minutes: toast, soup, roast, the line, freshness, the first leftover chain. Plays in the browser and on the phone | 5 to 10 people try it without help; at least half open it again the next day by themselves |
-| Feb 15 to Mar 28 | **0.5 Kitchen** | Eight dishes, about 60 recipe cards, clean-out and stars, away earnings, safe saves, sound, English and French | The robot player reaches the first clean-out in 1.5 to 4 days; a save from every earlier build still opens |
-| Mar 29 to Apr 25 | **0.8 Shop** | Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | A purchase, a refund and a reinstall all behave; airplane mode works everywhere |
+| Jan 18 to Feb 14 | **0.1 Taste** | The first ten minutes: toast, soup, roast, the line, freshness, the first leftover chain, and a kitchen that lives: stations that hand over, help and react. Plays in the browser, then on the phone | 5 to 10 people try it without help; at least half open it again the next day by themselves |
+| Feb 15 to Mar 28 | **0.5 Kitchen** | The first place complete (six dishes), about 60 recipe cards, **the tour and its endless laps**, stars, away earnings, safe saves, sound, English and French | The robot player leaves the first place after 1.5 to 4 days, and its tenth lap takes about as long as its second; a save from every earlier build still opens |
+| Mar 29 to Apr 25 | **0.8 Tour and shop** | **All six places**, each with its rule and scenery. Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | Every mix of rules can be finished; a purchase, a refund and a reinstall all behave; airplane mode works everywhere |
 | Apr 26 to May 16 | **0.9 Closed test** | 20 to 25 testers on Google Play (at least 12 must stay 14 days in a row) | 14 days reached, no lost save |
 | May 17 to 30 | Google's review | Usually 7 days or less. Meanwhile: web demo, store page | Production access given |
-| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines | Crash rate under 0.5% |
-| **Jun 28** | **1.1 Worldwide**, "The Street" | Chapter 2 (several kitchens, delegation). The simulation says the first content lasts about four weeks, so this must be ready | Live in all chosen countries |
+| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines. With the kitchen garden: compost grows bonuses kept for good | Crash rate under 0.5% |
+| **Jun 28** | **1.1 Worldwide**, "The Street" | Chapter 2 (finished places reopen as kitchens you delegate). The first lap lasts 8 days to 3 weeks, so something new must be ready | Live in all chosen countries |
 | Jul 26 | Gate 1 | Small fixes in between | Section 2 |
-| Aug 9 | **1.2 Regulars** | Eight guests with requests, second event kitchen | |
-| Sep 13 | **1.3 Signature** | Signature dish, test kitchen, service rush with critics | |
-| **Sep 20** | **Gate 2** | The decision: build online or not | Section 2 |
+| Aug 9 | **1.2 Regulars** | Eight guests with requests, second event kitchen, one new place | |
+| Sep 13 | **1.3 Signature** | Signature dish, test kitchen, service rush with critics, one new place | |
+| **Sep 20** | **Gate 2** | Do players come back? Continue, fix or stop | Section 2 |
+| Oct 25 | **1.4 The city** | Chapter 3: supply lines and joke brands, one new place. The single-player game is complete | The tour, the street and the city play together without a wall |
+| After 1.4 | **Multiplayer: yes or no** | Asked again to the owner, with gate 2's numbers | Section 2 |
 
-**Only if gate 2 says "go":**
+**Small moments and long goals** (your answer of 2026-12-29, [design](GAME-DESIGN.md#small-moments-and-long-goals)) join these versions. **0.1:** tips on the counter. **0.5:** callers and parcels at the back door, perfect plates, certificates, dishes that grow up, hidden things, goals that say where they work, two night shift cards. **0.8:** today's specials. **1.0:** Full steam, the catering order, the inspector's visit, outfits from play. **1.1:** errand cooks and their taxi ad. **1.2:** house rules. A version is done only when the robot player plays these too.
+
+**Only if gate 2 says "go", the single-player game is complete, and you say yes:** (dates are the earliest possible)
 
 | When | Version | What is in it |
 |---|---|---|
-| Nov 15, 2027 | **2.0 Account** | Optional account, save in the cloud, weekly personal challenge compared with others as a percentage |
-| Feb 14, 2028 | **2.1 Brigades** | Brigades, banquet war, preset phrases and stickers, reporting and blocking of names |
-| May 2028 | **2.2 Inspector** | Weekly boss beaten together, leagues, war windows by region |
+| Jan 2028 | **2.0 Account** | Optional account, save in the cloud, weekly personal challenge compared with others as a percentage |
+| Apr 2028 | **2.1 Brigades** | Brigades, banquet war, preset phrases and stickers, reporting and blocking of names |
+| Jul 2028 | **2.2 Inspector** | Weekly boss beaten together, leagues, war windows by region |
 | Later, on demand | **2.3 Free chat** | Only if players ask and the legal checks of section 7 are done |
 | Mid-2028 | iPhone decision | Same code; Apple's yearly fee and review |
 
@@ -66,6 +74,7 @@ Read 30 days after the worldwide launch and again at week 12. Thresholds are our
 | Players who buy something within 30 days | 1.5% | 0.5 to 1.5% | under 0.5% |
 
 - **Go** needs the first two rows in "go" and nothing but money in "stop". Weak sales with players who return means: fix the shop.
+- **Before anything multiplayer:** the single-player systems up to 1.4 are out (owner, 2026-12-27).
 - **Before building brigades:** also 300 daily players, and 20 who ask for social features.
 - **Fix** twice at most, 4 to 6 weeks each, changing one thing at a time.
 - Judge on at least **500 new players who don't know you** (1,000 for day 30 and sales). With 100 players, "35%" could really be anything from 26% to 44%.
@@ -152,6 +161,7 @@ The repo is public since Dec 27, 2026, so a GitHub branch rule could force check
 | Rush hour | Income x2 for 30 minutes | 4 |
 | Delivery truck | A crate, shown before | 3 |
 | Event | A second try, tickets | 2 |
+| Errand taxi, from 1.1 | Every errand cook home 3 hours early | 1 |
 
 **Shop**
 
@@ -186,6 +196,8 @@ The 12-month calendar is in [file 09](research/09-monetization-and-rules.md). De
 - **AI-made store pictures** must be declared to Google and carry an "AI" label.
 
 ## 7. Brigades, war, chat, regions
+
+**Last of all.** Nothing here is built before the single-player game is complete (section 1).
 
 The rules are in [GAME-DESIGN.md](GAME-DESIGN.md#brigades-guilds-and-the-banquet-war). For planning:
 
@@ -273,8 +285,11 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 | It is never finished | Version 0.1 is playable in February; anything not listed waits |
 | Freshness feels like homework | Automatic from the first card; testers decide in February |
 | Too slow on cheap phones | Trial in January, Godot ready as second choice |
-| Players run out of content | Chapter 2 on June 28, event kitchens in between |
+| Players run out of content | The tour never ends; a new place with most updates, event kitchens in between |
+| The laps feel the same | Rules that change how you play, mixed anew for eleven laps; testers decide |
+| Six places are too much drawing before launch | Dishes and cooks are built from shared paper parts. If it is late, the date moves, not the loop |
 | A lost save | Old saves tested at each change, three copies, export code |
+| The animations slow down cheap phones, or tire the eye | At most about 150 moving pieces, a limit on speed, a "less movement" setting |
 | Drawings look amateur | One style that code can draw well; see [LOOKS.md](LOOKS.md) |
 | Rules change | Store rules read again before 0.8, 1.0 and 2.0 |
 | Similar to its models | Own name, art, words and numbers; the ageing pantry is ours |
@@ -303,3 +318,7 @@ New for the game: a pacing simulator (first version already in [`balance/`](../b
 | 3 | Hours you have each week | The dates assume 5 to 8 | **8 hours**, with Claude doing most of the coding (2026-12-27) |
 | 4 | Google account: personal or organization | Decide before creating it, because of the public address | **Personal** (2026-12-27), not created yet. Look at the public address again before anything is sold |
 | 5 | Name | Check that it is free before any public page | **Leftover Lane** (2026-12-26, [name check](research/15-name-check.md)); a trademark lawyer should still clear it before launch |
+| 6 | How the game loops | A world tour that loops with new mixes of rules | **Yes** (2026-12-27) |
+| 7 | When to launch | With the endless loop done; May 31 as a target | **Yes** (2026-12-27) |
+| 8 | Multiplayer | After the single-player game is complete | **Your request** (2026-12-27) |
+| 9 | How much Claude does alone | Merging after the checks and the review, details of the game, no waiting for your tests | **Yes** (2026-12-27, [A-11](DECISIONS.md)) |

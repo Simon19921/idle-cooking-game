@@ -1,0 +1,36 @@
+# Choices Claude made
+
+Details of the game that Claude decided alone, as the owner asked (A-11 in [the decisions](DECISIONS.md)). **Any of them can be changed by a word from the owner.** Newest first.
+
+| Date | Choice | Why |
+|---|---|---|
+| 2026-12-29 | Of the ideas that fit with changes, nine join the plan (errand cooks, parcels, today's specials, goal labels, the catering order, tips, outfits from play, night shift cards, the errand taxi) and five are kept in mind (plating sprint, fridge raid, apron of patches, door to an old place, the lane) | The nine build on systems already planned; the five need a later system first, or overlap one |
+| 2026-12-29 | The versions: tips in 0.1; callers, parcels, perfect plates, certificates and the small goals in 0.5; specials in 0.8; Full steam, the catering order, the inspector and outfits in 1.0; errands in 1.1; house rules in 1.2 | Each comes with the system it leans on: the calendar, Chapter 2, the tour's rules |
+| 2026-12-29 | Temporary boosts add instead of multiplying | The Rush hour ad keeps its worth, and the pace stays testable |
+| 2026-12-29 | Certificates +0.5% income each, the inspector +10% for that place, perfect plates 2% at x5, Full steam 20 s every 10 minutes, two house rules at most | First drafts, to be played by the robot player |
+| 2026-12-29 | "Parcels" by the door, not "crates" | The Delivery truck ad already gives a crate |
+| 2026-12-28 | The kitchen garden comes with 1.0, after the six places | 0.8 is already full; at the soft launch it gives players a reason to come back while its numbers are measured |
+| 2026-12-28 | Five plants of three ranks, their prices and growing times, three beds plus one a lap up to nine | A first draft the robot player kept under a quarter of a place |
+| 2026-12-28 | The garden opens when the first place is left | The first place keeps its tested pace of 1.5 to 4 days |
+| 2026-12-28 | A dish or a step stops at level 3000 | Far past anything that pays; above it the numbers of a crafted export code leave the range the rules can play with |
+| 2026-12-28 | The three steps cost 10 million times more, and each level 10 times the one before (was 2.2) | With the first prices the robot player could leave the first place after 16 minutes. The line now waits until late in each place, and the plan's 1.5 to 4 days hold |
+| 2026-12-28 | The robot player's targets: from half to twice the design's pace table, and the plan's 1.5 to 4 days for the first place | The table came from a first simulation, so it guides more than it binds |
+| 2026-12-28 | Steps play their movements faster at levels 2, 4, 7 and 10 (1.2 times each, 1.8 at most) | Felt early, and reaches the limit before the steps get dear |
+| 2026-12-28 | Past the top speed: fuller trays from a dish's second milestone, a second pair of hands from its fourth | A strong kitchen looks busier, not faster |
+| 2026-12-28 | One paper piece for each portion the rules make; only when the screen is full does one piece carry several | What is seen is what is earned |
+| 2026-12-28 | A small moment is tried every 40 seconds, half the time: tasting, sweeping, or a nap when there is no work | Rare enough to stay a surprise |
+| 2026-12-28 | The lighter scene (80 moving pieces) starts by itself after two seconds of frames slower than 24 ms | A slow phone stays smooth without a setting |
+| 2026-12-28 | Leftovers of the first place: roast goes into toast, toast and pie into soup, pasta and curry into pie | Simple chains that make sense on a plate |
+| 2026-12-28 | Everything in the fridge ages at the same moment, every 10 minutes; bread is dry and doesn't age | Easy to see and to plan for |
+| 2026-12-28 | Compost buys herbs: one dish sells 1.5 times better for 5 minutes | Even waste is good for something |
+| 2026-12-28 | About every five minutes, a generous guest leaves a tip worth 20 seconds of income | A small surprise, only while playing, never sold |
+| 2026-12-28 | Compost is kept when moving to the next place | Cards cost compost, and they are kept too |
+| 2026-12-28 | Names of the first dishes and cards, in English and French as written in Québec (rôties, cari, fin de semaine) | The game is made in Québec |
+| 2026-12-28 | First prices of the three steps and of the first three cards | A start for the robot player to test, not a judgement |
+| 2026-12-27 | Six places at launch: Corner Kitchen, Bakery, Harbour Grill, Mountain Hut, Night Market, Banquet Hall | Each gives its rule a natural reason, and looks different in cut paper |
+| 2026-12-27 | Six dishes in each place, instead of eight in one kitchen | In the simulation the seventh dish came long after the best moment to leave |
+| 2026-12-27 | A place lasts about a day and a half with four visits a day, and a lap ten days | Keeps the length already planned for one kitchen |
+| 2026-12-27 | From the second lap, places borrow each other's rules | Something new for months, without new drawings |
+| 2026-12-27 | Movements get at most 1.8 times faster; past that, the trays get fuller | Hands stay readable, and progress is still seen |
+| 2026-12-27 | Recipe cards are kept for good, and a framed one counts double | The owner asked that cards carry over; framing stays a decision |
+| 2026-12-27 | The city, once planned after the brigades, now comes before anything multiplayer | Single player first |

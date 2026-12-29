@@ -13,6 +13,18 @@
   "references": [
     {
       "path": "kit"
+    },
+    {
+      "path": "../packages/data"
+    },
+    {
+      "path": "../packages/rules"
+    },
+    {
+      "path": "../packages/save"
+    },
+    {
+      "path": "../packages/bot"
     }
   ]
 }

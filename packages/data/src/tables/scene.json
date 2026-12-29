@@ -1,0 +1,34 @@
+{
+  "note": "Movements of the living kitchen (WO-21). Times are milliseconds at the first speed. The app draws each shape; one more dish needs only a row here.",
+  "speed": { "perMilestone": 1.2, "max": 1.8, "stepMilestones": [2, 4, 7, 10] },
+  "loads": [
+    { "fromMilestone": 0, "portions": 1, "hands": 1 },
+    { "fromMilestone": 2, "portions": 2, "hands": 1 },
+    { "fromMilestone": 4, "portions": 3, "hands": 2 }
+  ],
+  "pieces": { "max": 150, "light": 80, "slowFrameMs": 24 },
+  "handOver": { "prep": 900, "cook": 1100, "serve": 800, "fridge": 1400, "colourMs": 1200 },
+  "dishes": [
+    { "id": "toast", "prep": "loaf", "cook": "slice", "serve": "plate", "leftover": "slice", "colour": "#d9a45b" },
+    { "id": "soup", "prep": "board", "cook": "pot", "serve": "bowl", "leftover": "bowl", "colour": "#c8642c" },
+    { "id": "roast", "prep": "board", "cook": "tray", "serve": "dome", "leftover": "slice", "colour": "#8a4b2a" }
+  ],
+  "helping": [
+    { "id": "lean", "ms": 1200 },
+    { "id": "pass-pepper", "ms": 1500 },
+    { "id": "plate-ready", "ms": 1000 }
+  ],
+  "reacting": [
+    { "id": "high-five", "on": "milestone", "ms": 900, "msPerCook": 250 },
+    { "id": "jump", "on": "new-dish", "ms": 600, "msPerCook": 0 }
+  ],
+  "moments": {
+    "everySeconds": 40,
+    "chance": 0.5,
+    "list": [
+      { "id": "taste", "ms": 2200, "idleOnly": false },
+      { "id": "sweep", "ms": 3000, "idleOnly": false },
+      { "id": "nap", "ms": 6000, "idleOnly": true }
+    ]
+  }
+}

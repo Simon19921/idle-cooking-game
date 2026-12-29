@@ -11,3 +11,5 @@ What the owner asked for, as short rules. Choices with a reason and an alternati
 | K-OWN-05 | The game keeps the key ideas of the games that inspired it, never their names, art, text or music. | owner decision | owner | 2026-12-24 | 2027-05-30 | owner |
 | K-OWN-06 | Anything that costs money is asked first. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
 | K-OWN-07 | The repository is public: no personal detail and no unfixed security fault is written in it. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
+| K-OWN-08 | Single player first: nothing multiplayer is built before the endless tour and the later single-player systems are out. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
+| K-OWN-09 | The kitchen is lively and its stations act on each other, in cut paper. Movements speed up with efficiency, never so much that the details are lost. | owner decision | owner | 2026-12-27 | 2027-05-30 | owner |
