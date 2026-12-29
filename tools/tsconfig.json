@@ -22,6 +22,9 @@
     },
     {
       "path": "../packages/save"
+    },
+    {
+      "path": "../packages/bot"
     }
   ]
 }
