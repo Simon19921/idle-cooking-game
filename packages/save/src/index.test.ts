@@ -1,12 +1,14 @@
 import { data } from '@leftover-lane/data';
 import { mul, num, pow } from '@leftover-lane/num';
 import { apply, away, MAX_LEVEL as RULES_MAX_LEVEL, newGame, step } from '@leftover-lane/rules';
-import { expect, test } from 'vitest';
+import { FakeStorage, type TimeMark as ClockMark, throwingFiles } from '@leftover-lane/services';
+import { expect, expectTypeOf, test } from 'vitest';
 import { LONGEST } from './code.ts';
 import { checksum, MAX_LEVEL, MOST_STOCK } from './format.ts';
-import { decode, encode, type Files, fromCode, openStore, type Saved, toCode } from './index.ts';
+import { decode, encode, type Files, fromCode, openStore, type Saved, type TimeMark, toCode } from './index.ts';
 
-const saved = (ticks = 0): Saved => ({ state: { ...newGame(data, 9), ticks }, createdAt: 1, savedAt: 5, highestTimeSeen: 5 });
+const time = (change: Partial<TimeMark> = {}): TimeMark => ({ highestTimeSeen: 5, uptime: 4, boots: 2, server: null, held: 0, heldSince: null, paidSinceHeld: 0, ...change });
+const saved = (ticks = 0, at: Partial<TimeMark> = {}): Saved => ({ state: { ...newGame(data, 9), ticks }, createdAt: 1, savedAt: 5, time: time(at) });
 const played = step(apply({ ...newGame(data, 9), coins: num(1e6) }, { type: 'buy station', id: 'toast', amount: 10 }, data).state, 500, data);
 const sample = encode({ ...saved(), state: played });
 type Loose = Record<string, unknown>;
@@ -14,7 +16,7 @@ type Loose = Record<string, unknown>;
 function changed(change: (file: { format: number; body: Loose & { state: Loose } }) => void, text = encode(saved())) {
   const file = JSON.parse(text);
   change(file);
-  return JSON.stringify({ ...file, check: checksum(JSON.stringify(file.body)) });
+  return JSON.stringify({ ...file, check: checksum(JSON.stringify([file.format, file.body])) });
 }
 
 /** Files in memory, that can stop at a given write as if the phone was switched off. */
@@ -61,7 +63,7 @@ async function withSaves(count: number) {
 
 test('what is saved comes back exactly, very large numbers too', () => {
   const state = { ...newGame(data, 4), coins: mul(pow(10, 4000), 3), earned: pow(10, 5000), stars: num(12.5), stock: { roast: { fresh: 0.1, good: 1 / 3, tired: 7 } }, herbs: { station: 'soup', ticks: 4 } };
-  const all = { ...saved(), state };
+  const all = { ...saved(), state, time: time({ uptime: 1234.5, boots: null, server: { time: 1_800_000_000_000, uptime: 99.25 }, held: 3_600_000, heldSince: 7, paidSinceHeld: 60_000 }) };
   expect(decode(encode(all))).toEqual({ kind: 'ok', saved: all });
   expect(fromCode(toCode(all))).toEqual({ kind: 'ok', saved: all });
 });
@@ -78,11 +80,13 @@ test('fields that this version does not know are kept', () => {
   expect(later.body).toMatchObject({ settings: { sound: true }, savedAt: 9, state: { spice: 12, meter: { best: 3 }, ticks: 50 } });
 });
 
-test('any character changed or cut is seen', () => {
-  for (let i = 0; i < sample.length; i += 7) {
+test('any character changed or cut is seen, the format number too', () => {
+  for (let i = 0; i < sample.length; i++) {
     expect(decode(sample.slice(0, i)).kind).toBe('broken');
-    expect(decode(`${sample.slice(0, i)}~${sample.slice(i + 1)}`).kind).not.toBe('ok');
+    expect(decode(`${sample.slice(0, i)}~${sample.slice(i + 1)}`).kind).toBe('broken');
   }
+  // A damaged format number is a damaged copy, not a game of a newer version.
+  for (let digit = 0; digit <= 9; digit++) if (digit !== 1) expect(decode(sample.replace('{"format":1,', `{"format":${digit},`)).kind).toBe('broken');
 });
 
 test.each<[string, (state: Loose) => void]>([
@@ -100,6 +104,37 @@ test.each<[string, (state: Loose) => void]>([
   ['a fridge that never rings', (s) => (s.fridgeBell = 0)],
 ])('a game with %s is refused even with a good checksum', (_, spoil) => {
   expect(decode(changed((f) => spoil(f.body.state))).kind).toBe('broken');
+});
+
+test.each<[string, (body: Loose & { time?: Loose }) => void]>([
+  ['no time', (b) => delete b.time],
+  ['no highest time seen', (b) => delete b.time!.highestTimeSeen],
+  ['held time that is no number', (b) => (b.time!.held = 'abc')],
+  ['held time under zero', (b) => (b.time!.held = -1)],
+  ['a start-up clock under zero', (b) => (b.time!.uptime = -1)],
+  ['a boot count that is no whole number', (b) => (b.time!.boots = 1.5)],
+  ['a server time without its start-up clock', (b) => (b.time!.server = { time: 5 })],
+  ['a server time that is no number', (b) => (b.time!.server = { time: '5', uptime: 1 })],
+  ['a start of held time that is no number', (b) => (b.time!.heldSince = 'yesterday')],
+  ['no time paid since the hold', (b) => delete b.time!.paidSinceHeld],
+])('a game with %s is refused even with a good checksum', (_, spoil) => {
+  expect(decode(changed((f) => spoil(f.body))).kind).toBe('broken');
+});
+
+test('what is saved of time is the mark the clock keeps', () => {
+  // save may not use services (architecture, section 3): it keeps its own copy of the type, and this keeps the two the same.
+  expectTypeOf<TimeMark>().toEqualTypeOf<ClockMark>();
+  expectTypeOf<Saved['time']>().toEqualTypeOf<ClockMark>();
+});
+
+test('held away time comes back after a restart, and from an older copy when the newest is broken', async () => {
+  const { all, files, store } = await withSaves(1);
+  const away = { boots: 3, held: 7_200_000, heldSince: 1000, paidSinceHeld: 60_000, server: { time: 900, uptime: 10 } };
+  expect(await store.save(saved(2, away))).toEqual({ ok: true });
+  expect(await openStore(files).load()).toMatchObject({ kind: 'ok', lost: 0, saved: { time: away } });
+  expect(await store.save(saved(3))).toEqual({ ok: true });
+  all.set('save-00000003.json', all.get('save-00000003.json')!.slice(0, 60));
+  expect(await openStore(files).load()).toMatchObject({ kind: 'ok', lost: 1, saved: { state: { ticks: 2 }, time: away } });
 });
 
 test('the highest level is the same for the rules and the saves, and such a game plays', () => {
@@ -124,10 +159,10 @@ test('a game at the edge of every amount plays on and is saved again', () => {
 });
 
 test('the outside of a saved text is the one that every version reads', () => {
-  // It never changes: an older game tests the checksum before the format, and would take a new outside for damage.
+  // It never changes: an older game tests the checksum, over the format number and the body, before the format, and would take a new outside for damage.
   const file = JSON.parse(sample);
   expect(Object.keys(file)).toEqual(['format', 'check', 'body']);
-  expect(file.check).toBe(checksum(JSON.stringify(file.body)));
+  expect(file.check).toBe(checksum(JSON.stringify([file.format, file.body])));
   expect(file.check).toMatch(/^[0-9a-f]{8}$/);
 });
 
@@ -172,6 +207,41 @@ test('a broken newest copy falls back to the one before, and is not written over
   expect(all.get('save-00000003.json')).toHaveLength(50);
   // Broken ones don't count: the good copies 1 and 2 stay.
   expect([...all.keys()]).toEqual(expect.arrayContaining(['save-00000001.json', 'save-00000002.json', 'save-00000004.json']));
+});
+
+const formatTo = (text: string, to: number) => text.replace('{"format":1,', `{"format":${to},`);
+
+test.each([3, 5, 9])('a format number damaged to %i in the oldest copy does not stop the game', async (to) => {
+  const { all, files } = await withSaves(3);
+  const damaged = formatTo(all.get('save-00000001.json')!, to);
+  all.set('save-00000001.json', damaged);
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'ok', lost: 0, saved: { state: { ticks: 3 } } });
+  expect(await store.save(saved(4))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(4);
+  expect(all.get('save-00000001.json')).toBe(damaged);
+});
+
+test.each([3, 5, 9])('a format number damaged to %i in the newest copy falls back to the one before', async (to) => {
+  const { all, files } = await withSaves(3);
+  const damaged = formatTo(all.get('save-00000003.json')!, to);
+  all.set('save-00000003.json', damaged);
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'ok', lost: 1, saved: { state: { ticks: 2 } } });
+  expect(await store.save(saved(4))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(4);
+  expect(all.get('save-00000003.json')).toBe(damaged);
+});
+
+test('an older copy of a newer format does not hide a newer copy, and is never removed', async () => {
+  const { all, files } = await withSaves(3);
+  const newer = changed((f) => (f.format = 2));
+  all.set('save-00000001.json', newer);
+  const store = openStore(files);
+  expect(await store.load()).toMatchObject({ kind: 'ok', lost: 0, saved: { state: { ticks: 3 } } });
+  for (let i = 4; i <= 9; i++) expect(await store.save(saved(i))).toEqual({ ok: true });
+  expect(await ticksOf(files)).toBe(9);
+  expect(all.get('save-00000001.json')).toBe(newer);
 });
 
 test('a game of a newer version is never written over', async () => {
@@ -327,6 +397,29 @@ test('a newest copy that could not be read for a moment is kept, and counts agai
   await next.load();
   await next.save(saved(10));
   expect([...all.keys()].sort()).toEqual([8, 9, 10].map((n) => `save-${String(n).padStart(8, '0')}.json`));
+});
+
+test('a read that fails once is tried again before an older copy is taken', async () => {
+  const disk = new FakeStorage();
+  const files = throwingFiles(disk);
+  const first = openStore(files);
+  await first.load();
+  for (let i = 1; i <= 3; i++) expect(await first.save(saved(i))).toEqual({ ok: true });
+  disk.failNext('read');
+  expect(await openStore(files).load()).toMatchObject({ kind: 'ok', lost: 0, saved: { state: { ticks: 3 } } });
+});
+
+test('a save never lowers the highest time seen, after an earlier save or after a load', async () => {
+  const m = memory();
+  const store = openStore(m.files);
+  await store.load();
+  expect(await store.save(saved(1, { highestTimeSeen: 1000 }))).toEqual({ ok: true });
+  expect(await store.save(saved(2, { highestTimeSeen: 5 }))).toEqual({ ok: true });
+  expect(await openStore(m.files).load()).toMatchObject({ kind: 'ok', saved: { state: { ticks: 2 }, time: { highestTimeSeen: 1000 } } });
+  const next = openStore(m.files);
+  await next.load();
+  expect(await next.save(saved(3, { highestTimeSeen: 7 }))).toEqual({ ok: true });
+  expect(await openStore(m.files).load()).toMatchObject({ kind: 'ok', saved: { state: { ticks: 3 }, time: { highestTimeSeen: 1000 } } });
 });
 
 test('a game opened twice never writes over what a newer version saved since', async () => {

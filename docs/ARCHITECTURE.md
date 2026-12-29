@@ -129,7 +129,8 @@ knowledge/    (the verified facts, section 5)
 **Offline game (version 1).** There is no database: the player's save is the data. Its owner is the `save` module; only `rules` creates its content.
 
 ```text
-Save  { formatVersion, createdAt, savedAt, seq, highestTimeSeen, checksum,
+Save  { formatVersion, createdAt, savedAt, seq, checksum of [format, body],
+        time { highestTimeSeen, uptime, boots, server, held, heldSince, paidSinceHeld },
         state: Kitchen }
 Kitchen { coins, compost, stars, spice (all Num),
           stations[ id → level, steps{prep,cook,serve} ],

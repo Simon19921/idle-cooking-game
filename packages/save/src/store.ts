@@ -56,6 +56,8 @@ export function openStore(files: Files): Store {
   /** The copies that load() could not read, newest first. */
   let unreadable: number[] = [];
   let last = 0;
+  /** The highest `time.highestTimeSeen` of the copies read and the games saved: every save writes at least this. */
+  let highest = 0;
   let newer = false;
   let broken = false;
   let queue: Promise<unknown> = Promise.resolve();
@@ -86,15 +88,19 @@ export function openStore(files: Files): Store {
     for (const n of all.reverse()) {
       let read;
       try {
-        read = decode(await files.read(nameOf(n)));
+        // A read can fail for a moment: it is tried once more before an older copy is taken.
+        read = decode(await files.read(nameOf(n)).catch(() => files.read(nameOf(n))));
       } catch (e) {
         read = { kind: 'broken' as const, why: String(e) };
       }
       if (read.kind === 'ok') {
         fine.unshift(n);
+        highest = Math.max(highest, read.saved.time.highestTimeSeen);
         best ??= { kind: 'ok', lost, saved: read.saved };
-      } else if (read.kind === 'newer') tooNew ??= read.format;
-      else {
+      } else if (read.kind === 'newer') {
+        // Only when the newest copy that reads is of a newer version: an older one doesn't hide a game this version wrote after it.
+        if (!best) tooNew ??= read.format;
+      } else {
         unreadable.push(n);
         why ||= read.why;
         if (!best) lost++;
@@ -116,7 +122,8 @@ export function openStore(files: Files): Store {
     if (newer) return { ok: false, why: 'newer', message: 'A newer version of the game wrote the last copy.' };
     if (broken) return { ok: false, why: 'broken', message: 'The earlier copies could not be read, and the player has not chosen to start again.' };
     const changed: Kept = { ok: false, why: 'changed', message: 'Something else saved a game since this one was opened.' };
-    const text = encode(saved);
+    highest = Math.max(highest, saved.time.highestTimeSeen);
+    const text = encode({ ...saved, time: { ...saved.time, highestTimeSeen: highest } });
     const number = last + 1;
     const final = nameOf(number);
     let renaming = false;

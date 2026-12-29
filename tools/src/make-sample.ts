@@ -26,4 +26,7 @@ for (let second = 0; second < 20 * 60; second++) {
 s = away(s, 9 * 3600_000, data);
 const start = Date.UTC(2027, 0, 4, 23);
 const end = start + 9 * 3600_000 + 20 * 60_000;
-writeFileSync(join(dir, 'samples', `v${FORMAT}-first-day.json`), `${encode({ state: s, createdAt: start, savedAt: end, highestTimeSeen: end })}\n`);
+// The phone had been on for three hours at the start and wasn't restarted in the night; the server was heard after the twenty minutes.
+const up = 3 * 3600_000;
+const time = { highestTimeSeen: end, uptime: up + (end - start), boots: 41, server: { time: start + 20 * 60_000, uptime: up + 20 * 60_000 }, held: 0, heldSince: null, paidSinceHeld: 0 };
+writeFileSync(join(dir, 'samples', `v${FORMAT}-first-day.json`), `${encode({ state: s, createdAt: start, savedAt: end, time })}\n`);

@@ -2,8 +2,9 @@
 import { type Num, parse, toText } from '@leftover-lane/num';
 import type { State } from '@leftover-lane/rules';
 
-// The outside of a saved text never changes, in any format: {"format": n, "check": CRC-32 of the body, "body": …}, in that order.
-// The checksum is tested before the format number, so an older game would take a newer outside for a damaged copy.
+// The outside of a saved text never changes, in any format: {"format": n, "check": CRC-32 of [n, body], "body": …}, in that order.
+// The checksum covers the format number with the body, and is tested first: a damaged number is a damaged copy, not a newer game.
+// An older game reads a newer outside this way, so every future format keeps both rules.
 
 /** The format written today. A change of what is saved raises it, with a migration below and a sample in ../samples. */
 export const FORMAT = 1;
@@ -13,13 +14,30 @@ export type Migration = (body: Fields) => Fields;
 /** How to go from each older format to the next one: 1 gives 2, 2 gives 3. */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {};
 
+/**
+ * What the game keeps of time, as the clock gives it (docs/ARCHITECTURE.md#game-time). The same type as `TimeMark` in packages/services,
+ * written again here because save may not use services; a test keeps the two the same. Milliseconds, UTC for the times.
+ */
+export type TimeMark = {
+  /** The latest time the phone ever showed: moving its clock back and forth gives nothing. A save never lowers it. */
+  highestTimeSeen: number;
+  /** The start-up clock and the boot count at saving (`null` where it can't be known, as in a browser). */
+  uptime: number;
+  boots: number | null;
+  /** The latest server time heard since the phone started, with the start-up clock at that moment. */
+  server: { time: number; uptime: number } | null;
+  /** Time away that only the wall clock vouches for, waiting for a time check; when it began, and what was paid since. */
+  held: number;
+  heldSince: number | null;
+  paidSinceHeld: number;
+};
+
 /** All that is saved. Times are in milliseconds. Keep the object that was read and change its parts, so that fields of a newer version stay in it. */
 export type Saved = {
   state: State;
   createdAt: number;
   savedAt: number;
-  /** The latest time the phone ever showed: moving its clock back and forth gives nothing. */
-  highestTimeSeen: number;
+  time: TimeMark;
 };
 export type Read = { kind: 'ok'; saved: Saved } | { kind: 'broken'; why: string } | { kind: 'newer'; format: number };
 
@@ -38,13 +56,16 @@ export function checksum(text: string): string {
   return ((crc ^ 0xffffffff) >>> 0).toString(16).padStart(8, '0');
 }
 
+/** What the checksum covers: the format number and the body, the same in every format. */
+const sealed = (format: unknown, body: unknown) => checksum(JSON.stringify([format, body]));
+
 const LARGE = ['coins', 'earned', 'stars'] as const;
 
 export function encode(saved: Saved): string {
   const { state } = saved;
   const large = Object.fromEntries(LARGE.map((k) => [k, toText(state[k])]));
   const body = { ...saved, state: { ...state, ...large } };
-  return JSON.stringify({ format: FORMAT, check: checksum(JSON.stringify(body)), body });
+  return JSON.stringify({ format: FORMAT, check: sealed(FORMAT, body), body });
 }
 
 const isFields = (v: unknown): v is Fields => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -83,6 +104,17 @@ const FIELDS: { [K in keyof State]: (v: unknown) => boolean } = {
   meter: (v) => isFields(v) && isBounded(v.used) && isBounded(v.wasted),
 };
 
+/** What each part of the time must be. The start-up clock of a browser counts parts of a millisecond, so times need not be whole. */
+const TIME: { [K in keyof TimeMark]: (v: unknown) => boolean } = {
+  highestTimeSeen: isAmount,
+  uptime: isAmount,
+  boots: (v) => v === null || isCount(v),
+  server: (v) => v === null || (isFields(v) && isAmount(v.time) && isAmount(v.uptime)),
+  held: isAmount,
+  heldSince: (v) => v === null || isAmount(v),
+  paidSinceHeld: isAmount,
+};
+
 function large(v: unknown): Num | undefined {
   const n = typeof v === 'string' ? parse(v) : undefined;
   return n && n.sign >= 0 ? n : undefined;
@@ -94,7 +126,7 @@ export function decode(text: string, now: { format: number; migrations: Readonly
   try {
     const file: unknown = JSON.parse(text);
     if (!isFields(file) || !isCount(file.format) || file.format < 1 || !isFields(file.body)) return broken('it is not a saved game');
-    if (file.check !== checksum(JSON.stringify(file.body))) return broken('its checksum is wrong');
+    if (file.check !== sealed(file.format, file.body)) return broken('its checksum is wrong');
     if (file.format > now.format) return { kind: 'newer', format: file.format };
 
     let body = file.body;
@@ -103,9 +135,11 @@ export function decode(text: string, now: { format: number; migrations: Readonly
       if (!migrate) return broken(`nothing opens format ${f}`);
       body = migrate(body);
     }
-    const { state } = body;
+    const { state, time } = body;
     if (!isFields(state)) return broken('it has no state');
-    for (const name of ['createdAt', 'savedAt', 'highestTimeSeen']) if (!isCount(body[name])) return broken(`"${name}" is missing or wrong`);
+    for (const name of ['createdAt', 'savedAt']) if (!isCount(body[name])) return broken(`"${name}" is missing or wrong`);
+    if (!isFields(time)) return broken('it has no time');
+    for (const [name, good] of Object.entries(TIME)) if (!good(time[name])) return broken(`"time.${name}" is missing or wrong`);
     for (const [name, good] of Object.entries(FIELDS)) if (!good(state[name])) return broken(`"${name}" is missing or wrong`);
     const numbers = Object.fromEntries(LARGE.map((k) => [k, large(state[k])]));
     return { kind: 'ok', saved: { ...body, state: { ...state, ...numbers } } as Saved };
