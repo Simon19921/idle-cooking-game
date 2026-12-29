@@ -1,0 +1,14 @@
+{
+  "note": "The first ten minutes (docs/GAME-DESIGN.md#the-first-ten-minutes): when each piece of the screen first shows. Conditions only use amounts that never go down within a place, so a piece never hides again; after a clean-out everything shows. designSeconds is the design's time: the first-ten-minutes test of apps/game plays the real rules and must see each piece within the tolerance of it. The coins were set by that test, without changing the economy.",
+  "tolerance": { "share": 0.5, "seconds": 30 },
+  "pieces": [
+    { "id": "ticket", "designSeconds": 0, "when": { "kind": "start" } },
+    { "id": "upgrades", "designSeconds": 20, "dish": "toast", "when": { "kind": "earned", "coins": 12 } },
+    { "id": "soup", "designSeconds": 70, "dish": "soup", "when": { "kind": "earned", "coins": 500 } },
+    { "id": "line", "designSeconds": 120, "when": { "kind": "earned", "coins": 3000 } },
+    { "id": "roast", "designSeconds": 240, "dish": "roast", "when": { "kind": "earned", "coins": 45000 } },
+    { "id": "fridge", "designSeconds": 300, "when": { "kind": "earned", "coins": 110000 } },
+    { "id": "card", "designSeconds": 420, "when": { "kind": "earned", "coins": 300000 } },
+    { "id": "goals", "designSeconds": 600, "dish": "pie", "when": { "kind": "earned", "coins": 1100000 } }
+  ]
+}
