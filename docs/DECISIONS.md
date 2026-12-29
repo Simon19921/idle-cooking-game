@@ -2,6 +2,10 @@
 
 Newest first. One decision has one home: where it is already explained elsewhere, this page gives its number, its answer and the link. A decision is never edited, only replaced by a newer dated one. Standing rules and checked facts are in [knowledge](../knowledge/README.md).
 
+## 2026-12-29 · The save keeps all of game time, and its format number is under the checksum
+A risk review of the merged saves (WO-07) found three gaps: only `highestTimeSeen` was saved of game time, a save could lower it, and one damaged digit of the format number read as a newer game and stopped saving for good. Format 1 has not gone to testers, so it changes in place: the save now holds the clock's whole mark under `time` ([architecture](ARCHITECTURE.md#4-data-structure-ownership-relationships)), the store never writes a lower `highestTimeSeen` than it has seen, the checksum covers the format number with the body, only the newest readable copy can say "newer", and a read that fails is tried once more before an older copy is taken. Times may now be fractions of a millisecond, as a browser's start-up clock gives them.
+**Would change if** a phone shows that a second read never helps, or format 1 has to be released before WO-13 saves in the browser.
+
 ## 2026-12-29 · Small moments and long goals
 The owner had 32 features of the idle game Idle Slayer judged for fit with Leftover Lane, then asked for the strong ones in the plan, the ones that fit with changes where Claude judges them a good fit, and nothing for the rest. Seventeen join the [design](GAME-DESIGN.md#small-moments-and-long-goals), from 0.1 to 1.2: callers and parcels at the back door, Full steam, certificates, the inspector's visit, errand cooks, house rules and ten smaller ones. Five are kept in mind without a date. Their names, art and text are our own (the brief's rule on originals).
 
