@@ -175,6 +175,7 @@ The research already marks facts as read on a source, second-hand, or a guess. T
 
 **Not depending on one model or one service:**
 - Agent instructions are plain Markdown that name a role ("planner", "builder", "reviewer"), not a model. The model for each role is a line in the policy file.
+- Since 2026-12-28 the AI sessions work as one lead and eight specialists, each owning its folders: [the team](TEAM.md).
 - Every gate is a script, so a different AI tool (or a person) can do the same work and be judged the same way.
 - Every service is swappable through its interface. Known alternatives: Godot for the engine, Play Billing directly for RevenueCat, a plain file for Firebase's remote settings (already chosen), Cloudflare D1 or Supabase for the online part.
 - Nothing is stored only inside a chat or a Claude session: state lives in the repository.

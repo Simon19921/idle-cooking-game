@@ -20,6 +20,10 @@ The owner said yes to all three. The exact rules are in the files named.
 - **A 90-day run of the robot player**, beside the 30-day one, to see where progress stalls (WO-08).
 - **Missing art gets a marked placeholder**, never an invented picture, so the look stays one (WO-13, WO-14).
 
+## 2026-12-28 · One lead, eight specialists
+The owner asked to use the multi-agent plan of ChatGPT's review: each work order has a lead session and eight specialist roles, each owning its folders, with shared contracts changed only through the lead. Written in [the team](TEAM.md), with `.claude/agents/`, `.claude/rules/` and a hook that sends a session back while `npm run check` fails. Kept from this project: the work orders as the schedule, the policy's limits and models, the reviewers. Left out: Claude Code agent teams (experimental, terminal only), and Haiku for data until the owner adds a policy line.
+**Would change if** the roles cost more than they save at 8 hours a week, or agent teams leave the experimental stage.
+
 ## 2026-12-27 · Single player first, and a tour that never ends
 Asked by the owner ([brief](BRIEF.md#added-by-the-owner-on-2026-12-27)), with these answers:
 
