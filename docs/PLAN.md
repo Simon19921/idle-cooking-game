@@ -37,7 +37,7 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 | Mar 29 to Apr 25 | **0.8 Tour and shop** | **All six places**, each with its rule and scenery. Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | Every mix of rules can be finished; a purchase, a refund and a reinstall all behave; airplane mode works everywhere |
 | Apr 26 to May 16 | **0.9 Closed test** | 20 to 25 testers on Google Play (at least 12 must stay 14 days in a row) | 14 days reached, no lost save |
 | May 17 to 30 | Google's review | Usually 7 days or less. Meanwhile: web demo, store page | Production access given |
-| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines | Crash rate under 0.5% |
+| **May 31** | **1.0 Soft launch** | Canada, Australia, New Zealand, Philippines. With the kitchen garden: compost grows bonuses kept for good | Crash rate under 0.5% |
 | **Jun 28** | **1.1 Worldwide**, "The Street" | Chapter 2 (finished places reopen as kitchens you delegate). The first lap lasts 8 days to 3 weeks, so something new must be ready | Live in all chosen countries |
 | Jul 26 | Gate 1 | Small fixes in between | Section 2 |
 | Aug 9 | **1.2 Regulars** | Eight guests with requests, second event kitchen, one new place | |
@@ -45,6 +45,8 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 | **Sep 20** | **Gate 2** | Do players come back? Continue, fix or stop | Section 2 |
 | Oct 25 | **1.4 The city** | Chapter 3: supply lines and joke brands, one new place. The single-player game is complete | The tour, the street and the city play together without a wall |
 | After 1.4 | **Multiplayer: yes or no** | Asked again to the owner, with gate 2's numbers | Section 2 |
+
+**Small moments and long goals** (your answer of 2026-12-29, [design](GAME-DESIGN.md#small-moments-and-long-goals)) join these versions. **0.1:** tips on the counter. **0.5:** callers and parcels at the back door, perfect plates, certificates, dishes that grow up, hidden things, goals that say where they work, two night shift cards. **0.8:** today's specials. **1.0:** Full steam, the catering order, the inspector's visit, outfits from play. **1.1:** errand cooks and their taxi ad. **1.2:** house rules. A version is done only when the robot player plays these too.
 
 **Only if gate 2 says "go", the single-player game is complete, and you say yes:** (dates are the earliest possible)
 
@@ -159,6 +161,7 @@ The repo is public since Dec 27, 2026, so a GitHub branch rule could force check
 | Rush hour | Income x2 for 30 minutes | 4 |
 | Delivery truck | A crate, shown before | 3 |
 | Event | A second try, tickets | 2 |
+| Errand taxi, from 1.1 | Every errand cook home 3 hours early | 1 |
 
 **Shop**
 

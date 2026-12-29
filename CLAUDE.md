@@ -21,7 +21,7 @@ This file adds to them, and wins where the two differ.
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
-- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report.
+- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls.
 - `npm run office -- …`: moves a work order, and goes around every outside action ([how](tools/kit/README.md#commands)).
 
 ## Back office
@@ -34,6 +34,7 @@ This file adds to them, and wins where the two differ.
 - What each package owns and may use is in `docs/ARCHITECTURE.md`, section 3. `rules`, `num` and `data` never read a date, a timer or a random number: the check refuses it, and a comment can't switch it off.
 - Every number, text, card and event is a table in `packages/data/src/tables/`, with its schema beside it. A text always has its French.
 - Versions are pinned exactly. TypeScript stays on 6.0 for now (K-TECH-16).
+- **Saved games** are never lost: a change of what is saved raises `FORMAT` in `packages/save`, adds a migration and a sample. Before the first build for testers, format 1 may still change.
 - A checked fact has one home, `knowledge/`: cite its id, such as K-PLAY-07, instead of repeating it. Its rules are in `knowledge/README.md`. Decisions go in `docs/DECISIONS.md`.
 - When a work order ends, rewrite `docs/HANDOFF.md` (under 40 lines) and update `docs/PROGRESS.md`.
 

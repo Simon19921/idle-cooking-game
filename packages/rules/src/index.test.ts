@@ -1,7 +1,7 @@
 import { data } from '@leftover-lane/data';
 import { add, compare, div, mul, num, sub, toNumber } from '@leftover-lane/num';
 import { expect, test } from 'vitest';
-import { type Action, apply, away, cleanOut, flow, incomePerSecond, isOpen, levelOf, meterFactor, newGame, starsFor, step, type State, stepCost, TICKS } from './index.ts';
+import { type Action, apply, away, cleanOut, flow, incomePerSecond, isOpen, levelOf, MAX_LEVEL, meterFactor, newGame, starsFor, step, type State, stepCost, TICKS } from './index.ts';
 import { passAway } from './time.ts';
 
 const MINUTE = 60 * TICKS;
@@ -136,6 +136,8 @@ test('what can not be done changes nothing', () => {
     [rich(), { type: 'favour', id: 'soup' }, 'closed'],
     [three(), { type: 'herbs', id: 'soup' }, 'too dear'],
     [rich(), { type: 'clean out' }, 'not yet'],
+    [{ ...three(), stations: { toast: MAX_LEVEL - 5 } }, buy('toast'), 'full'],
+    [{ ...three(), steps: { cook: MAX_LEVEL } }, { type: 'buy step', id: 'cook' }, 'full'],
     [rich(), { type: 'dance' } as never, 'unknown'],
   ];
   for (const [s, action, why] of cases) {
@@ -186,4 +188,15 @@ test('the flow of a second is what a second of play moves, and changes nothing',
   expect(f.toast!.taken.roast).toBeGreaterThan(0); // ...and comes back as toast
   expect(f.soup!.kept).toBe(0); // nothing uses soup: it is made to order
   for (const d of Object.values(f)) expect(d.made).toBeGreaterThan(0);
+});
+
+test('a kitchen at the highest levels still plays: its numbers stay in range', () => {
+  const top = (ids: string[]) => Object.fromEntries(ids.map((id) => [id, MAX_LEVEL]));
+  const s = { ...rich(), stations: top(data.stations.stations.map((x) => x.id)), steps: top(data.steps.map((x) => x.id)) };
+  const later = away(step(apply(s, { type: 'tap' }, data).state, 100, data), 3600_000, data);
+  expect(later.ticks).toBe(100);
+  expect(compare(incomePerSecond(later, data), num(0))).toBe(1);
+  // Not far above, the speeds leave the range of numbers: why the levels stop.
+  const over = Object.fromEntries(data.steps.map((x) => [x.id, 3181]));
+  expect(() => step({ ...s, steps: over }, 1, data)).toThrow(RangeError);
 });
