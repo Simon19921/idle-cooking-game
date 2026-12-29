@@ -27,6 +27,26 @@ export const stations = z.strictObject({
   tour: z.strictObject({ places: count, dishes: count, costPerPlace: above(1), secondPlaceCost: above(0), lapsToTest: count }),
 }).refine((d) => d.tour.dishes <= d.stations.length, { path: ['tour', 'dishes'], message: 'is above the number of stations' });
 
+const states = z.strictObject({ fresh: above(0), good: above(0), tired: above(0) });
+const share = above(0).max(1);
+/** Freshness, leftovers and the other small numbers of the kitchen. Amounts are portions; each dish makes one a second. */
+export const kitchen = z.strictObject({
+  handmade: above(0), // what a tap on the first dish sells, in portions
+  nextStationAt: count, // the level that opens the next dish
+  unsold: share, // the part of a dish that goes to storage, when another dish can use it
+  used: share, // how much of it a dish takes back each second
+  favoured: above(1), // how much more of it the favoured dish takes
+  fridge: z.strictObject({ size: above(0), minutesPerState: above(0) }),
+  freezer: z.strictObject({ size: above(0), slots: count }),
+  sold: states,
+  cooked: states,
+  dry: z.array(id), // kept in the pantry, where they don't age
+  leftovers: z.array(z.strictObject({ from: id, into: id })).min(1),
+  meter: z.strictObject({ memoryMinutes: above(0), warmUp: above(0) }),
+  herbs: z.strictObject({ compost: above(0), by: above(1), minutes: above(0) }),
+  guest: z.strictObject({ everyMinutes: above(0), chance: share, tipSeconds: above(0) }),
+}).refine((k) => new Set(k.leftovers.map((l) => l.from)).size === k.leftovers.length, { path: ['leftovers'], message: 'has the same "from" twice' });
+
 export const steps = list(z.strictObject({ id, cost: above(0), growth: above(1), speedPerLevel: above(1) }));
 
 export const cards = list(z.strictObject({
@@ -56,7 +76,7 @@ export const events = z.array(z.discriminatedUnion('kind', [
 const text = z.string().trim().min(1);
 export const strings = z.record(z.string().regex(/^[a-z]+(\.[a-z0-9-]+)+$/, 'must be written like card.label-maker'), z.strictObject({ en: text, fr: text }));
 
-export const tables = { stations, steps, cards, events, strings };
+export const tables = { stations, kitchen, steps, cards, events, strings };
 export type Tables = { [K in keyof typeof tables]: z.infer<(typeof tables)[K]> };
 
 /** Everything wrong in the tables, in words: each one alone, then what they say about each other. */
@@ -74,6 +94,8 @@ export function tableProblems(raw: Record<keyof Tables, unknown>): string[] {
   const dishes = new Set(t.stations.stations.map((s) => s.id));
   for (const c of t.cards) if (c.job.kind === 'multiply' && !dishes.has(c.job.target)) problems.push(`cards.json, ${c.id}: there is no station "${c.job.target}"`);
   for (const e of t.events) if (e.kind === 'weekend' && !dishes.has(e.station)) problems.push(`events.json, ${e.id}: there is no station "${e.station}"`);
+  const inKitchen = [...t.kitchen.dry, ...t.kitchen.leftovers.flatMap((l) => [l.from, l.into])];
+  for (const s of new Set(inKitchen)) if (!dishes.has(s)) problems.push(`kitchen.json: there is no station "${s}"`);
   const needed = [
     ...[...dishes].map((s) => `station.${s}`),
     ...t.steps.map((s) => `step.${s.id}`),
