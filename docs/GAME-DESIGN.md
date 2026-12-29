@@ -140,6 +140,7 @@ The draft numbers are in [`balance/stations.json`](../balance/stations.json) and
 
 | System | Version | Summary |
 |---|---|---|
+| **Small moments and long goals** | 0.1 to 1.2 | Callers and parcels at the back door, Full steam, certificates, the inspector, errand cooks and house rules ([below](#small-moments-and-long-goals)) |
 | **Kitchen garden** | 1.0 | Compost grows small bonuses kept for good: the first talent system ([below](#the-kitchen-garden-10)) |
 | **Event kitchens** | 1.0 | A small separate kitchen for 7 to 10 days with one twisted rule and its own economy. Dates come from a calendar inside the app |
 | **Chapter 2: the street** | 1.1 | Up to five finished places reopen as kitchens you delegate; a van moves leftovers between them and the place you are in |
@@ -170,6 +171,51 @@ The first talent system, chosen by the owner on 2026-12-28 ([decision](DECISIONS
 **Fully grown** (all five at rank III): income +12%, prices 17% lower, 3 more hours away, meter up to x2.3, fridge 2.2 times larger, tips 1.7 times larger. The lemon tree alone takes 35 days to grow its three ranks, so a full garden takes over a month.
 
 **Pace, first estimate.** The robot player of WO-08, with the garden added as changes to its tables (2026-12-28, not yet in the checks): the first place is unchanged; in the first lap later places get 20% shorter for the light player and 7 to 8% for the normal and keen ones; from place 19 on, about a fifth shorter for light and normal, and no change for keen. The garden helps most those who visit least.
+
+## Small moments and long goals
+Chosen by the owner on 2026-12-29 ([decision](DECISIONS.md#2026-12-29--small-moments-and-long-goals)), from a review of another idle game: it showed that small things happening every minute while you watch keep a short visit lively. Here they are earned by play, add no currency, and are never sold.
+
+**Rules for all of them**
+- **Only from play.** Nothing here is sold, and no ad unlocks it, except the errand taxi below. Where chance decides, its odds are on a card in the recipe book.
+- **Nothing opens by itself.** A caller waits at the door, a certificate shows a dot on the wall. One popup at a time.
+- **Temporary boosts add, they don't multiply.** Rush hour's x2 and a bus tour's x9 make x10, not x18, so the Rush hour ad keeps its worth and the pace holds.
+- **Game time.** Everything that waits or refills counts game time, never the phone's clock that a player can move.
+- **No chores:** anything done by hand more than ten times gets an automation card.
+- **Tested:** the robot player plays each one before its version is done.
+
+### While you play
+| Idea | From | What happens |
+|---|---|---|
+| **Tips on the counter** | 0.1 | Guests sometimes leave a tip on the counter: a tap gives a few seconds of income. The *Tip jar* card, in the first place, then collects them by itself |
+| **Callers at the back door** | 0.5 | While you play, someone knocks every 1 to 2 minutes. Tap the door to let them in: a food blogger (tips x10 for 15 s), a bus tour (income x9 for 60 s), a neighbour with spare vegetables (compost), and rarely a wholesaler (an hour of income at once). Nobody knocks while you are away, and ignoring a knock costs nothing |
+| **Parcels by the door** | 0.5 | Every 30 minutes of game time, also while away, a parcel is left at the back door, up to 12. Open them when you like: each is a caller with twice the effect |
+| **Perfect plate** | 0.5 | About 2% of plates come out perfect, with a gleam and a nod from the cook, and sell for x5. A few recipe cards raise the chance |
+| **Full steam** | 1.0 | A bell over the pass. Ringing it gives 20 s where every step runs at its top speed, each portion counts double on the No waste meter, and callers come in by themselves. It refills over 10 minutes. The kitchen shows it with shouts, flames and extra hands, never faster than the 1.8x limit of [a living kitchen](#a-living-kitchen) |
+| **The catering order** | 1.0 | A few times a day, while you play, a huge order arrives (a 200-plate wedding). The whole line works on it for a minute, for a large payment and plenty of leftovers. It suits the Banquet Hall's *Full table* rule |
+
+### Long goals
+| Idea | From | What happens |
+|---|---|---|
+| **Certificates on the wall** | 0.5 | Framed goals such as "1,000 soups served", "A week at 100% No waste", "Every place of lap 3". Each adds income +0.5% for good, through every place and lap. About 60 at first; new places bring more |
+| **Dishes that grow up** | 0.5 | At the 50th and 150th level a dish changes into a finer one, such as toast, then bruschetta, then a crostini board, with its own drawing. Only the look changes: the price follows the usual milestones |
+| **Hidden things** | 0.5 | Small jokes to find: wake the cook asleep on a flour sack with ten taps, turn a recipe card over, open the fridge during the night lap. Each find adds a story card. None is needed to go on |
+| **Goals say where they work** | 0.5 | Every goal and recipe-card condition is marked "while playing" or "also while away" |
+| **Night shift cards** | 0.5 | Two recipe cards, each raising away earnings by 25%, beside the garden's rosemary |
+| **Today's specials** | 0.8 | Three specials a day from the calendar ("Sell 40 tired soups", "Keep 90% No waste for an hour"), each doable in two short visits. They fill the daily spice jar; a weekly market list gives a piece of decor. Missing a day costs nothing: there is no streak |
+| **The inspector's visit** | 1.0 | Once the sixth dish of a place is open, the health inspector can come for 60 s and watch freshness and waste. Passing frames a certificate and gives that place income +10% on every later lap. Failing costs nothing, and they come back the next day. The visit never stands in the way of leaving. The brigade Inspector of 2.2 is a separate thing |
+| **Outfits from play** | 1.0 | Chef outfits won with certificates (a hundred perfect plates gives the pastry chef's whites), and seasonal hats in event kitchens. Looks only, like the outfits of the shop |
+
+### Helpers and house rules
+- **Errand cooks (1.1, with Chapter 2).** The cook who stays behind in each finished place can run an errand: the market (3 h, compost), the docks (8 h, leftovers for the van), a farm (1 day, a rare herb that raises one dish's price for a day). Each errand makes them a little better, up to level 10. One button sends them all, and they come back on game time, also while away. Once a day an optional **taxi** ad brings every cook home 3 h early ([the plan's ads](PLAN.md#6-money-ads-bundles-events)).
+- **House rules (1.2).** Rules pinned on the kitchen wall, each with a bonus and a drawback, switched on or off at any time and free to undo. For example: *Leftovers only* (compost x2, fresh food sells x0.8), *Slow cooking* (steps 30% slower, every dish x1.6), *Freezer off* (tips +40%). About eight at first, opened by certificates. Two at most at once, on top of the place's own rules. The robot player tries them with every mix; one that makes a mix impossible or trivial is weakened there, as for the laps.
+
+### Kept in mind, not planned
+Each could come later, once the systems it leans on exist and players have been heard:
+- **Plating sprint:** a rare 30-second tapping game, plates sliding past, paying parcels. To weigh when the service rush of 1.3 is designed, with large tap targets and no tight timing.
+- **Fridge raid:** open the back fridge's boxes one at a time; the forgotten one ends the raid. The joke must stay dry, and never suggest spoiled food is good to eat.
+- **Apron of patches:** already kept for later in the [garden decision](DECISIONS.md#2026-12-28--the-kitchen-garden-is-the-first-talent-system).
+- **A door to an old place:** ten minutes back in a finished place for its special leftover, if Chapter 2's delegated kitchens leave room for it.
+- **The lane:** a street view of the neighbours, the supplier and the regulars, with bits of story; with Regulars or Chapter 2.
 
 ## Brigades (guilds) and the Banquet war
 *Everything from here to "Regions" waits until the single-player game is complete and players come back.*

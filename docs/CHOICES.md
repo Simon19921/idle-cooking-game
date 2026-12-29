@@ -4,6 +4,11 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2026-12-29 | Of the ideas that fit with changes, nine join the plan (errand cooks, parcels, today's specials, goal labels, the catering order, tips, outfits from play, night shift cards, the errand taxi) and five are kept in mind (plating sprint, fridge raid, apron of patches, door to an old place, the lane) | The nine build on systems already planned; the five need a later system first, or overlap one |
+| 2026-12-29 | The versions: tips in 0.1; callers, parcels, perfect plates, certificates and the small goals in 0.5; specials in 0.8; Full steam, the catering order, the inspector and outfits in 1.0; errands in 1.1; house rules in 1.2 | Each comes with the system it leans on: the calendar, Chapter 2, the tour's rules |
+| 2026-12-29 | Temporary boosts add instead of multiplying | The Rush hour ad keeps its worth, and the pace stays testable |
+| 2026-12-29 | Certificates +0.5% income each, the inspector +10% for that place, perfect plates 2% at x5, Full steam 20 s every 10 minutes, two house rules at most | First drafts, to be played by the robot player |
+| 2026-12-29 | "Parcels" by the door, not "crates" | The Delivery truck ad already gives a crate |
 | 2026-12-28 | The kitchen garden comes with 1.0, after the six places | 0.8 is already full; at the soft launch it gives players a reason to come back while its numbers are measured |
 | 2026-12-28 | Five plants of three ranks, their prices and growing times, three beds plus one a lap up to nine | A first draft the robot player kept under a quarter of a place |
 | 2026-12-28 | The garden opens when the first place is left | The first place keeps its tested pace of 1.5 to 4 days |
