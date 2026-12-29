@@ -46,6 +46,8 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 | Oct 25 | **1.4 The city** | Chapter 3: supply lines and joke brands, one new place. The single-player game is complete | The tour, the street and the city play together without a wall |
 | After 1.4 | **Multiplayer: yes or no** | Asked again to the owner, with gate 2's numbers | Section 2 |
 
+**Small moments and long goals** (your answer of 2026-12-29, [design](GAME-DESIGN.md#small-moments-and-long-goals)) join these versions. **0.1:** tips on the counter. **0.5:** callers and parcels at the back door, perfect plates, certificates, dishes that grow up, hidden things, goals that say where they work, two night shift cards. **0.8:** today's specials. **1.0:** Full steam, the catering order, the inspector's visit, outfits from play. **1.1:** errand cooks and their taxi ad. **1.2:** house rules. A version is done only when the robot player plays these too.
+
 **Only if gate 2 says "go", the single-player game is complete, and you say yes:** (dates are the earliest possible)
 
 | When | Version | What is in it |
@@ -159,6 +161,7 @@ The repo is public since Dec 27, 2026, so a GitHub branch rule could force check
 | Rush hour | Income x2 for 30 minutes | 4 |
 | Delivery truck | A crate, shown before | 3 |
 | Event | A second try, tickets | 2 |
+| Errand taxi, from 1.1 | Every errand cook home 3 hours early | 1 |
 
 **Shop**
 
