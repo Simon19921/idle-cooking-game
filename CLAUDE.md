@@ -1,6 +1,6 @@
 # Idle cooking game
 
-An idle cooking game for Android, offline first. The code is a skeleton: the packages are still empty.
+An idle cooking game for Android, offline first. The code is at its start: what exists is in `docs/HANDOFF.md`.
 
 ## Shared rules
 The general rules are in one place for all projects. If "Shared rules for all my projects" is not already in your context, read it before anything else and follow it:
@@ -11,6 +11,13 @@ This file adds to them, and wins where the two differ.
 - Read `docs/HANDOFF.md` (where things stand) and `docs/BRIEF.md` (what the owner asked). Open `docs/PLAN.md`, `docs/GAME-DESIGN.md` and the research only for the part you need: search first.
 - The choices in section 13 of the plan are the owner's. Don't treat a recommendation as decided until they answered.
 
+## Working alone (owner, 2026-12-27)
+- Go from one work order to the next without waiting. An order that needs something only the owner can give is marked `blocked`, and the next one is taken.
+- Merge by yourself only when every check passes and **Claude approval** is on that exact commit. Four review rounds at most, then stop that part and tell the owner.
+- Details of the game are yours to decide, within the design and the look: add each one to `docs/CHOICES.md`.
+- Single player first: nothing multiplayer (K-OWN-08).
+- Still always asked: money, accounts, terms, keys, store releases, anything in the tools repository.
+
 ## The team (owner, 2026-12-28)
 - One lead, eight specialists: [`docs/TEAM.md`](docs/TEAM.md) says who owns which folders, what only the lead decides, and how parts run at once. Every session follows it, and any AI that takes over.
 - The main session of a work order is the lead. It hands parts to the roles in `.claude/agents/`, passing the model of the policy role the table names.
@@ -19,7 +26,7 @@ This file adds to them, and wins where the two differ.
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
-- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report.
+- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls.
 - `npm run office -- …`: moves a work order, and goes around every outside action ([how](tools/kit/README.md#commands)).
 
 ## Back office
@@ -30,7 +37,9 @@ This file adds to them, and wins where the two differ.
 
 ## Code and facts
 - What each package owns and may use is in `docs/ARCHITECTURE.md`, section 3. `rules`, `num` and `data` never read a date, a timer or a random number: the check refuses it, and a comment can't switch it off.
+- Every number, text, card and event is a table in `packages/data/src/tables/`, with its schema beside it. A text always has its French.
 - Versions are pinned exactly. TypeScript stays on 6.0 for now (K-TECH-16).
+- **Saved games** are never lost: a change of what is saved raises `FORMAT` in `packages/save`, adds a migration and a sample. Before the first build for testers, format 1 may still change.
 - A checked fact has one home, `knowledge/`: cite its id, such as K-PLAY-07, instead of repeating it. Its rules are in `knowledge/README.md`. Decisions go in `docs/DECISIONS.md`.
 - When a work order ends, rewrite `docs/HANDOFF.md` (under 40 lines) and update `docs/PROGRESS.md`.
 

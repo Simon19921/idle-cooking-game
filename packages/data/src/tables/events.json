@@ -1,0 +1,6 @@
+[
+  { "id": "weekend-soup", "kind": "weekend", "station": "soup", "by": 2 },
+  { "id": "sugar-shack", "kind": "season", "from": "03-05", "days": 28 },
+  { "id": "night-market", "kind": "season", "from": "08-06", "days": 24 },
+  { "id": "world-feast", "kind": "season", "from": "12-04", "days": 28 }
+]

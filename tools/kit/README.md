@@ -48,7 +48,7 @@ The exit code is 0 to go on, 1 when refused, 3 when `start` finds the action pau
 3. Do it.
 4. Look at the outside state, then `finish` with what you saw. If it failed, say what it really used: `--uses money_usd=0` if nothing.
 
-`pay` and `ad_test` must say how much they spend, even 0.
+`pay` and `ad_test` must say how much they spend, even 0. Amounts have two decimals at most: round up to the next cent.
 
 A finished key is refused. A key that began and has no end asks to look outside first: finish it as `done` if it happened, as `failed` if it didn't, then start again. Lines are never edited, only added.
 

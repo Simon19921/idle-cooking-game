@@ -6,6 +6,7 @@
   "exports": "./src/index.ts",
   "dependencies": {
     "@leftover-lane/rules": "0.0.0",
-    "@leftover-lane/data": "0.0.0"
+    "@leftover-lane/data": "0.0.0",
+    "@leftover-lane/num": "0.0.0"
   }
 }

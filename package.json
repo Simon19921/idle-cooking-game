@@ -20,7 +20,8 @@
     "test": "vitest run",
     "facts": "node tools/src/facts.ts",
     "office": "node tools/kit/src/cli.ts",
-    "report": "node tools/kit/src/cli.ts report"
+    "report": "node tools/kit/src/cli.ts report",
+    "pace": "node tools/src/pace.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
