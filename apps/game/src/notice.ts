@@ -22,6 +22,7 @@ const PROBLEM: Record<Exclude<Problem, null>, { text: string; button: Does | nul
   'not saving': { text: 'notice.not-saving', button: null },
   reloaded: { text: 'notice.reloaded', button: 'seen' },
   'older copy': { text: 'notice.older-copy', button: 'seen' },
+  found: { text: 'notice.found', button: 'seen' },
 };
 const LABEL = { 'start again': 'notice.start-again', seen: 'notice.seen' } as const;
 

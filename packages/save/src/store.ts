@@ -133,7 +133,11 @@ export function openStore(files: Files): Store {
       await files.write(draft, text);
       // Read back before it counts: a full disk can keep only the start.
       if ((await files.read(draft)) !== text || decode(text).kind !== 'ok') return { ok: false, why: 'failed', message: 'The copy did not read back as it was written.' };
-      if (await changedSince()) return changed;
+      if (await changedSince()) {
+        // Another store saved meanwhile: this draft will never be a copy, so it doesn't stay behind.
+        await files.remove(draft).catch(() => undefined);
+        return changed;
+      }
       renaming = true;
       await files.rename(draft, final);
     } catch (e) {

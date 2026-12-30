@@ -48,7 +48,8 @@ export function gameNow(mark: TimeMark, r: Reading): number {
 /**
  * When the game starts or comes back to the front. `paid` is the time away to give `rules.away` now; `cap` is the away cap of the data.
  * - Phone not restarted: the start-up clock says how long, whatever the wall clock says (rule 2).
- * - Restarted, or a new visit in a browser: the wall clock, counted from `highestTimeSeen`, and only held (rule 4).
+ * - Restarted, or a new visit in a browser: the wall clock, counted from when the held time began, and only held (rule 4).
+ *   The game's "now" waits at the last trusted time until the start-up clock or the server moves it.
  */
 export function resume(saved: TimeMark | null, r: Reading, cap: number): { mark: TimeMark; paid: number } {
   if (!saved) {
@@ -59,15 +60,19 @@ export function resume(saved: TimeMark | null, r: Reading, cap: number): { mark:
     const mark = advance(saved, r).mark;
     return { mark, paid: Math.min(away, Math.max(0, cap)) };
   }
-  const away = Math.max(0, r.wall - saved.highestTimeSeen);
+  // The wall clock only says how much is held, never what the game's "now" is: a clock that was ahead at one start would
+  // otherwise keep the game's time in the future, and every later absence would pay nothing (rule 1, never moved forward).
+  // What it claims is counted from when the held time began, minus what was paid since, so starting again never counts it twice.
+  const heldSince = saved.heldSince ?? saved.highestTimeSeen;
+  const claimed = Math.max(0, r.wall - heldSince - saved.paidSinceHeld);
   return {
     mark: {
-      highestTimeSeen: Math.max(saved.highestTimeSeen, r.wall),
+      highestTimeSeen: saved.highestTimeSeen,
       uptime: r.uptime,
       boots: r.boots,
       server: null,
-      held: Math.min(Math.max(0, cap), saved.held + away),
-      heldSince: saved.heldSince ?? saved.highestTimeSeen,
+      held: Math.min(Math.max(0, cap), Math.max(saved.held, claimed)),
+      heldSince,
       paidSinceHeld: saved.paidSinceHeld,
     },
     paid: 0,

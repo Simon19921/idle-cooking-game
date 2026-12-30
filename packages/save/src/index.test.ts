@@ -445,6 +445,19 @@ test('a game opened twice never writes over what the other one saved', async () 
   expect(await ticksOf(files)).toBe(7);
 });
 
+test('a save cut short by another copy of the game, after its draft was written, leaves no draft behind', async () => {
+  const { all, files, store } = await withSaves(1);
+  // Another copy of the game (an older build, another tab) writes a newer save just after this draft was read back.
+  const read = files.read;
+  files.read = async (n) => {
+    const text = await read(n);
+    if (n.endsWith('.part')) all.set('save-00000009.json', encode(saved(5000)));
+    return text;
+  };
+  expect(await store.save(saved(2))).toMatchObject({ ok: false, why: 'changed' });
+  expect([...all.keys()].filter((n) => n.endsWith('.part'))).toEqual([]);
+});
+
 test('one copy that can not be removed does not stop the cleaning', async () => {
   const { all, files, store } = await withSaves(3);
   const remove = files.remove;
