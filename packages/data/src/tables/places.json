@@ -1,0 +1,66 @@
+{
+  "note": "The tour (WO-20, docs/GAME-DESIGN.md#the-tour-the-loop-that-never-ends). First draft of the rules' strengths, played by the robot player; not playtested.",
+  "places": [
+    {
+      "id": "corner-kitchen",
+      "rule": null
+    },
+    {
+      "id": "bakery",
+      "rule": "rise"
+    },
+    {
+      "id": "harbour-grill",
+      "rule": "tide"
+    },
+    {
+      "id": "mountain-hut",
+      "rule": "frost"
+    },
+    {
+      "id": "night-market",
+      "rule": "crowd"
+    },
+    {
+      "id": "banquet-hall",
+      "rule": "full-table"
+    }
+  ],
+  "rules": {
+    "rise": {
+      "minutes": 2,
+      "batch": 1.1
+    },
+    "tide": {
+      "ageing": 2,
+      "fresh": 1.5
+    },
+    "frost": {
+      "freezer": 4,
+      "thaw": 0.5
+    },
+    "crowd": {
+      "everyMinutes": 4,
+      "waveMinutes": 1,
+      "wave": 3
+    },
+    "full-table": {
+      "low": 0.7,
+      "step": 1.3,
+      "high": 2
+    }
+  },
+  "pairs": [],
+  "laps": {
+    "oneBorrowedFrom": 2,
+    "twoBorrowedFrom": 6,
+    "cycle": 11
+  },
+  "postcards": {
+    "giftSeconds": 60
+  },
+  "framed": {
+    "slots": 5,
+    "counts": 2
+  }
+}

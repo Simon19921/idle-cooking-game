@@ -24,7 +24,7 @@ export const stations = z.strictObject({
   wasteMeter: z.strictObject({ passive: z.number().min(1), engaged: z.number(), max: z.number() }).refine((w) => w.passive <= w.engaged && w.engaged <= w.max, 'must go up: passive, engaged, max'),
   offlineCapHours: above(0),
   stars: z.strictObject({ scale: above(0), lifetimeAtScale: above(0), bonusPerStar: above(0) }),
-  tour: z.strictObject({ places: count, dishes: count, costPerPlace: above(1), secondPlaceCost: above(0), lapsToTest: count }),
+  tour: z.strictObject({ places: count, dishes: count, costPerPlace: above(1), secondPlaceCost: above(0), incomePerPlace: above(1), aheadAsked: z.number().min(0).lt(1), lapsToTest: count }),
 }).refine((d) => d.tour.dishes <= d.stations.length, { path: ['tour', 'dishes'], message: 'is above the number of stations' });
 
 const states = z.strictObject({ fresh: above(0), good: above(0), tired: above(0) });
@@ -59,6 +59,46 @@ export const cards = list(z.strictObject({
     z.strictObject({ kind: z.literal('story') }),
   ]),
 }));
+
+/** The rules a place can have. A new one needs code in `rules`; a new place with one of them doesn't. */
+export const RULES = ['rise', 'tide', 'frost', 'crowd', 'full-table'] as const;
+const rule = z.enum(RULES);
+export type Rule = (typeof RULES)[number];
+export type RuleNumbers = { [R in Rule]: z.infer<(typeof ruleShapes)[R]> };
+const ruleShapes = {
+  // What the kitchen earns waits in the oven and comes out every `minutes`, `batch` times larger.
+  rise: z.strictObject({ minutes: above(0), batch: z.number().min(1) }),
+  // Food ages `ageing` times as fast; what sells fresh brings `fresh` times as much.
+  tide: z.strictObject({ ageing: z.number().min(1), fresh: z.number().min(1) }),
+  // Every leftover goes to a freezer `freezer` times as large; leftovers come back at `thaw` of their speed.
+  frost: z.strictObject({ freezer: z.number().min(1), thaw: share }),
+  // For `waveMinutes` of every `everyMinutes`, guests buy `wave` times as much; between waves less, so the average stays the same.
+  crowd: z.strictObject({ everyMinutes: above(0), waveMinutes: above(0), wave: above(1) }),
+  // Every dish earns `low` times as much, and `step` times more for each milestone that all the place's dishes have reached, up to `high`.
+  'full-table': z.strictObject({ low: above(0), step: above(1), high: above(0) }),
+};
+/** What the numbers of each rule must say together, whether from the table or changed for a pair. */
+export function ruleProblems(r: RuleNumbers): string[] {
+  const problems: string[] = [];
+  if (r.crowd.waveMinutes * r.crowd.wave >= r.crowd.everyMinutes) problems.push('crowd: the waves must leave guests between them, so waveMinutes x wave must stay under everyMinutes');
+  if (r.crowd.waveMinutes >= r.crowd.everyMinutes) problems.push('crowd: waveMinutes must be under everyMinutes');
+  if (r['full-table'].low > r['full-table'].high) problems.push('full-table: low must not be above high');
+  return problems;
+}
+const pair = <R extends Rule>(r: R) => z.strictObject({ rule: z.literal(r), with: rule, numbers: ruleShapes[r].partial() });
+
+/** The places of the tour, their rules and how the laps mix them (WO-20, docs/GAME-DESIGN.md#the-tour-the-loop-that-never-ends). */
+export const places = z.strictObject({
+  note: z.string(),
+  places: list(z.strictObject({ id, rule: rule.nullable() })),
+  rules: z.strictObject(ruleShapes),
+  // When two rules together make a place impossible or trivial, other numbers for one of them, in that pair only.
+  pairs: z.array(z.discriminatedUnion('rule', [pair('rise'), pair('tide'), pair('frost'), pair('crowd'), pair('full-table')])),
+  laps: z.strictObject({ oneBorrowedFrom: z.int().min(2), twoBorrowedFrom: z.int().min(3), cycle: z.int().min(3) })
+    .refine((l) => l.oneBorrowedFrom < l.twoBorrowedFrom && l.twoBorrowedFrom <= l.cycle, 'must go up: oneBorrowedFrom, twoBorrowedFrom, cycle'),
+  postcards: z.strictObject({ giftSeconds: above(0) }),
+  framed: z.strictObject({ slots: count, counts: above(1) }),
+}).refine((p) => new Set(p.places.map((x) => x.rule).filter((r) => r !== null)).size === p.places.filter((x) => x.rule !== null).length, { path: ['places'], message: 'gives the same rule to two places' });
 
 const MONTH_DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 /** A day of every year, so never February 29. */
@@ -125,7 +165,7 @@ export const reveal = z.strictObject({
 const text = z.string().trim().min(1);
 export const strings = z.record(z.string().regex(/^[a-z]+(\.[a-z0-9-]+)+$/, 'must be written like card.label-maker'), z.strictObject({ en: text, fr: text }));
 
-export const tables = { stations, kitchen, steps, cards, events, strings, scene, reveal };
+export const tables = { stations, kitchen, steps, cards, events, strings, scene, reveal, places };
 export type Tables = { [K in keyof typeof tables]: z.infer<(typeof tables)[K]> };
 
 /** Everything wrong in the tables, in words: each one alone, then what they say about each other. */
@@ -154,11 +194,16 @@ export function tableProblems(raw: Record<keyof Tables, unknown>): string[] {
     const w = p.when;
     if (w.kind === 'card' && !t.cards.some((c) => c.id === w.card)) problems.push(`reveal.json, ${p.id}: there is no card "${w.card}"`);
   }
+  if (t.places.places.length !== t.stations.tour.places) problems.push(`places.json: lists ${t.places.places.length} places, and stations.json's tour has ${t.stations.tour.places}`);
+  for (const p of t.places.pairs) if (p.with === p.rule) problems.push(`places.json, pairs: "${p.rule}" is paired with itself`);
+  for (const p of [...ruleProblems(t.places.rules), ...t.places.pairs.flatMap((x) => ruleProblems({ ...t.places.rules, [x.rule]: { ...t.places.rules[x.rule], ...x.numbers } }).map((w) => `with ${x.with}, ${w}`))]) problems.push(`places.json, rules: ${p}`);
   const needed = [
     ...[...dishes].map((s) => `station.${s}`),
     ...t.steps.map((s) => `step.${s.id}`),
     ...t.cards.flatMap((c) => [`card.${c.id}`, `card.${c.id}.joke`]),
     ...t.events.map((e) => `event.${e.id}`),
+    ...t.places.places.map((p) => `place.${p.id}`),
+    ...RULES.flatMap((r) => [`rule.${r}`, `rule.${r}.how`]),
     'scene.fridge',
     'scene.slowest',
     'setting.less-movement',

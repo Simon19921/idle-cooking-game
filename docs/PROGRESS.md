@@ -15,6 +15,7 @@ What is done. What comes next, and what waits for the owner, is in [the handover
 | [WO-08, robot player](../ops/work-orders/WO-08.md) | done 2026-12-29 |
 | [WO-09, service interfaces and fakes](../ops/work-orders/WO-09.md) | done 2026-12-29 |
 | [WO-21, the living kitchen](../ops/work-orders/WO-21.md) | done 2026-12-29; the browser checks are left |
+| [WO-20, the tour](../ops/work-orders/WO-20.md) | built ahead 2026-12-30 on its branch: places, laps, the five rules, framed cards, postcards, passport, 20 laps on the real rules |
 | [WO-04, phone test](DECISIONS.md) | passed 2026-12-27 on the owner's Pixel 9a; the test purchase is still to do. The throwaway app is not in `main`: its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial) |
 
 ## Research

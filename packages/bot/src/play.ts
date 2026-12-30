@@ -2,7 +2,7 @@
 // It buys a level of whatever pays back fastest, taps while nothing cooks, and cleans out as soon as it may.
 // Pure: no clock and no chance but the seed in the state, so the same player always plays the same game.
 import type { Data } from '@leftover-lane/data';
-import { add, atLeast, compare, div, type Num, num, sub, toNumber } from '@leftover-lane/num';
+import { add, atLeast, compare, div, type Num, num, sub, toNumber, toText } from '@leftover-lane/num';
 import { type Action, apply, away, cleanOut, incomePerSecond, isOpen, levelOf, levels, newGame, type State, stationCost, step, stepCost, TICKS } from '@leftover-lane/rules';
 
 /** A visit: the hour it starts, and how many minutes it lasts. */
@@ -39,28 +39,40 @@ export type Run = {
   readonly longestWait: { readonly seconds: number; readonly day: number };
   /** The most visits in a row without a single purchase. */
   readonly visitsWithoutPurchase: number;
+  /** What it brought into each place it moved to, in order. */
+  readonly arrivals: readonly Arrival[];
 };
+
+/** What a player brings into a place: written as text, so that it can pass between processes. */
+export type Arrival = { readonly index: number; readonly stars: string; readonly earned: string; readonly compost: number; readonly cards: readonly string[] };
+export const arrivalOf = (s: State): Arrival => ({ index: s.place, stars: toText(s.stars), earned: toText(s.earned), compost: s.compost, cards: s.cards });
 
 type Choice = { action: Action; cost: Num; payback: number };
 
-/**
- * The tables of a place of the tour, from the first (0). Until the rules know places (WO-20), the robot player
- * makes each later one from the tour numbers of the stations table, as balance/sim.mjs did: dearer and richer.
- */
-export function place(data: Data, index: number): Data {
-  if (index === 0) return data;
-  const t = data.stations.tour;
-  const cost = t.secondPlaceCost * t.costPerPlace ** index;
-  const income = Math.sqrt(t.costPerPlace) ** index;
-  return {
-    ...data,
-    stations: { ...data.stations, stations: data.stations.stations.map((s) => ({ ...s, cost: s.cost * cost, income: s.income * income })) },
-    steps: data.steps.map((s) => ({ ...s, cost: s.cost * cost })),
-  };
+/** Whether the player buys the recipe cards, never has any, or has them all from the start, framed. */
+export type Cards = 'bought' | 'none' | 'all';
+export type Options = {
+  readonly cards?: Cards;
+  /** Stops after this many clean-outs. */
+  readonly places?: number;
+  /** The game it starts from, instead of a new one: a player who arrives in a place. */
+  readonly start?: State;
+};
+
+/** The multiply cards owned, the strongest first, on the wall. */
+function framedOf(s: State, data: Data): string[] {
+  const owned = data.cards.filter((c) => c.job.kind === 'multiply' && s.cards.includes(c.id));
+  return owned.sort((a, b) => (b.job.kind === 'multiply' ? b.job.by : 0) - (a.job.kind === 'multiply' ? a.job.by : 0)).slice(0, data.places.framed.slots).map((c) => c.id);
 }
 
+/** Frames the strongest cards owned, once the wall is open. */
+const frame = (s: State, data: Data): State => apply(s, { type: 'frame', ids: framedOf(s, data) }, data).state;
+
+/** Every card owned, and framed where the wall is open: the 'all' player. */
+export const withAllCards = (s: State, data: Data): State => frame({ ...s, cards: data.cards.map((c) => c.id) }, data);
+
 /** Every purchase with what it costs; cards also need their compost. */
-function purchases(s: State, data: Data): { action: Action; cost: Num | undefined; compost: number }[] {
+function purchases(s: State, data: Data, cards: Cards): { action: Action; cost: Num | undefined; compost: number }[] {
   const list: { action: Action; cost: Num | undefined; compost: number }[] = [];
   for (const station of data.stations.stations.slice(0, data.stations.tour.dishes)) {
     if (!isOpen(s, data, station.id)) continue;
@@ -68,7 +80,7 @@ function purchases(s: State, data: Data): { action: Action; cost: Num | undefine
       list.push({ action: { type: 'buy station', id: station.id, amount }, cost: stationCost(s, data, station.id, levels(s, data, station.id, amount)), compost: 0 });
     }
   }
-  for (const card of data.cards) {
+  for (const card of cards === 'bought' ? data.cards : []) {
     if (!s.cards.includes(card.id)) list.push({ action: { type: 'buy card', id: card.id }, cost: num(card.cost.coins), compost: card.cost.compost });
   }
   return list;
@@ -87,10 +99,10 @@ function lineUpgrade(s: State, data: Data): { cost: Num; gain: Num; next: Action
 }
 
 /** The purchase that pays back fastest, whether or not it can be paid now. */
-export function choose(s: State, data: Data): Choice | undefined {
+export function choose(s: State, data: Data, cards: Cards = 'bought'): Choice | undefined {
   const now = incomePerSecond(s, data);
   let best: Choice | undefined;
-  for (const { action, cost, compost } of purchases(s, data)) {
+  for (const { action, cost, compost } of purchases(s, data, cards)) {
     if (!cost || s.compost < compost) continue;
     const tried = apply({ ...s, coins: cost }, action, data);
     if (tried.refused) continue;
@@ -113,14 +125,16 @@ export function choose(s: State, data: Data): Choice | undefined {
   return best;
 }
 
-/** Plays `days` days of visits after a first visit at the install. */
-export function play(player: Player, days: number, tables: Data, seed = 1): Run {
-  let data = tables;
-  let s = newGame(data, seed);
+/** Plays `days` days of visits after a first visit at the install, or until it has left `options.places` places. */
+export function play(player: Player, days: number, data: Data, seed = 1, options: Options = {}): Run {
+  const cards = options.cards ?? 'bought';
+  const fresh = options.start ?? newGame(data, seed);
+  let s = cards === 'all' ? withAllCards(fresh, data) : fresh;
   let clock = INSTALLED;
   let played = 0;
   const dishes: Record<string, number> = {};
   const cleanOuts: number[] = [];
+  const arrivals: Arrival[] = [];
   let purchasesMade = 0;
   let lastPurchase = 0;
   let longestWait = { seconds: 0, day: 1 };
@@ -140,21 +154,25 @@ export function play(player: Player, days: number, tables: Data, seed = 1): Run 
     lastPurchase = played;
   };
 
+  const done = () => options.places !== undefined && cleanOuts.length >= options.places;
   const visit = (minutes: number) => {
     const end = played + minutes * 60 * TICKS;
     let any = false;
-    while (played < end) {
+    // The cooks left behind send their postcards once a day of play.
+    s = apply(s, { type: 'postcards', day: Math.floor(since() / DAY) }, data).state;
+    while (played < end && !done()) {
       if (cleanOut(s, data).open) {
+        // Leaves at once, with the stars it really has; the next place starts with the price of its first dish.
         s = apply(s, { type: 'clean out' }, data).state;
         cleanOuts.push(since());
-        data = place(tables, cleanOuts.length);
-        // A later place starts with the price of its first dish, as balance/sim.mjs assumed: by hand, without the
-        // stars, it would take hours from the seventh place on. How a place really starts is for WO-20.
-        s = { ...s, coins: stationCost(s, data, data.stations.stations[0]?.id ?? '', 1) ?? s.coins };
+        s = frame(s, data);
+        arrivals.push(arrivalOf(s));
+        if (done()) break;
       }
-      const best = choose(s, data);
+      const best = choose(s, data, cards);
       if (best && atLeast(s.coins, best.cost)) {
         s = apply(s, best.action, data).state;
+        if (best.action.type === 'buy card') s = frame(s, data);
         bought();
         any = true;
         if (cleanOuts.length === 0 && best.action.type === 'buy station') dishes[best.action.id] ??= since();
@@ -176,10 +194,10 @@ export function play(player: Player, days: number, tables: Data, seed = 1): Run 
   };
 
   visit(player.firstMinutes);
-  for (let day = 1; day <= days; day++) {
+  for (let day = 1; day <= days && !done(); day++) {
     for (const [hour, minutes] of player.visits) {
       const at = day * DAY + hour * HOUR;
-      if (at <= clock) continue;
+      if (at <= clock || done()) continue;
       s = away(s, (at - clock) * 1000, data);
       clock = at;
       visit(minutes);
@@ -194,5 +212,6 @@ export function play(player: Player, days: number, tables: Data, seed = 1): Run 
     purchases: purchasesMade,
     longestWait,
     visitsWithoutPurchase: mostEmpty,
+    arrivals,
   };
 }

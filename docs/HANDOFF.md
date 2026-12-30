@@ -1,10 +1,10 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2026-12-29, after WO-07, WO-08, WO-09 and WO-21 were merged.
+Rewritten at the end of each work order, under 40 lines. Last: 2026-12-30, with the tour (WO-20) built ahead on its branch.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
-- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`), the rules of one place (`packages/rules`), the saved games (`packages/save`) and the robot player (`packages/bot`) are real. The page shows the living kitchen (WO-21), with buttons in place of menus until WO-13.
+- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`), the rules with the whole tour of places (`packages/rules`, WO-20), the saved games (`packages/save`) and the robot player (`packages/bot`) are real. The page shows the living kitchen (WO-21), with buttons in place of menus until WO-13.
 - `npm run check` plays 30 days with a light, a normal and a keen player and fails when the pace misses [its targets](../ops/reports/pace.md); the robot player steps the real rules tick by tick, so 30 days take about 14 s on four cores. `npm run pace` plays 90 days to show the longest wait between two purchases.
 - `packages/services` holds the ten service interfaces, each with a fake and contract tests that real adapters must pass. `Clock` works out game time by the owner's rule ([game time](../ops/work-orders/WO-09.md)).
 - [The back office](../ops/README.md) exists: policy, queue, ledger, report. The owner approved its levels and budgets.
@@ -12,10 +12,10 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-29, after
 
 ## Next
 1. **WO-13, the first playable version**, in the browser. For WO-21, a session with a browser still measures a frame and runs the screen reviewer.
-2. Then WO-20, 14, 22 and 23: the whole tour. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
+2. WO-20, the tour, is built on its branch and waits for a free place to start formally (two orders are busy). Then WO-14, 22 and 23. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
-- **A yes to seven new work orders** (WO-20, WO-22 to WO-27: the tour, the six places, events, the street, the regulars, the signature dish, the city). The owner said yes to WO-21 on 2026-12-28.
+- **A yes to six new work orders** (WO-22 to WO-27: the six places, events, the street, the regulars, the signature dish, the city). The owner said yes to WO-21 on 2026-12-28 and to WO-20 on 2026-12-29.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).
 - Before anything is sold: look again at the public address and phone number a personal Google account shows (plan section 13, K-ACC-09, K-ACC-11).
@@ -23,8 +23,8 @@ Rewritten at the end of each work order, under 40 lines. Last: 2026-12-29, after
 
 ## Open risks
 - **The line can't speed up the first place yet.** Without it, the normal player already leaves the first place after 38 h, just over the plan's 36 h floor, so the step prices were raised until the line barely matters there ([choices](CHOICES.md)). A stronger line needs the owner's stars numbers to ask for more.
-- Until WO-20, the robot player makes each later place from the tour numbers, and starts it with the price of its first dish: by hand, without the stars, the seventh place would take hours to start. WO-20 decides how a place really starts.
-- The simulation says the endless tour holds, but it leaves out cards and the rules of the places. WO-20 proves it on the real rules.
+- The tour holds on the real rules only because a place asks for the stars of the path plus 50, and half of any stars ahead, not the stars held plus 50 ([choices](CHOICES.md)): with the design's first wording, late leaving made each later place longer. `npm run tour` plays 20 laps and every early mix in about 5 minutes; run it after changing the rules or their tables ([its report](../ops/reports/tour.md)).
+- The five rules are first drafts with gentle numbers, and until WO-22 every place has the same six dishes. Only players can say whether a mix feels different.
 - No cheap phone was tested, by the owner's choice. Look again when testers join in version 0.1.
 - Three Google dates fall in February 2027 (K-ACC-12, K-REL-15, K-REL-18): `npm run facts -- 2027-02-15` shows them.
 - The ledger is a file in git: two branches don't see each other's lines. WO-10 must decide where the build workflow writes its line before it uploads anything.

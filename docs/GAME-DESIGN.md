@@ -56,7 +56,7 @@ About 60 in version 1. Each is bought once, has one joke, and does one of four j
 
 ### 5. The big clean-out: moving to the next place
 - Packs up the kitchen and opens the next place of [the tour](#the-tour-the-loop-that-never-ends). Leaves behind coins, stations and stock. Keeps stars, recipe cards, the [garden](#the-kitchen-garden-10), purchases, decor.
-- It opens when the stars waiting are at least the stars already held, plus 50 (so 50 for the first place). The player can stay longer for more; nothing is lost by waiting.
+- It opens when the stars waiting are at least the stars a player who left every place as soon as it opened would hold there, plus 50: so 50 for the first place, then 100, 200, 400. On that path, that is the stars already held plus 50. The player can stay longer for more; nothing is lost by waiting. Half of the stars a player holds beyond that path are asked again, so staying longer still makes the next places shorter, without letting the stars run away from the prices.
 - Stars earned = `25 x √(lifetime income ÷ 2 billion)`, minus those already taken. Each star adds 5% income. Same as the stations table, which the pace table below was tested with (owner's choice, 2026-12-27).
 - The button always shows the stars waiting and what they are worth.
 
@@ -81,7 +81,15 @@ Six places at launch. Each has six dishes, its own cut-paper scenery, and **one 
 
 **Why the numbers can go on for ever.** Each place is 4 times dearer (the second one 6 times, because the first is a quick start) and 2 times richer than the one before, while the stars about double. The three cancel out, so a place always takes about the same time ([the simulation](#does-the-pace-work-first-simulation)). Large numbers are exact enough for this from the start.
 
-**Old places are not lost.** From the second lap a cook stays behind in each place you finished: it sends a postcard with a small gift each day you play. Chapter 2 turns this into real kitchens you delegate.
+**How the rules play (WO-20).** The rules are in [the places table](../packages/data/src/tables/places.json), with their numbers; the robot player plays each mix of the first 11 laps against the same place without rules, and 20 laps ([the report](../ops/reports/tour.md)).
+- *Rise:* what the kitchen earns waits in the oven and comes out every 2 minutes in one batch, 10% larger.
+- *Tide:* food ages twice as fast; what sells fresh brings 1.5 times as much.
+- *Frost:* every leftover goes to a freezer four times as large, where nothing ages; leftovers come back at half speed while they thaw.
+- *Crowd:* for one minute in four, guests buy three times as much, and between waves a third, so a whole round sells what a plain place sells. Leftovers stocked between waves are used during them.
+- *Full table:* every dish earns 0.7 times as much, and 1.3 times more for each milestone that all six dishes have reached, up to twice as much. A dish not bought yet holds the feast at 0.7.
+- **Framed cards** count double from the second place on: a card that doubles a dish triples it.
+
+**Old places are not lost.** From the second lap a cook stays behind in each place you finished: it sends a postcard with a small gift each day you play: a minute of what the kitchen earns, for each cook. Chapter 2 turns this into real kitchens you delegate.
 
 **New places** are the main content of later updates. One more place makes every lap longer and adds a rule to every mix.
 

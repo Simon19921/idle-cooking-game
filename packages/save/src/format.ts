@@ -59,7 +59,7 @@ export function checksum(text: string): string {
 /** What the checksum covers: the format number and the body, the same in every format. */
 const sealed = (format: unknown, body: unknown) => checksum(JSON.stringify([format, body]));
 
-const LARGE = ['coins', 'earned', 'stars'] as const;
+const LARGE = ['coins', 'earned', 'stars', 'oven'] as const;
 
 export function encode(saved: Saved): string {
   const { state } = saved;
@@ -79,6 +79,8 @@ const isLevel = (v: unknown) => isCount(v) && v <= MAX_LEVEL;
  * above the fridge's size, so a game read with less stays below, and its ageing can't leave the range of numbers.
  */
 export const MOST_STOCK = 1e6;
+/** The tour never ends, but a billion places is beyond any game: a crafted code can't ask for more. */
+export const MOST_PLACES = 1e9;
 /** Compost and the meter only grow by what the stock gives, so this only keeps a crafted code away from the very end of numbers. */
 const isBounded = (v: unknown) => isAmount(v) && v <= 1e300;
 const isStock = (s: unknown) => isFields(s) && isAmount(s.fresh) && isAmount(s.good) && isAmount(s.tired) && s.fresh + s.good + s.tired <= MOST_STOCK;
@@ -102,6 +104,11 @@ const FIELDS: { [K in keyof State]: (v: unknown) => boolean } = {
   fridgeBell: (v) => isCount(v) && v > 0,
   herbs: (v) => v === null || (isFields(v) && typeof v.station === 'string' && isCount(v.ticks) && v.ticks > 0),
   meter: (v) => isFields(v) && isBounded(v.used) && isBounded(v.wasted),
+  place: (v) => isCount(v) && v <= MOST_PLACES,
+  framed: isIds,
+  postcardDay: (v) => v === null || isCount(v),
+  oven: (v) => large(v) !== undefined,
+  ovenBell: (v) => isCount(v) && v > 0,
 };
 
 /** What each part of the time must be. The start-up clock of a browser counts parts of a millisecond, so times need not be whole. */

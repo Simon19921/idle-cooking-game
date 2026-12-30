@@ -114,8 +114,9 @@ test('the stars follow the formula of the design', () => {
   expect(apply({ ...s, earned: num(7e9) }, { type: 'clean out' }, data).refused).toBe('not yet');
   const next = doAll(s, { type: 'clean out' });
   expect(toNumber(next.stars)).toBe(50);
-  expect(next).toMatchObject({ stations: {}, steps: {}, stock: {}, cards: ['label-maker'], compost: 7 });
-  expect(toNumber(next.coins)).toBe(0);
+  expect(next).toMatchObject({ stations: {}, steps: {}, stock: {}, cards: ['label-maker'], compost: 7, place: 1 });
+  // The next place starts with the price of its first dish, six times that of the first place.
+  expect(toNumber(next.coins)).toBe(data.stations.stations[0]!.cost * data.stations.tour.secondPlaceCost * data.stations.tour.costPerPlace);
   // Each star adds 5%, and the same earnings never pay twice.
   const income = (x: State) => toNumber(incomePerSecond({ ...x, stations: { toast: 1 } }, data));
   expect(income(next) / income({ ...next, stars: num(0) })).toBeCloseTo(3.5, 9);
