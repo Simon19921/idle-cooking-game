@@ -50,3 +50,28 @@ export class Loop {
     return refused;
   }
 }
+
+/**
+ * Play time between two frames, from the page's own clock. The drawing library caps the time it gives a frame (100 ms in
+ * PixiJS), so on a slow phone or after a freeze its frames would lose game time for good. `reset` when the page shows again:
+ * the time it was hidden is time away, paid by the session, never twice.
+ */
+export class FrameClock {
+  private last: number | null = null;
+  private readonly longest: number;
+  /** `longest`: a frame never brings more than this, whatever happened; anything longer went through the page being hidden. */
+  constructor(longest = 5 * 60_000) {
+    this.longest = longest;
+  }
+
+  reset(now: number): void {
+    this.last = now;
+  }
+
+  /** The milliseconds of play since the last frame, or the last reset. The first call gives 0. */
+  take(now: number): number {
+    const ms = this.last === null ? 0 : Math.min(Math.max(0, now - this.last), this.longest);
+    this.last = now;
+    return ms;
+  }
+}

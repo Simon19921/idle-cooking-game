@@ -4,6 +4,9 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2026-12-30 | In 0.1 the guests' tips go straight to the coins; tapping them on the counter, as the design has it, comes with the counter items of 0.5, and the *Tip jar* card then collects them | A tip to tap needs something on the counter to tap, and a new field in the saved game; until then nothing a player could miss |
+| 2026-12-30 | Only one tab plays the game: a second one waits, with a line saying so, and goes on from the save once the first is closed | Two tabs saving in turn kept loading each other's game over their own, and purchases vanished |
+| 2026-12-30 | "Less movement" is remembered in the browser, apart from the saved game | A setting chosen once shouldn't have to be chosen at each visit |
 | 2026-12-29 | The screen of the first ten minutes grows by coins earned (12, 500, 3 000, 45 000, 110 000, 300 000, 1.1 million), and shows everything after a first clean-out | A test on the real rules sees each piece within half of the design's time, without touching the economy |
 | 2026-12-29 | The game saves every 5 seconds while played, and at once when the page is hidden or closed; time away shorter than a minute is paid without a word | Closing the page loses at most a few seconds, and short breaks don't interrupt |
 | 2026-12-29 | Of the ideas that fit with changes, nine join the plan (errand cooks, parcels, today's specials, goal labels, the catering order, tips, outfits from play, night shift cards, the errand taxi) and five are kept in mind (plating sprint, fridge raid, apron of patches, door to an old place, the lane) | The nine build on systems already planned; the five need a later system first, or overlap one |

@@ -13,6 +13,7 @@
   "scene.fridge": { "en": "Fridge", "fr": "Frigo" },
   "scene.slowest": { "en": "Slowest", "fr": "Le plus lent" },
   "setting.less-movement": { "en": "Less movement", "fr": "Moins de mouvement" },
+  "page.other-tab": { "en": "Leftover Lane is already open in another tab or window. Close it, and the game goes on here.", "fr": "Leftover Lane est déjà ouvert dans un autre onglet ou une autre fenêtre. Fermez-le, et la partie reprend ici." },
   "card.label-maker": { "en": "Label maker", "fr": "Étiqueteuse" },
   "card.label-maker.joke": { "en": "Now everything has a date. Except you.", "fr": "Maintenant, tout a une date. Sauf vous." },
   "card.sharper-knives": { "en": "Sharper knives", "fr": "Couteaux affûtés" },
@@ -74,11 +75,12 @@
   "notice.away": { "en": "While you were away ({time}), the kitchen made {n} coins.", "fr": "Pendant votre absence ({time}), la cuisine a gagné {n} pièces." },
   "notice.held": { "en": "{time} away is waiting for a time check before it pays.", "fr": "{time} d'absence sont en attente d'une vérification de l'heure avant de rapporter." },
   "notice.seen": { "en": "Got it", "fr": "Compris" },
-  "notice.broken": { "en": "Your saved game could not be read, so a new one started. The old copies are kept aside.", "fr": "Votre partie sauvegardée n'a pas pu être lue : une nouvelle partie a commencé. Les anciennes copies sont gardées de côté." },
+  "notice.broken": { "en": "Your saved game could not be read, so a new one started. It isn't saved until you press the button below; the old copies are then put aside, not deleted.", "fr": "Votre partie sauvegardée n'a pas pu être lue : une nouvelle partie a commencé. Elle n'est pas sauvegardée tant que vous n'appuyez pas sur le bouton ci-dessous ; les anciennes copies sont alors mises de côté, pas effacées." },
   "notice.start-again": { "en": "Save this new game", "fr": "Sauvegarder cette nouvelle partie" },
   "notice.start-failed": { "en": "The old copies could not be put aside, so the game isn't being saved yet.", "fr": "Les anciennes copies n'ont pas pu être mises de côté : la partie n'est pas encore sauvegardée." },
   "notice.newer": { "en": "This game was saved by a newer version. Nothing is saved over it here.", "fr": "Cette partie a été sauvegardée par une version plus récente. Rien n'est sauvegardé par-dessus ici." },
   "notice.not-saving": { "en": "The game isn't being saved right now.", "fr": "La partie n'est pas sauvegardée en ce moment." },
+  "notice.found": { "en": "Your saved game could be read again, so it goes on from there.", "fr": "Votre partie sauvegardée a pu être relue : elle reprend à partir de là." },
   "notice.reloaded": { "en": "This game was saved in another window, so it goes on from there.", "fr": "Cette partie a été sauvegardée dans une autre fenêtre : elle reprend à partir de là." },
   "notice.older-copy": { "en": "The latest save could not be read, so an earlier one was loaded.", "fr": "La dernière sauvegarde n'a pas pu être lue : une sauvegarde plus ancienne a été chargée." }
 }

@@ -31,12 +31,16 @@ try {
 } catch {
   process.exit(0); // not a git checkout: nothing to judge
 }
-if (!changed || !existsSync(join(dir, 'node_modules'))) process.exit(0);
+if (!changed) process.exit(0);
 
 const node24 = '/opt/node24/bin';
 const env = { ...process.env, PATH: existsSync(node24) ? `${node24}:${process.env.PATH}` : process.env.PATH };
-const run = spawnSync('npm', ['run', 'check'], { cwd: dir, env, encoding: 'utf8' });
 const count = join(gitDir, `claude-check-blocks-${String(input.session_id || 'none').replace(/[^\w-]/g, '')}`);
+// Without the packages the checks can't run: that is no pass. The session is sent back to install them, as for a failing check.
+const installed = existsSync(join(dir, 'node_modules'));
+const run = installed
+  ? spawnSync('npm', ['run', 'check'], { cwd: dir, env, encoding: 'utf8' })
+  : { status: 1, stdout: 'The packages are not installed, so the checks could not run: npm install, then npm run check.', stderr: '' };
 if (run.status === 0) {
   writeFileSync(count, '0');
   process.exit(0);

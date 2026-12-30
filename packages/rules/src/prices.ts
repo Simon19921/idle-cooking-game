@@ -1,17 +1,17 @@
 // What things cost and what they bring.
 import type { Data } from '@leftover-lane/data';
 import { add, compare, div, floor, mul, type Num, num, pow, sqrt, sub, ZERO } from '@leftover-lane/num';
-import { levelOf, type State } from './state.ts';
+import { levelOf, MAX_LEVEL, type State } from './state.ts';
 
 export type Amount = 1 | 10 | 'milestone';
 
 const station = (data: Data, id: string) => data.stations.stations.find((s) => s.id === id);
 
-/** How many levels a purchase gives: 1, 10, or up to the next milestone (10 past the last one). */
+/** How many levels a purchase gives: 1, 10, or up to the next milestone (10 past the last one); never past MAX_LEVEL. */
 export function levels(state: State, data: Data, id: string, amount: Amount): number {
-  if (amount !== 'milestone') return amount;
   const level = levelOf(state.stations, id);
-  return (data.stations.milestones.find((m) => m > level) ?? level + 10) - level;
+  const wanted = amount !== 'milestone' ? amount : (data.stations.milestones.find((m) => m > level) ?? level + 10) - level;
+  return Math.max(1, Math.min(wanted, MAX_LEVEL - level));
 }
 
 export function stationCost(state: State, data: Data, id: string, count: number): Num | undefined {

@@ -155,6 +155,34 @@ describe('after a restart offline, time away waits for the server', () => {
     expect(third.server().paid).toBe(CAP);
   });
 
+  test('a wall clock that was ahead at one start, then put right, takes nothing from later absences', () => {
+    const { clock } = createFakes();
+    const first = game(clock).save();
+    clock.moveWall(365 * DAY);
+    clock.restart(0);
+    const ahead = game(clock, first);
+    expect(ahead.paid).toBe(0);
+    // The game's "now" stays where trusted time put it: a year ahead would push event dates and daily rewards a year early.
+    expect(gameNow(ahead.mark, clock.read())).toBe(clock.trueTime);
+    expect(ahead.server().paid).toBe(0);
+    const fixed = ahead.save();
+    clock.moveWall(-365 * DAY);
+    clock.restart(8 * HOUR);
+    const night = game(clock, fixed);
+    expect(night.mark.held).toBe(8 * HOUR);
+    expect(night.server().paid).toBe(8 * HOUR);
+  });
+
+  test('starting again and again without a server never counts the same hours twice', () => {
+    const browser = new FakeClock({ browser: true });
+    let saved = game(browser).save();
+    for (let i = 0; i < 3; i++) {
+      browser.restart(HOUR);
+      saved = game(browser, saved).save();
+    }
+    expect(saved.held).toBe(3 * HOUR);
+  });
+
   test('in a browser, every new visit is held the same way', () => {
     const browser = new FakeClock({ browser: true });
     const saved = game(browser).save();
