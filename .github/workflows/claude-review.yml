@@ -36,6 +36,8 @@ jobs:
     with:
       pr: ${{ inputs.pr }}
       app_client_id: Iv23lijGfoyo7rSJYjvz # the owner's GitHub app "Second Look Reviewer" (not a secret)
+      # Written only by that app, and only when every reviewer approves: the ruleset on main requires it (claude-tools README, step 4).
+      signed_status: Second Look approval
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       REVIEWER_APP_PRIVATE_KEY: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
