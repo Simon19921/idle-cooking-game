@@ -5,7 +5,7 @@ import { num } from '@leftover-lane/num';
 import { apply, newGame, type State } from '@leftover-lane/rules';
 import { expect, test } from 'vitest';
 import { Loop } from '../loop.ts';
-import { KitchenView } from './draw.ts';
+import { KitchenView, readable } from './draw.ts';
 import { KitchenScene, type Options } from './model.ts';
 
 test('every pose, shape and ticket can be drawn, in both languages and both settings', () => {
@@ -36,5 +36,14 @@ test('every pose, shape and ticket can be drawn, in both languages and both sett
       }
       view.destroy({ children: true });
     }
+  }
+});
+
+test('the words on every coloured ticket read well: a contrast of 4 or more', () => {
+  const light = (c: number) => [16, 8, 0].map((s) => ((c >> s) & 255) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i]!, 0);
+  for (const d of data.scene.dishes) {
+    const on = light(Number.parseInt(d.colour.slice(1), 16));
+    const word = light(readable(Number.parseInt(d.colour.slice(1), 16)));
+    expect((Math.max(on, word) + 0.05) / (Math.min(on, word) + 0.05), d.id).toBeGreaterThanOrEqual(4);
   }
 });

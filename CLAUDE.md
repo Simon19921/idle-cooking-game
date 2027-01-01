@@ -26,7 +26,7 @@ This file adds to them, and wins where the two differ.
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
-- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls. `npm run tour`: 20 laps of the tour and every early mix of rules, in about 5 minutes: run it after changing the rules or their tables.
+- `npm start`: the game in a browser. `npm run browser`: plays the first ten minutes in a real one at phone size and measures a frame, in under 2 minutes: run it after changing the screens, in a session that has Playwright. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls. `npm run tour`: 20 laps of the tour and every early mix of rules, in about 5 minutes: run it after changing the rules or their tables.
 - `npm run office -- …`: moves a work order, and goes around every outside action ([how](tools/kit/README.md#commands)).
 
 ## Back office

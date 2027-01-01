@@ -1,5 +1,5 @@
 import { data } from '@leftover-lane/data';
-import { num } from '@leftover-lane/num';
+import { mul, num } from '@leftover-lane/num';
 import { type Action, apply, newGame, type State, step } from '@leftover-lane/rules';
 import { describe, expect, test } from 'vitest';
 import { amount, wordsFor } from './format.ts';
@@ -116,4 +116,19 @@ test('every button that shows as enabled sends an action the rules accept', () =
     const buttons: Button[] = [m.ticket.tap, ...(m.upgrades?.dishes.flatMap((d) => (d.buy ? [d.buy] : [])) ?? []), ...(m.line?.steps.map((x) => x.buy) ?? []), ...(m.cards?.list.flatMap((c) => (c.buy ? [c.buy] : [])) ?? []), ...(m.goals ? [m.goals.postcard.go] : [])];
     for (const b of buttons.filter((x) => x.enabled)) expect(apply(s, b.action, data).refused, `${b.label} ${JSON.stringify(b.action)}`).toBeUndefined();
   }
+});
+
+test('cooking by hand says what it brings even to a very rich player', () => {
+  const rich: State = { ...newGame(data, 1), coins: num(1e30), earned: num(1e30), stations: { toast: 100 } };
+  expect(menus(rich, data, en).ticket.tap.detail).not.toBe(menus({ ...rich, stations: {} }, data, en).ticket.tap.detail);
+  expect(menus(rich, data, en).ticket.tap.detail).not.toMatch(/\+0$/);
+});
+
+test('in French, no line can start with a colon or a percent sign', () => {
+  expect(wordsFor(data, 'fr')('goals.next', { dish: 'Tourte' })).toBe('Prochain plat\u00a0: Tourte');
+});
+
+test('a number a hair under a power of ten never reads 10.00e29 or 1000K', () => {
+  expect(amount(mul(num(0.9999999999999), num(1e30)), en)).toBe('9.99e29');
+  expect(amount(num(999_999.9999999), en)).toBe('999K');
 });

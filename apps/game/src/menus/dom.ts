@@ -11,7 +11,7 @@ const STYLE = `
 .ll-top small{font-weight:normal;font-size:.95rem}
 .ll-panels{display:grid;gap:12px;padding:12px 12px 24px}
 .ll-panel{background:#fffdf6;border:2px solid #2b1c18;border-radius:4px;padding:10px 12px;box-shadow:3px 3px 0 rgba(43,28,24,.18)}
-.ll-panel[hidden]{display:none}
+.ll-panel[hidden],.ll-btn[hidden]{display:none!important}
 .ll-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px dashed #2b1c18;font-size:.85rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
 .ll-order{font-size:1.6rem;font-weight:bold;margin:0 0 10px}
 .ll-btn{min-height:48px;min-width:48px;padding:6px 12px;border:2px solid #2b1c18;border-radius:6px;background:#fbf1dc;color:#2b1c18;font:bold 1rem Georgia,serif;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -33,7 +33,7 @@ const STYLE = `
 .ll-flag[hidden]{display:none}
 .ll-chips{display:flex;flex-wrap:wrap;gap:4px 10px}
 .ll-chip{display:inline-flex;align-items:center;gap:4px;font-size:.9rem}
-.ll-chip b{font-size:1.1rem}
+.ll-chip i{width:14px;height:14px;box-sizing:border-box;border:1.5px solid #2b1c18;border-radius:50%;flex:none}
 .ll-meter{height:10px;border:1px solid #2b1c18;border-radius:5px;margin:8px 0 4px;overflow:hidden}
 .ll-meter i{display:block;height:100%;background:#2b1c18}
 .ll-joke{font-style:italic}
@@ -44,10 +44,10 @@ const STYLE = `
 `;
 
 /** Freshness is always a shape, a colour and a word. */
-const FRESHNESS: Record<keyof Freshness, { shape: string; colour: string }> = {
-  fresh: { shape: '●', colour: '#3f7d3a' },
-  good: { shape: '◕', colour: '#b8921c' },
-  tired: { shape: '◑', colour: '#cc6f1f' },
+const FRESHNESS: Record<keyof Freshness, { part: number; colour: string }> = {
+  fresh: { part: 100, colour: '#3f7d3a' },
+  good: { part: 75, colour: '#e0b32a' },
+  tired: { part: 50, colour: '#cc6f1f' },
 };
 /** A clean-out asks a second tap within this time. */
 const CONFIRM_MS = 4000;
@@ -260,9 +260,8 @@ export class MenusView {
         const chips = make('div', 'll-chips', info);
         for (const [k, look] of Object.entries(FRESHNESS)) {
           const chip = make('span', `ll-chip ${k}`, chips);
-          const shape = make('b', '', chip);
-          shape.style.color = look.colour;
-          shape.textContent = look.shape;
+          // Drawn, not written: the circles of a font differ in size from one phone to the next.
+          make('i', '', chip).style.background = `conic-gradient(${look.colour} ${look.part}%, #fffdf6 0)`;
           make('span', '', chip);
         }
       }, (row, l) => {

@@ -22,7 +22,8 @@
     "office": "node tools/kit/src/cli.ts",
     "report": "node tools/kit/src/cli.ts report",
     "pace": "node tools/src/pace.ts",
-    "tour": "node tools/src/tour.ts"
+    "tour": "node tools/src/tour.ts",
+    "browser": "node tools/src/browser.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

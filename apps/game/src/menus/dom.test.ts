@@ -61,3 +61,10 @@ test('the clean-out needs a second tap within four seconds', () => {
   go()?.click();
   expect(p.sent).toEqual([{ type: 'clean out' }]);
 });
+
+test('a button that is not there is not seen either: the style of buttons never beats "hidden"', () => {
+  const p = page({ ...newGame(data, 1), coins: num(1e30), earned: num(1e30), stars: num(1), cards: ['label-maker'] });
+  const owned = [...p.view.panels.querySelectorAll<HTMLButtonElement>('.ll-row button')].filter((b) => b.hidden);
+  expect(owned.length).toBeGreaterThan(0);
+  for (const b of owned) expect(getComputedStyle(b).display).toBe('none');
+});

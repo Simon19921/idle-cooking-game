@@ -21,6 +21,14 @@ const darker = (colour: number, by = 0.72) =>
 const hex = (s: string) => Number.parseInt(s.slice(1), 16);
 
 /** Cuts one shape out of paper: a shadow on the layer behind, the piece, and its darker edge. */
+/** Ink or white, whichever reads better on this colour (the contrast of WCAG 2). */
+export function readable(on: number): number {
+  const light = (c: number) => [16, 8, 0].map((s) => ((c >> s) & 255) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * ([0.2126, 0.7152, 0.0722][i] ?? 0), 0);
+  const white = 1.05 / (light(on) + 0.05);
+  const ink = (light(on) + 0.05) / (light(INK) + 0.05);
+  return ink > white ? INK : 0xffffff;
+}
+
 function cut(shape: Shape, colour: number): GraphicsContext {
   const g = new GraphicsContext();
   const edge = { width: 1.5, color: darker(colour, 0.55) };
@@ -219,7 +227,8 @@ export class KitchenView extends Container {
     this.addChild(this.steam);
 
     this.tags = Object.fromEntries(STEPS.map((step) => {
-      const text = new Text({ text: words(`step.${step}`), style: label(13, INK) });
+      const word = words(`step.${step}`);
+      const text = new Text({ text: word, style: label(word.length > 7 ? 11 : 13, INK) }); // Préparer keeps its margins
       text.anchor.set(0.5);
       const box = new Graphics();
       const tag = new Container();
@@ -229,8 +238,8 @@ export class KitchenView extends Container {
       return [step, { box, text }];
     })) as Record<StepId, { box: Graphics; text: Text }>;
     for (const [a, b] of [['prep', 'cook'], ['cook', 'serve']] as const) {
-      const x0 = STATION_X[a] + 30;
-      const x1 = STATION_X[b] - 30;
+      const x0 = STATION_X[a] + 36; // past the tag's edge
+      const x1 = STATION_X[b] - 36;
       this.addChild(new Graphics().moveTo(x0, COUNTER + 24).lineTo(x1, COUNTER + 24).moveTo(x1 - 5, COUNTER + 19).lineTo(x1, COUNTER + 24).lineTo(x1 - 5, COUNTER + 29).stroke({ width: 2, color: PAPER }));
     }
     this.addChild(this.pieces);
@@ -387,7 +396,7 @@ export class KitchenView extends Container {
         }
         t.colour.fill(hex(row.colour)).stroke({ width: 1.5, color: darker(hex(row.colour), 0.6) });
       }
-      t.text.style.fill = done >= 0.5 ? 0xffffff : INK;
+      t.text.style.fill = row && done >= 0.5 ? readable(hex(row.colour)) : INK;
     }
   }
 }

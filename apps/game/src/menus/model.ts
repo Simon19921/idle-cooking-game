@@ -1,7 +1,7 @@
 // What the menus show, without drawing: worked out from the game, the tables and the language alone.
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
-import { atLeast, compare, mul, type Num, num, sub } from '@leftover-lane/num';
+import { atLeast, compare, mul, type Num, num } from '@leftover-lane/num';
 import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
@@ -44,8 +44,8 @@ export const nextAmount = (a: Amount): Amount => AMOUNTS[(AMOUNTS.indexOf(a) + 1
 
 /** What a tap on the order ticket brings now, as the rules work it out. */
 function tapGain(state: State, data: Data): Num {
-  const after = apply(state, { type: 'tap' }, data).state;
-  return sub(after.coins, state.coins);
+  // From an empty purse: the difference of two huge numbers would lose a small gain.
+  return apply({ ...state, coins: num(0) }, { type: 'tap' }, data).state.coins;
 }
 
 /** Two digits after the point at most, in the player's way of writing them. */
