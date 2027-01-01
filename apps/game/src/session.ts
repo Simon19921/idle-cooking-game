@@ -4,7 +4,7 @@ import type { Data } from '@leftover-lane/data';
 import { type Num, sub } from '@leftover-lane/num';
 import { away, newGame, type State } from '@leftover-lane/rules';
 import { type Loaded, openStore, type Saved, type Store } from '@leftover-lane/save';
-import { advance, type Clock, resume, type Storage, throwingFiles, type TimeMark } from '@leftover-lane/services';
+import { advance, type Clock, heardServer, resume, type Storage, throwingFiles, type TimeMark } from '@leftover-lane/services';
 
 /**
  * How often the game is saved while it is played, in milliseconds. Hiding or closing the page saves at once, so this only bounds
@@ -23,11 +23,12 @@ export type Away = { coins: Num; paid: number; held: number };
  * - `broken`: the saved copies can't be read. A new game is played and nothing is saved until the player says to (startAgain).
  * - `start failed`: startAgain could not put the old copies aside, so nothing is saved yet; it can be tried again.
  * - `newer`: a newer version of the game wrote the last copy. Nothing is saved over it.
- * - `not saving`: a write failed, or there is no storage at all. Saving goes on trying, except without storage.
+ * - `not saving`: a write failed, the saved games couldn't be looked at, or there is no storage at all. Saving goes on trying, except without storage.
  * - `reloaded`: another window saved this game, so it was loaded again and goes on from there.
  * - `older copy`: the newest copies couldn't be read and an older one was loaded.
+ * - `found`: the saved games couldn't be looked at when the page opened, and now could: the saved game goes on from there.
  */
-export type Problem = 'broken' | 'start failed' | 'newer' | 'not saving' | 'reloaded' | 'older copy' | null;
+export type Problem = 'broken' | 'start failed' | 'newer' | 'not saving' | 'reloaded' | 'older copy' | 'found' | null;
 
 /** The game as the session sees it: the Loop. */
 export type Game = { readonly state: Readonly<State>; replace(state: State): void };
@@ -53,6 +54,11 @@ export type Session = {
   show(): Promise<Outcome>;
   /** The player read the away earnings, or a problem that needs no answer. */
   seen(): void;
+  /**
+   * An answer from the server carried its time (rule 3): held time is paid as far as that time confirms it, then saved.
+   * Every online service calls this with the time of each answer (the testers' board first, WO-29).
+   */
+  heard(serverTime: number): Promise<Outcome>;
 };
 
 type Start = {
@@ -93,8 +99,8 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
     start = newGame(data, seed);
     problem = loaded === 'unavailable' ? 'not saving' : loaded.kind === 'broken' ? 'broken' : loaded.kind === 'newer' ? 'newer' : null;
   }
-  /** Saving is possible in this visit: a store that could look at its files. */
-  const saving = store !== null && loaded !== 'unavailable';
+  /** Saving is possible: a store that could look at its files. One that couldn't at the start looks again before each save. */
+  let saving = store !== null && loaded !== 'unavailable';
   const createdAt = base?.createdAt ?? Math.floor(mark.highestTimeSeen);
 
   let game: Game | undefined;
@@ -129,8 +135,36 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
     }
   }
 
+  /** The files couldn't be looked at when the page opened: looks again, and goes on from a saved game found there. */
+  async function lookAgain(): Promise<boolean> {
+    if (!store) return false;
+    let again: Loaded;
+    try {
+      again = await store.load();
+    } catch {
+      return false;
+    }
+    saving = true;
+    if (again.kind === 'ok') {
+      const r = resume(again.saved.time, clock.read(), cap);
+      base = again.saved;
+      mark = r.mark;
+      const state = away(again.saved.state, r.paid, data);
+      if (game) game.replace(state);
+      else start = state;
+      written = undefined;
+      problem = 'found';
+    } else if (again.kind === 'none') {
+      if (problem === 'not saving') problem = null;
+    } else {
+      problem = again.kind;
+    }
+    return true;
+  }
+
   async function once(): Promise<Outcome> {
-    if (!store || !saving) return 'off';
+    if (!store) return 'off';
+    if (!saving && !(await lookAgain())) return 'off';
     if (playing) mark = advance(mark, clock.read()).mark;
     const state = current();
     if (written && written.state === state && written.mark === mark) return 'same';
@@ -227,7 +261,23 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
     },
     seen() {
       told = null;
-      if (problem === 'reloaded' || problem === 'older copy') problem = null;
+      if (problem === 'reloaded' || problem === 'older copy' || problem === 'found') problem = null;
+    },
+    heard(serverTime) {
+      // Hidden, the mark waits for show(): moving it here would take the hidden time away from the player.
+      if (!playing) return save();
+      const r = heardServer(mark, clock.read(), serverTime);
+      mark = r.mark;
+      if (r.paid > 0) {
+        const before = current();
+        const after = away(before, r.paid, data);
+        if (game) game.replace(after);
+        else start = after;
+        told = { coins: sub(after.coins, before.coins), paid: r.paid, held: 0 };
+      } else if (told) {
+        told = { ...told, held: 0 };
+      }
+      return save();
     },
   };
 

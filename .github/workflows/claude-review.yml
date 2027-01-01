@@ -4,6 +4,8 @@ run-name: "${{ inputs.pr && format('Claude review of #{0}', inputs.pr) || 'Claud
 # The reviewers live in https://github.com/Simon19921/claude-tools. What is special to this project: .github/claude-review.json, and the
 # skills .claude/skills/my-review-<subject>. Started by claude-review-start.yml. By hand, or again after an answer to a finding:
 #   gh api -X POST repos/{owner}/{repo}/actions/workflows/claude-review.yml/dispatches -f ref=main -f 'inputs[pr]=<number>'
+# The reviewers' workflows are pinned to a commit of claude-tools: they get this repo's secrets, so a change there runs here only once
+# the pin is moved on purpose, in a pull request of this repo.
 
 on:
   workflow_dispatch:
@@ -24,7 +26,7 @@ concurrency:
 jobs:
   review:
     if: github.event_name == 'workflow_dispatch'
-    uses: Simon19921/claude-tools/.github/workflows/review.yml@main
+    uses: Simon19921/claude-tools/.github/workflows/review.yml@8c2f5dbc6292bbacf6f46d3b1c5344a9dbb2bb47 # main on 2026-12-30: move on purpose
     permissions:
       actions: read
       contents: read
@@ -34,13 +36,15 @@ jobs:
     with:
       pr: ${{ inputs.pr }}
       app_client_id: Iv23lijGfoyo7rSJYjvz # the owner's GitHub app "Second Look Reviewer" (not a secret)
+      # Written only by that app, and only when every reviewer approves: the ruleset on main requires it (claude-tools README, step 4).
+      signed_status: Second Look approval
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       REVIEWER_APP_PRIVATE_KEY: ${{ secrets.REVIEWER_APP_PRIVATE_KEY }}
 
   again:
     if: github.event_name == 'schedule'
-    uses: Simon19921/claude-tools/.github/workflows/review-again.yml@main
+    uses: Simon19921/claude-tools/.github/workflows/review-again.yml@8c2f5dbc6292bbacf6f46d3b1c5344a9dbb2bb47 # main on 2026-12-30: move on purpose
     permissions:
       actions: write
       contents: read

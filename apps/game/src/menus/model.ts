@@ -6,7 +6,8 @@ import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, lev
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
 
-export type Button = { label: string; detail: string; action: Action; enabled: boolean };
+/** `what`: the thing the button acts on, such as the dish it buys, for those who hear the button without seeing its row. */
+export type Button = { label: string; detail: string; action: Action; enabled: boolean; what?: string };
 export type DishRow = {
   id: string;
   name: string;
@@ -77,6 +78,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       leftover: has('roast') && left > 0 ? words(words.has(`leftover.${id}`) ? `leftover.${id}` : 'leftover.other', { n: left }) : null,
       buy: open && cost ? {
         label: count === 1 ? words('dish.buy-one') : words('dish.buy', { n: count }),
+        what: name(id),
         detail: coins(cost),
         action: { type: 'buy station', id, amount: buying },
         enabled: atLeast(state.coins, cost),
@@ -109,7 +111,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     ticket: {
       order: words('ticket.order'),
       dish: name(first),
-      tap: { label: words('ticket.tap'), detail: words('wallet.gain', { n: coins(tapGain(state, data)) }), action: { type: 'tap' }, enabled: true },
+      tap: { label: words('ticket.tap'), what: name(first), detail: words('wallet.gain', { n: coins(tapGain(state, data)) }), action: { type: 'tap' }, enabled: true },
     },
     upgrades: has('upgrades') ? {
       title: words('upgrades.title'),
@@ -125,7 +127,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
           name: words(`step.${s.id}`),
           speed: words('line.speed', { n: short(speedOf(state, data, s.id), words) }),
           slowest: slowest(state, data) === s.id,
-          buy: { label: words('line.buy'), detail: coins(cost), action: { type: 'buy step', id: s.id }, enabled: atLeast(state.coins, cost) },
+          buy: { label: words('line.buy'), what: words(`step.${s.id}`), detail: coins(cost), action: { type: 'buy step', id: s.id }, enabled: atLeast(state.coins, cost) },
         };
       }),
     } : null,
@@ -150,7 +152,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
           name: words(`card.${c.id}`),
           joke: words(`card.${c.id}.joke`),
           owned,
-          buy: owned ? null : { label: words('cards.buy'), detail: price, action: { type: 'buy card', id: c.id }, enabled: atLeast(state.coins, c.cost.coins) && state.compost >= c.cost.compost },
+          buy: owned ? null : { label: words('cards.buy'), what: words(`card.${c.id}`), detail: price, action: { type: 'buy card', id: c.id }, enabled: atLeast(state.coins, c.cost.coins) && state.compost >= c.cost.compost },
         };
       }),
     } : null,
@@ -182,3 +184,6 @@ export function texts(m: Menus): string[] {
   walk(m);
   return all;
 }
+
+/** What a screen reader says for a button: the thing, what the button does, and its price or gain. */
+export const spoken = (b: Pick<Button, 'label' | 'detail' | 'what'>): string => [b.what, b.label, b.detail].filter((x) => x).join(', ');

@@ -107,9 +107,12 @@ class CookView extends Container {
 
     // The flag over the step that holds the line back.
     const pole = new Graphics().rect(0, -32, 2, 34).fill(INK);
-    const cloth = new Graphics().poly([2, -32, 58, -32, 50, -24, 58, -16, 2, -16]).fill(RED).stroke({ width: 1, color: darker(RED) });
     const word = new Text({ text: slowestWord, style: label(8, 0xffffff) });
     word.position.set(6, -30);
+    // The cloth grows with its word: "Le plus lent" is longer than "Slowest". Its notch stays 8 px in from the end. The width is
+    // reckoned from the letters (bold Georgia at 8 px is under 5.2 px a letter), so drawing never waits on measuring text.
+    const end = Math.max(58, Math.ceil(slowestWord.length * 5.2) + 18);
+    const cloth = new Graphics().poly([2, -32, end, -32, end - 8, -24, end, -16, 2, -16]).fill(RED).stroke({ width: 1, color: darker(RED) });
     this.flag.addChild(pole, cloth, word);
     this.flag.position.set(16, -96);
     this.addChild(this.flag);

@@ -3,7 +3,7 @@
 import type { Data } from '@leftover-lane/data';
 import type { Action, Amount, State } from '@leftover-lane/rules';
 import type { Words } from './format.ts';
-import { type Button, type Freshness, type Menus, menus } from './model.ts';
+import { type Button, type Freshness, type Menus, menus, spoken } from './model.ts';
 
 /** Ink on plain paper, as the game starts (docs/LOOKS.md). Every target is at least 48 px, and nothing needs hover. */
 const STYLE = `
@@ -40,6 +40,7 @@ const STYLE = `
 .ll-postcard{margin-top:10px;padding:10px;border:2px dashed #8a7a70;border-radius:4px;background:#f4ede0;color:#6b5d55;display:flex;flex-direction:column;gap:8px}
 .ll-setting{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 24px}
 .ll-setting input{width:24px;height:24px}
+.ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 `;
 
 /** Freshness is always a shape, a colour and a word. */
@@ -124,6 +125,8 @@ export class MenusView {
     const [label, detail] = b.children as unknown as [HTMLElement, HTMLElement];
     write(label, m.label);
     write(detail, m.detail);
+    const name = spoken(m);
+    if (b.getAttribute('aria-label') !== name) b.setAttribute('aria-label', name);
     b.disabled = !m.enabled;
     const action = m.action;
     this.actions.set(b, onPress ?? (() => action && this.press(action)));

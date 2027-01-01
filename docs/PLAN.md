@@ -31,7 +31,7 @@ Assumes a start on Monday, January 4, 2027 and 5 to 8 hours a week of your time 
 
 | When (2027) | Version | What is in it | Done when |
 |---|---|---|---|
-| Jan 4 to 17 | **Trial** | Choices of section 13. A throwaway screen on your phone: 60 moving pictures, a fast list, one test ad, one test purchase | At least 50 images a second on your phone and on a cheap one, starts in under 3 s, ad and purchase work. Otherwise switch to Godot |
+| Done Dec 27, 2026, but the test purchase | **Trial** | Choices of section 13. A throwaway screen on your phone: 60 moving pictures, a fast list, one test ad, one test purchase | At least 50 images a second on your phone and on a cheap one, starts in under 3 s, ad and purchase work. Otherwise switch to Godot |
 | Jan 18 to Feb 14 | **0.1 Taste** | The first ten minutes: toast, soup, roast, the line, freshness, the first leftover chain, and a kitchen that lives: stations that hand over, help and react. The testers' board. Plays in the browser, then on the phone | 5 to 10 people try it without help; at least half open it again the next day by themselves |
 | Feb 15 to Mar 28 | **0.5 Kitchen** | The first place complete (six dishes), about 60 recipe cards, **the tour and its endless laps**, stars, away earnings, safe saves, sound, English and French | The robot player leaves the first place after 1.5 to 4 days, and its tenth lap takes about as long as its second; a save from every earlier build still opens |
 | Mar 29 to Apr 25 | **0.8 Tour and shop** | **All six places**, each with its rule and scenery. Optional ads, purchases, one event kitchen, calendar, feedback panel, crash reports, privacy pages | Every mix of rules can be finished; a purchase, a refund and a reinstall all behave; airplane mode works everywhere |

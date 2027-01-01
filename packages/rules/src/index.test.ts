@@ -1,7 +1,7 @@
 import { data } from '@leftover-lane/data';
 import { add, compare, div, mul, num, sub, toNumber } from '@leftover-lane/num';
 import { expect, test } from 'vitest';
-import { type Action, apply, away, cleanOut, flow, incomePerSecond, isOpen, levelOf, MAX_LEVEL, meterFactor, newGame, starsFor, step, type State, stepCost, TICKS } from './index.ts';
+import { type Action, apply, away, cleanOut, flow, incomePerSecond, isOpen, levelOf, levels, MAX_LEVEL, meterFactor, newGame, starsFor, stationCost, step, type State, stepCost, TICKS } from './index.ts';
 import { passAway } from './time.ts';
 
 const MINUTE = 60 * TICKS;
@@ -123,6 +123,15 @@ test('the stars follow the formula of the design', () => {
   expect(toNumber(cleanOut(next, data).stars)).toBe(0);
 });
 
+test('ten levels asked near the highest level buy what is left, at the price of what is left', () => {
+  const near = { ...three(), coins: num(1e300), stations: { toast: MAX_LEVEL - 5 } };
+  expect(levels(near, data, 'toast', 10)).toBe(5);
+  const after = apply(near, buy('toast'), data);
+  expect(after.refused).toBeUndefined();
+  expect(after.state.stations.toast).toBe(MAX_LEVEL);
+  expect(after.state.coins).toEqual(sub(near.coins, stationCost(near, data, 'toast', 5)!));
+});
+
 test('what can not be done changes nothing', () => {
   const poor = newGame(data, 1);
   const cases: [State, Action, string][] = [
@@ -137,7 +146,7 @@ test('what can not be done changes nothing', () => {
     [rich(), { type: 'favour', id: 'soup' }, 'closed'],
     [three(), { type: 'herbs', id: 'soup' }, 'too dear'],
     [rich(), { type: 'clean out' }, 'not yet'],
-    [{ ...three(), stations: { toast: MAX_LEVEL - 5 } }, buy('toast'), 'full'],
+    [{ ...three(), stations: { toast: MAX_LEVEL } }, buy('toast'), 'full'],
     [{ ...three(), steps: { cook: MAX_LEVEL } }, { type: 'buy step', id: 'cook' }, 'full'],
     [rich(), { type: 'dance' } as never, 'unknown'],
   ];
