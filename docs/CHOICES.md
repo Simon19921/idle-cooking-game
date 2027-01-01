@@ -4,6 +4,9 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2027-01-01 | The order and its button sit above the kitchen, and the coins stay on top while scrolling | The button being tapped must not move when the kitchen appears |
+| 2027-01-01 | The kitchen is a third lower: less empty wall | Two upgrades show under it without scrolling |
+| 2027-01-01 | Each recipe card says what it does, above its joke | A player should know what the coins buy |
 | 2026-12-30 | In 0.1 the guests' tips go straight to the coins; tapping them on the counter, as the design has it, comes with the counter items of 0.5, and the *Tip jar* card then collects them | A tip to tap needs something on the counter to tap, and a new field in the saved game; until then nothing a player could miss |
 | 2026-12-30 | Only one tab plays the game: a second one waits, with a line saying so, and goes on from the save once the first is closed | Two tabs saving in turn kept loading each other's game over their own, and purchases vanished |
 | 2026-12-30 | "Less movement" is remembered in the browser, apart from the saved game | A setting chosen once shouldn't have to be chosen at each visit |
@@ -22,9 +25,6 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 | 2026-12-29 | Temporary boosts add instead of multiplying | The Rush hour ad keeps its worth, and the pace stays testable |
 | 2026-12-29 | Certificates +0.5% income each, the inspector +10% for that place, perfect plates 2% at x5, Full steam 20 s every 10 minutes, two house rules at most | First drafts, to be played by the robot player |
 | 2026-12-29 | "Parcels" by the door, not "crates" | The Delivery truck ad already gives a crate |
-| 2027-01-01 | The order and its button sit above the kitchen, and the coins stay on top while scrolling | The button being tapped must not move when the kitchen appears |
-| 2027-01-01 | The kitchen is a third lower: less empty wall | Two upgrades show under it without scrolling |
-| 2027-01-01 | Each recipe card says what it does, above its joke | A player should know what the coins buy |
 | 2026-12-28 | The kitchen garden comes with 1.0, after the six places | 0.8 is already full; at the soft launch it gives players a reason to come back while its numbers are measured |
 | 2026-12-28 | Five plants of three ranks, their prices and growing times, three beds plus one a lap up to nine | A first draft the robot player kept under a quarter of a place |
 | 2026-12-28 | The garden opens when the first place is left | The first place keeps its tested pace of 1.5 to 4 days |
