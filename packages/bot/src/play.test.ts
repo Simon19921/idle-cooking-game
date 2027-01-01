@@ -1,8 +1,8 @@
 import { data, type Data } from '@leftover-lane/data';
-import { num, toNumber } from '@leftover-lane/num';
-import { apply, newGame, stationCost } from '@leftover-lane/rules';
+import { num } from '@leftover-lane/num';
+import { apply, newGame } from '@leftover-lane/rules';
 import { expect, test } from 'vitest';
-import { choose, place, play, PLAYERS, type Run } from './play.ts';
+import { choose, play, PLAYERS, type Run, withAllCards } from './play.ts';
 import { judge, measure, table, time } from './targets.ts';
 
 const light = PLAYERS[0]!;
@@ -35,19 +35,27 @@ test('it only raises the line when every slowest step would go up', () => {
   expect(choose(s, tables)?.action).toEqual({ type: 'buy step', id: 'prep' });
 });
 
-test('each later place is dearer and richer, from the tour numbers', () => {
-  const t = data.stations.tour;
-  const second = place(data, 1);
-  const toast = (d: Data) => d.stations.stations[0]!;
-  expect(place(data, 0)).toBe(data);
-  expect(toast(second).cost).toBeCloseTo(toast(data).cost * t.secondPlaceCost * t.costPerPlace);
-  expect(toast(place(data, 3)).income).toBeCloseTo(toast(data).income * Math.sqrt(t.costPerPlace) ** 3);
-  expect(second.steps[0]!.cost).toBeCloseTo(data.steps[0]!.cost * t.secondPlaceCost * t.costPerPlace);
-  expect(toNumber(stationCost(newGame(second, 1), second, 'toast', 1)!)).toBeCloseTo(toast(second).cost);
+test('it goes round the real tour: each clean-out moves it to the next place, which starts with the price of its first dish', () => {
+  const run = play(PLAYERS[2]!, 4, data, 1, { places: 2 });
+  expect(run.cleanOuts).toHaveLength(2);
+  expect(run.cleanOuts[1]!).toBeGreaterThan(run.cleanOuts[0]!);
+});
+
+test('with all cards it starts with every card framed, and with none it never buys one', () => {
+  expect(withAllCards(newGame(data, 1), data).cards).toEqual(data.cards.map((c) => c.id));
+  expect(withAllCards(newGame(data, 1), data).framed).toEqual([]);
+  expect(withAllCards({ ...newGame(data, 1), place: 1 }, data).framed.length).toBeGreaterThan(0);
+  const s = { ...newGame(data, 1), coins: num(1e12), compost: 1e6 };
+  for (let i = 0; i < 200; i++) {
+    const best = choose(s, data, 'none');
+    expect(best?.action.type).not.toBe('buy card');
+    if (!best) break;
+    Object.assign(s, apply(s, best.action, data).state);
+  }
 });
 
 const run = (over: Partial<Run>): Run => ({
-  player: 'light', days: 30, dishes: {}, cleanOuts: [], stars: 0, purchases: 0, longestWait: { seconds: 0, day: 1 }, visitsWithoutPurchase: 0, ...over,
+  player: 'light', days: 30, dishes: {}, cleanOuts: [], stars: 0, purchases: 0, longestWait: { seconds: 0, day: 1 }, visitsWithoutPurchase: 0, arrivals: [], ...over,
 });
 
 test('a target is missed when the time is outside it, or never comes', () => {

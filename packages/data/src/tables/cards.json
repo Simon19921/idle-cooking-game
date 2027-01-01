@@ -1,5 +1,5 @@
 [
   { "id": "label-maker", "cost": { "coins": 2500, "compost": 0 }, "job": { "kind": "automate", "what": "oldest-first" } },
-  { "id": "sharper-knives", "cost": { "coins": 8000, "compost": 0 }, "job": { "kind": "multiply", "target": "roast", "by": 2 } },
-  { "id": "bigger-spoon", "cost": { "coins": 12000, "compost": 5 }, "job": { "kind": "multiply", "target": "soup", "by": 2 } }
+  { "id": "sharper-knives", "cost": { "coins": 8000, "compost": 0 }, "job": { "kind": "multiply", "target": "roast", "by": 1.5 } },
+  { "id": "bigger-spoon", "cost": { "coins": 12000, "compost": 5 }, "job": { "kind": "multiply", "target": "soup", "by": 1.5 } }
 ]

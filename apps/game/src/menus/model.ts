@@ -1,7 +1,7 @@
 // What the menus show, without drawing: worked out from the game, the tables and the language alone.
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
-import { add, atLeast, compare, mul, type Num, num, sub } from '@leftover-lane/num';
+import { atLeast, compare, mul, type Num, num, sub } from '@leftover-lane/num';
 import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
@@ -95,8 +95,8 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
   const goal = place.find((d) => levelOf(state.stations, d.id) === 0);
 
   const out = cleanOut(state, data);
-  // The rules open the clean-out when the stars waiting reach the stars held plus 50 (docs/GAME-DESIGN.md#5-the-big-clean-out-moving-to-the-next-place).
-  const need = add(state.stars, 50);
+  // The stars the rules ask before the clean-out opens (docs/GAME-DESIGN.md#5-the-big-clean-out-moving-to-the-next-place).
+  const need = out.need;
   const meterShare = (meterFactor(state, data) - 1) / (data.stations.wasteMeter.max - 1);
   const ownedOrNext = data.cards.filter((c, i) => state.cards.includes(c.id) || data.cards.findIndex((x) => !state.cards.includes(x.id)) === i);
 

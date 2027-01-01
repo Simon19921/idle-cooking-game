@@ -32,6 +32,15 @@ export type State = {
   herbs: { station: string; ticks: number } | null;
   /** Leftovers used and wasted lately, fading with time: the No waste meter. */
   meter: { used: number; wasted: number };
+  /** The place of the tour, from 0: its lap, its rules and its prices all come from this number. */
+  place: number;
+  /** Cards framed on the wall: each counts double. */
+  framed: string[];
+  /** The last day the postcards of the cooks left behind were opened, counted by the app; null before the first. */
+  postcardDay: number | null;
+  /** Rise: what the kitchen earned that waits in the oven, and the ticks until the next batch comes out. */
+  oven: Num;
+  ovenBell: number;
 };
 
 export const minutes = (n: number) => Math.round(n * 60 * TICKS);
@@ -53,6 +62,11 @@ export function newGame(data: Data, seed: number): State {
     fridgeBell: minutes(data.kitchen.fridge.minutesPerState),
     herbs: null,
     meter: { used: 0, wasted: 0 },
+    place: 0,
+    framed: [],
+    postcardDay: null,
+    oven: ZERO,
+    ovenBell: minutes(data.places.rules.rise.minutes),
   };
 }
 
@@ -66,6 +80,7 @@ export const copy = (s: State): State => ({
   freezer: [...s.freezer],
   herbs: s.herbs && { ...s.herbs },
   meter: { ...s.meter },
+  framed: [...s.framed],
 });
 
 /** No dish or step goes above this level, far past anything that pays: beyond it the speeds leave the range of numbers. */

@@ -4,7 +4,7 @@ import { apply, away, MAX_LEVEL as RULES_MAX_LEVEL, newGame, step } from '@lefto
 import { FakeStorage, type TimeMark as ClockMark, throwingFiles } from '@leftover-lane/services';
 import { expect, expectTypeOf, test } from 'vitest';
 import { LONGEST } from './code.ts';
-import { checksum, MAX_LEVEL, MOST_STOCK } from './format.ts';
+import { checksum, MAX_LEVEL, MOST_PLACES, MOST_STOCK } from './format.ts';
 import { decode, encode, type Files, fromCode, openStore, type Saved, type TimeMark, toCode } from './index.ts';
 
 const time = (change: Partial<TimeMark> = {}): TimeMark => ({ highestTimeSeen: 5, uptime: 4, boots: 2, server: null, held: 0, heldSince: null, paidSinceHeld: 0, ...change });
@@ -62,7 +62,11 @@ async function withSaves(count: number) {
 }
 
 test('what is saved comes back exactly, very large numbers too', () => {
-  const state = { ...newGame(data, 4), coins: mul(pow(10, 4000), 3), earned: pow(10, 5000), stars: num(12.5), stock: { roast: { fresh: 0.1, good: 1 / 3, tired: 7 } }, herbs: { station: 'soup', ticks: 4 } };
+  const state = {
+    ...newGame(data, 4), coins: mul(pow(10, 4000), 3), earned: pow(10, 5000), stars: num(12.5), stock: { roast: { fresh: 0.1, good: 1 / 3, tired: 7 } }, herbs: { station: 'soup', ticks: 4 },
+    // A game far into the tour (WO-20).
+    place: 9_999, framed: ['sharper-knives'], postcardDay: 412, oven: mul(pow(10, 3000), 7), ovenBell: 55,
+  };
   const all = { ...saved(), state, time: time({ uptime: 1234.5, boots: null, server: { time: 1_800_000_000_000, uptime: 99.25 }, held: 3_600_000, heldSince: 7, paidSinceHeld: 60_000 }) };
   expect(decode(encode(all))).toEqual({ kind: 'ok', saved: all });
   expect(fromCode(toCode(all))).toEqual({ kind: 'ok', saved: all });
@@ -102,6 +106,13 @@ test.each<[string, (state: Loose) => void]>([
   ['cards that are no list', (s) => (s.cards = {})],
   ['stock without its states', (s) => (s.stock = { roast: { fresh: 1 } })],
   ['a fridge that never rings', (s) => (s.fridgeBell = 0)],
+  ['no place of the tour', (s) => delete s.place],
+  ['a place that is no whole number', (s) => (s.place = 2.5)],
+  ['a place past any game', (s) => (s.place = MOST_PLACES + 1)],
+  ['framed cards that are no list', (s) => (s.framed = 'label-maker')],
+  ['a postcard day under zero', (s) => (s.postcardDay = -1)],
+  ['an oven that is no number', (s) => (s.oven = 'hot')],
+  ['an oven that never rings', (s) => (s.ovenBell = 0)],
 ])('a game with %s is refused even with a good checksum', (_, spoil) => {
   expect(decode(changed((f) => spoil(f.body.state))).kind).toBe('broken');
 });

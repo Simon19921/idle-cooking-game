@@ -1,8 +1,10 @@
 // What the player can do. Each action gives a new state, or says why not and changes nothing.
 import type { Data } from '@leftover-lane/data';
 import { add, atLeast, mul, type Num, num, sub, ZERO } from '@leftover-lane/num';
+import { cooksBehind, incomeFactor, placeAt } from './places.ts';
 import { type Amount, cleanOut, isOpen, levels, portionValue, stationCost, stepCost } from './prices.ts';
 import { copy, levelOf, MAX_LEVEL, minutes, type State } from './state.ts';
+import { incomePerSecond } from './time.ts';
 
 export type Action =
   | { type: 'tap' }
@@ -12,7 +14,10 @@ export type Action =
   | { type: 'freeze'; ids: string[] }
   | { type: 'favour'; id: string | null }
   | { type: 'herbs'; id: string }
-  | { type: 'clean out' };
+  | { type: 'clean out' }
+  | { type: 'frame'; ids: string[] }
+  /** `day` is the day of play the app counts from game time, never from the phone's own clock. */
+  | { type: 'postcards'; day: number };
 
 export type Refusal = 'unknown' | 'closed' | 'too dear' | 'already' | 'too many' | 'not yet' | 'full';
 export type Result = { state: State; refused?: Refusal };
@@ -32,7 +37,7 @@ export function apply(state: State, action: Action, data: Data): Result {
       const first = data.stations.stations[0];
       if (!first) return no('unknown');
       // Before the first level, the player still makes one by hand.
-      const value = levelOf(s.stations, first.id) > 0 ? portionValue(s, data, first.id) : num(first.income);
+      const value = levelOf(s.stations, first.id) > 0 ? portionValue(s, data, first.id) : mul(first.income, incomeFactor(data, s.place));
       const earned = mul(value, data.kitchen.handmade);
       s.coins = add(s.coins, earned);
       s.earned = add(s.earned, earned);
@@ -96,6 +101,34 @@ export function apply(state: State, action: Action, data: Data): Result {
       s.favourite = null;
       s.freezer = [];
       s.herbs = null;
+      s.oven = ZERO;
+      // The next place of the tour, which starts with the price of its first dish: by hand, with its prices, it would take hours.
+      s.place += 1;
+      s.ovenBell = minutes(placeAt(data, s.place).numbers.rise.minutes);
+      const first = data.stations.stations[0];
+      s.coins = (first && stationCost(s, data, first.id, 1)) ?? ZERO;
+      return { state: s };
+    }
+    case 'frame': {
+      const ids = [...new Set(action.ids)];
+      if (ids.some((id) => !data.cards.some((c) => c.id === id))) return no('unknown');
+      if (ids.some((id) => !s.cards.includes(id))) return no('closed');
+      if (ids.length > data.places.framed.slots) return no('too many');
+      // The wall opens with the second place, so that the first one keeps its tested pace.
+      if (s.place === 0 && ids.length > 0) return no('not yet');
+      s.framed = ids;
+      return { state: s };
+    }
+    case 'postcards': {
+      if (!Number.isInteger(action.day) || action.day < 0) return no('unknown');
+      const cooks = cooksBehind(data, s.place);
+      if (cooks === 0) return no('not yet');
+      if (s.postcardDay !== null && action.day <= s.postcardDay) return no('already');
+      // Each cook left behind sends a small gift: what the kitchen earns now in a minute.
+      const gift = mul(incomePerSecond(s, data), cooks * data.places.postcards.giftSeconds);
+      s.coins = add(s.coins, gift);
+      s.earned = add(s.earned, gift);
+      s.postcardDay = action.day;
       return { state: s };
     }
     default:
