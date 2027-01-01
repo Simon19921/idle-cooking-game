@@ -7,30 +7,33 @@ import { type Button, type Freshness, type Menus, menus, spoken } from './model.
 
 /** Ink on plain paper, as the game starts (docs/LOOKS.md). Every target is at least 48 px, and nothing needs hover. */
 const STYLE = `
-.ll-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:10px 12px;font-weight:bold;font-size:1.25rem}
+.ll-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:10px 12px;font-weight:bold;font-size:1.25rem;position:sticky;top:0;z-index:1;background:#f1e6cf}
+.ll-ticket{padding:0 12px 12px}
 .ll-top small{font-weight:normal;font-size:.95rem}
-.ll-panels{display:grid;gap:12px;padding:12px 12px 24px}
+.ll-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 24px}
 .ll-panel{background:#fffdf6;border:2px solid #2b1c18;border-radius:4px;padding:10px 12px;box-shadow:3px 3px 0 rgba(43,28,24,.18)}
 .ll-panel[hidden],.ll-btn[hidden]{display:none!important}
 .ll-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px dashed #2b1c18;font-size:.85rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
-.ll-order{font-size:1.6rem;font-weight:bold;margin:0 0 10px}
-.ll-btn{min-height:48px;min-width:48px;padding:6px 12px;border:2px solid #2b1c18;border-radius:6px;background:#fbf1dc;color:#2b1c18;font:bold 1rem Georgia,serif;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ll-head .ll-order{font-size:1.35rem;letter-spacing:0;text-transform:none}
+.ll-amount{min-height:3.6rem;flex:0 1 auto}
+.ll-btn{box-sizing:border-box;max-width:100%;min-height:48px;min-width:48px;padding:6px 12px;border:2px solid #2b1c18;border-radius:6px;background:#fbf1dc;color:#2b1c18;font:bold 1rem Georgia,serif;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ll-btn:active:not(:disabled){transform:translateY(1px);background:#efe2c6}
 .ll-btn:disabled{border-style:dashed;color:#7d6c63;background:transparent}
 .ll-btn .d{font-weight:normal;font-size:.9rem}
 .ll-tap{width:100%;min-height:64px;font-size:1.25rem}
-.ll-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px dotted rgba(43,28,24,.4)}
+.ll-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0;border-top:1px dotted rgba(43,28,24,.4)}
 .ll-row:first-of-type{border-top:0}
-.ll-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ll-row>.ll-btn{margin-left:auto}
+.ll-info{flex:1 1 8rem;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ll-name{font-weight:bold}
 .ll-small{font-size:.9rem}
 .ll-small:empty{display:none}
-.ll-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ll-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr));gap:8px}
 .ll-step{display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center;padding:4px;border:2px solid transparent;border-radius:4px}
 .ll-step.slow{border-color:#b5452a}
 .ll-step .ll-btn{padding:6px 4px}
 .ll-flag{align-self:center;background:#b5452a;color:#fffdf6;padding:0 6px;border-radius:3px;font-size:.8rem}
-.ll-flag[hidden]{display:none}
+.ll-flag[hidden]{display:inline;visibility:hidden}
 .ll-chips{display:flex;flex-wrap:wrap;gap:4px 10px}
 .ll-chip{display:inline-flex;align-items:center;gap:4px;font-size:.9rem}
 .ll-chip i{width:14px;height:14px;box-sizing:border-box;border:1.5px solid #2b1c18;border-radius:50%;flex:none}
@@ -65,6 +68,8 @@ const write = (e: HTMLElement, text: string) => {
 export class MenusView {
   /** The coins, above the kitchen. */
   readonly top = make('div', 'll-top');
+  /** The order and its button, above the kitchen: it never moves while the screen grows. */
+  readonly order = make('div', 'll-ticket');
   /** Everything below the kitchen. */
   readonly panels = make('div', 'll-panels');
   private readonly data: Data;
@@ -132,8 +137,8 @@ export class MenusView {
     this.actions.set(b, onPress ?? (() => action && this.press(action)));
   }
 
-  private panel(title?: string): { box: HTMLElement; head: HTMLElement } {
-    const box = make('section', 'll-panel', this.panels);
+  private panel(title?: string, parent = this.panels): { box: HTMLElement; head: HTMLElement } {
+    const box = make('section', 'll-panel', parent);
     const head = make('h2', 'll-head', box);
     if (title !== undefined) write(head, title);
     return { box, head };
@@ -175,11 +180,12 @@ export class MenusView {
   }
 
   private buildTicket() {
-    const { box, head } = this.panel();
-    const order = make('p', 'll-order', box);
+    const { box, head } = this.panel(undefined, this.order);
+    const title = make('span', '', head);
+    const order = make('span', 'll-order', head);
     const tap = this.button('ll-tap', box);
     this.fill.push((m) => {
-      write(head, m.ticket.order);
+      write(title, m.ticket.order);
       write(order, m.ticket.dish);
       this.setButton(tap, m.ticket.tap);
     });
@@ -188,7 +194,7 @@ export class MenusView {
   private buildUpgrades() {
     const { box, head } = this.panel();
     const title = make('span', '', head);
-    const amount = this.button('', head);
+    const amount = this.button('ll-amount', head);
     const list = make('div', '', box);
     this.fill.push((m) => {
       box.hidden = !m.upgrades;
@@ -287,13 +293,15 @@ export class MenusView {
       this.rows(list, m.cards.list, (c) => c.id, (row) => {
         const info = make('div', 'll-info', row);
         make('span', 'll-name', info);
+        make('span', 'll-small', info);
         make('span', 'll-small ll-joke', info);
         make('span', 'll-small', info);
         this.button('', row);
       }, (row, c) => {
         const [info, b] = row.children as unknown as [HTMLElement, HTMLButtonElement];
-        const [name, joke, owned] = info.children as unknown as HTMLElement[];
+        const [name, effect, joke, owned] = info.children as unknown as HTMLElement[];
         write(name!, c.name);
+        write(effect!, c.effect);
         write(joke!, c.joke);
         write(owned!, c.owned ? this.words('cards.owned') : '');
         this.setButton(b, c.buy);
@@ -323,6 +331,7 @@ export class MenusView {
         if (performance.now() < this.armedUntil) {
           this.armedUntil = 0;
           this.press(g.postcard.go.action);
+          window.scrollTo(0, 0); // the new place starts at its kitchen
         } else {
           this.armedUntil = performance.now() + CONFIRM_MS;
           this.render();

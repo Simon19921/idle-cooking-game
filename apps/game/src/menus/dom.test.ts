@@ -17,9 +17,9 @@ function page(start: State) {
     sent.push(a);
     state = apply(state, a, data).state;
   });
-  document.body.append(view.top, view.panels);
+  document.body.append(view.top, view.order, view.panels);
   view.render();
-  const buttons = () => [...view.panels.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden);
+  const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.hidden);
   const named = (name: RegExp) => buttons().find((b) => name.test(b.getAttribute('aria-label') ?? ''));
   return { view, sent, buttons, named, get state() { return state; } };
 }
@@ -33,7 +33,7 @@ test('a tap on the ticket sends one tap, and a button that is off sends nothing'
   p.named(/^Toast, Cook by hand/)?.click();
   expect(p.sent).toEqual([{ type: 'tap' }]);
   const poor = page({ ...newGame(data, 1), coins: num(0), earned: num(100) });
-  const buy = poor.named(/^Toast, \+1 level/);
+  const buy = poor.named(/^Toast, Open/);
   expect(buy?.disabled).toBe(true);
   buy?.click();
   expect(poor.sent).toEqual([]);

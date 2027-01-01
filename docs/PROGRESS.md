@@ -14,7 +14,7 @@ What is done. What comes next, and what waits for the owner, is in [the handover
 | [WO-07, saves](../ops/work-orders/WO-07.md) | done 2026-12-29 |
 | [WO-08, robot player](../ops/work-orders/WO-08.md) | done 2026-12-29 |
 | [WO-09, service interfaces and fakes](../ops/work-orders/WO-09.md) | done 2026-12-29 |
-| [WO-21, the living kitchen](../ops/work-orders/WO-21.md) | in progress: merged 2026-12-29, the browser checks are left |
+| [WO-21, the living kitchen](../ops/work-orders/WO-21.md) | done 2027-01-01: merged 2026-12-29, then checked in a real browser |
 | [WO-13, the first ten minutes](../ops/work-orders/WO-13.md) | part 1 merged 2026-12-29 (menus that grow, saving); the rest to come |
 | Review of main | 2026-12-30: every finding fixed in one pull request (game time, saves, two tabs, screen reader names, page tests, automatic checks) |
 | [WO-20, the tour](../ops/work-orders/WO-20.md) | built 2026-12-30, merged 2027-01-01 on the owner's request before Claude's review (the owner reviews it later): places, laps, the five rules, framed cards, postcards, passport, 20 laps on the real rules |

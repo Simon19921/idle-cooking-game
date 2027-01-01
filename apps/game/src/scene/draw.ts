@@ -3,7 +3,7 @@
 import type { Data, Language } from '@leftover-lane/data';
 import { levelOf, slowest, type State } from '@leftover-lane/rules';
 import { Container, Graphics, GraphicsContext, Text, type TextStyleOptions } from 'pixi.js';
-import { along, COUNTER, FRIDGE, HEIGHT, STATION_X, WIDTH } from './layout.ts';
+import { along, COUNTER, FRIDGE, HEIGHT, STATION_X, TICKET, WIDTH } from './layout.ts';
 import { type Cook, type KitchenScene, type Options, STEPS, type StepId, tempo } from './model.ts';
 
 type Shape = Data['scene']['dishes'][number]['prep'];
@@ -91,7 +91,7 @@ class CookView extends Container {
     const skin = SKIN[index % SKIN.length] ?? SKIN[0]!;
     const apron = APRON[index % APRON.length] ?? TEAL;
     this.helper.roundRect(-30, -44, 22, 44, 9).fill(darker(PAPER, 0.9)).stroke({ width: 1.5, color: darker(PAPER, 0.6) });
-    this.helper.circle(-19, -52, 8).fill(darker(skin, 0.95));
+    this.helper.circle(-19, -52, 8).fill(darker(skin, 0.95)).circle(-21.5, -53, 1.1).fill(INK).circle(-16, -53, 1.1).fill(INK);
     this.addChild(this.helper);
     // The jacket, with its shadow, and the apron.
     const jacket = new Graphics()
@@ -249,11 +249,11 @@ export class KitchenView extends Container {
     const width = Math.min(104, (WIDTH - 24 - (rows.length - 1) * 8) / rows.length);
     rows.forEach((d, i) => {
       const x = 12 + i * (width + 8);
-      const ink = new Graphics().roundRect(x + 2, 368 + 3, width, 46, 3).fill(SHADOW).roundRect(x, 368, width, 46, 3).fill(0xfffdf6).stroke({ width: 1.5, color: INK });
+      const ink = new Graphics().roundRect(x + 2, TICKET.y + 3, width, TICKET.height, 3).fill(SHADOW).roundRect(x, TICKET.y, width, TICKET.height, 3).fill(0xfffdf6).stroke({ width: 1.5, color: INK });
       const colour = new Graphics();
       const text = new Text({ text: words(`station.${d.id}`), style: label(15, INK) });
       text.anchor.set(0.5);
-      text.position.set(x + width / 2, 391);
+      text.position.set(x + width / 2, TICKET.y + TICKET.height / 2);
       this.addChild(ink, colour, text);
       this.tickets.push({ id: d.id, x, colour, text, width, drawn: -1 });
     });
@@ -271,20 +271,20 @@ export class KitchenView extends Container {
     wall.rect(0, 0, 18, COUNTER).fill(RED).rect(WIDTH - 18, 0, 18, COUNTER).fill(RED);
     wall.rect(0, 0, WIDTH, 16).fill(TEAL);
     for (let x = 10; x < WIDTH; x += 20) wall.circle(x, 18, 5).fill(TEAL);
-    wall.rect(110, 78, 150, 6).fill(0x7a4a2c);
-    wall.roundRect(124, 58, 14, 20, 2).fill(0xf3f0e8).roundRect(146, 62, 18, 16, 2).fill(TEAL).roundRect(172, 60, 18, 18, 7).fill(RED);
+    wall.rect(110, 60, 150, 5).fill(0x7a4a2c);
+    wall.roundRect(124, 40, 14, 20, 2).fill(0xf3f0e8).roundRect(146, 44, 18, 16, 2).fill(TEAL).roundRect(172, 42, 18, 18, 7).fill(RED);
     room.addChild(wall);
     const fridge = new Graphics()
-      .roundRect(FRIDGE.x - 22 + 2, 150 + 3, 44, 150, 5).fill(SHADOW)
-      .roundRect(FRIDGE.x - 22, 150, 44, 150, 5).fill(0xdfe7e6).stroke({ width: 1.5, color: 0x8ea3a1 })
-      .moveTo(FRIDGE.x - 22, 210).lineTo(FRIDGE.x + 22, 210).stroke({ width: 1.5, color: 0x8ea3a1 });
+      .roundRect(FRIDGE.x - 22 + 2, COUNTER - 150 + 3, 44, 150, 5).fill(SHADOW)
+      .roundRect(FRIDGE.x - 22, COUNTER - 150, 44, 150, 5).fill(0xdfe7e6).stroke({ width: 1.5, color: 0x8ea3a1 })
+      .moveTo(FRIDGE.x - 22, COUNTER - 90).lineTo(FRIDGE.x + 22, COUNTER - 90).stroke({ width: 1.5, color: 0x8ea3a1 });
     room.addChild(fridge);
     this.fridgeDoor.roundRect(0, 0, 6, 26, 2).fill(0x8ea3a1);
-    this.fridgeDoor.position.set(FRIDGE.x + 12, 222);
+    this.fridgeDoor.position.set(FRIDGE.x + 12, COUNTER - 78);
     room.addChild(this.fridgeDoor);
     const word = new Text({ text: fridgeWord, style: label(9, INK) });
     word.anchor.set(0.5);
-    word.position.set(FRIDGE.x, 170);
+    word.position.set(FRIDGE.x, COUNTER - 130);
     room.addChild(word);
     return room;
   }
@@ -388,11 +388,11 @@ export class KitchenView extends Container {
         const x = t.x;
         const w = t.width * done;
         // A torn edge, as if the coloured paper were pulled across the ink one.
-        if (done >= 1) t.colour.roundRect(x, 368, t.width, 46, 3);
+        if (done >= 1) t.colour.roundRect(x, TICKET.y, t.width, TICKET.height, 3);
         else {
-          const points = [x, 368, x + w, 368];
-          for (let y = 368; y <= 414; y += 6) points.push(x + w - ((y / 6) % 2) * 4, y);
-          t.colour.poly([...points, x, 414]);
+          const points = [x, TICKET.y, x + w, TICKET.y];
+          for (let y = 0; y <= TICKET.height; y += 5) points.push(x + w - ((y / 5) % 2) * 4, TICKET.y + y);
+          t.colour.poly([...points, x, TICKET.y + TICKET.height]);
         }
         t.colour.fill(hex(row.colour)).stroke({ width: 1.5, color: darker(hex(row.colour), 0.6) });
       }

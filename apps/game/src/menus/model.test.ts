@@ -56,7 +56,7 @@ test('a dish can be bought when it is open and paid for; a closed one says what 
   const s = { ...newGame(data, 1), earned: num(1e30), coins: num(5) };
   const rows = menus(s, data, en).upgrades?.dishes ?? [];
   expect(rows.map((d) => d.id)).toEqual(['toast', 'soup', 'roast', 'pie']);
-  expect(rows[0]?.buy).toMatchObject({ label: '+1 level', detail: '6', enabled: false });
+  expect(rows[0]?.buy).toMatchObject({ label: 'Open', detail: '6', enabled: false });
   expect(rows[1]).toMatchObject({ buy: null, note: 'Opens when Toast reaches level 5' });
   const paid = menus({ ...s, coins: num(6) }, data, en).upgrades?.dishes[0]?.buy;
   expect(paid?.enabled).toBe(true);
@@ -68,7 +68,7 @@ test('the buying amount goes round x1, x10 and up to the next milestone', () => 
   const s = rich();
   expect(menus(s, data, en, 10).upgrades?.dishes[0]?.buy?.label).toBe('+10 levels');
   expect(menus(doAll(s, { type: 'buy station', id: 'toast', amount: 1 }), data, en, 'milestone').upgrades?.dishes[0]?.buy?.label).toBe('+9 levels');
-  expect(menus(s, data, fr, 'milestone').upgrades?.amount.label).toBe("Acheter jusqu'au prochain ×2");
+  expect(menus(s, data, fr, 'milestone').upgrades?.amount.label).toBe("Acheter jusqu'à ×2");
 });
 
 test('the line marks one slowest step, and it moves when that step is bought', () => {
@@ -131,4 +131,10 @@ test('in French, no line can start with a colon or a percent sign', () => {
 test('a number a hair under a power of ten never reads 10.00e29 or 1000K', () => {
   expect(amount(mul(num(0.9999999999999), num(1e30)), en)).toBe('9.99e29');
   expect(amount(num(999_999.9999999), en)).toBe('999K');
+});
+
+test('each card says what it does, in both languages', () => {
+  const s: State = { ...newGame(data, 1), earned: num(1e30), cards: data.cards.map((c) => c.id) };
+  expect(menus(s, data, en).cards?.list.map((c) => c.effect)).toEqual(['Uses the oldest leftovers first', 'Roast: income x1.5', 'Soup: income x1.5']);
+  expect(menus(s, data, fr).cards?.list.at(-1)?.effect).toBe('Soupe\u00a0: revenus x1,5');
 });

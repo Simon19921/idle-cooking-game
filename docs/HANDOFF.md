@@ -1,17 +1,17 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2026-12-30, after WO-13 part 1 and the fixes of the review of main ([pull request](https://github.com/Simon19921/idle-cooking-game/pulls?q=head%3Aclaude%2Freview-fixes)); the tour (WO-20) merged 2027-01-01.
+Rewritten at the end of each work order, under 40 lines. Last: 2027-01-01, after WO-21 closed with its browser checks.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
-- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`), the rules with the whole tour of places (`packages/rules`, WO-20), the saved games (`packages/save`) and the robot player (`packages/bot`) are real. The page shows the living kitchen (WO-21) and the menus of the first ten minutes, with saving (WO-13 part 1). WO-13 stays `approved` in its file until WO-21's browser checks end, since the two can't run side by side.
+- The project is set up, with one check command. Large numbers (`packages/num`), the tables (`packages/data`), the rules with the whole tour of places (`packages/rules`, WO-20), the saved games (`packages/save`) and the robot player (`packages/bot`) are real. The page shows the living kitchen (WO-21) and the menus of the first ten minutes, with saving (WO-13 part 1). `npm run browser` plays it all in a real browser.
 - `npm run check` plays 30 days with a light, a normal and a keen player and fails when the pace misses [its targets](../ops/reports/pace.md); the robot player steps the real rules tick by tick, so 30 days take about 14 s on four cores. `npm run pace` plays 90 days to show the longest wait between two purchases.
 - `packages/services` holds the ten service interfaces, each with a fake and contract tests that real adapters must pass. `Clock` works out game time by the owner's rule ([game time](../ops/work-orders/WO-09.md)).
 - [The back office](../ops/README.md) exists: policy, queue, ledger, report. The owner approved its levels and budgets.
 - **New direction (2026-12-27):** single player first, a tour of places that never ends, a livelier kitchen ([decisions](DECISIONS.md)). Claude works through the orders and merges on its own ([how](../CLAUDE.md)); its choices are in [the list](CHOICES.md).
 
 ## Next
-1. **WO-13, the first playable version**, in the browser. For WO-21, a session with a browser still measures a frame and runs the screen reviewer.
+1. **WO-13, the first playable version**, in the browser: what is left is in [its file](../ops/work-orders/WO-13.md).
 2. WO-20, the tour, is merged (2027-01-01, before Claude's review: the owner reviews it). Then WO-14, 22 and 23. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner

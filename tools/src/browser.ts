@@ -98,7 +98,7 @@ function lookAndPress() {
   const rate = document.querySelector('.ll-top small')?.textContent ?? '';
   if (wish) wish.click();
   else if (!rate) document.querySelector<HTMLButtonElement>('.ll-tap')?.click();
-  return { dishes: dishes.length, line: !!document.querySelector<HTMLElement>('.ll-steps')?.offsetParent, fridge: !!document.querySelector<HTMLElement>('.ll-meter')?.offsetParent, cards: cards.length, goals: !!document.querySelector<HTMLElement>('.ll-postcard')?.offsetParent };
+  return { tapTop: document.querySelector('.ll-tap')?.getBoundingClientRect().top ?? 0, dishes: dishes.length, line: !!document.querySelector<HTMLElement>('.ll-steps')?.offsetParent, fridge: !!document.querySelector<HTMLElement>('.ll-meter')?.offsetParent, cards: cards.length, goals: !!document.querySelector<HTMLElement>('.ll-postcard')?.offsetParent };
 }
 
 /** The first ten minutes, on the browser's own clock moved by hand, so that they take seconds. */
@@ -109,11 +109,15 @@ async function firstTenMinutes(lang: string) {
   await page.clock.install({ time: Date.UTC(2027, 0, 4, 18) });
   await page.goto(`${url}?lang=${lang}`);
   await page.waitForSelector('.ll-tap');
+  let tapTop: number | undefined;
   const seen: Record<string, number> = { ticket: 0 };
   await look(page, `${lang}-ticket`);
   for (let ms = 0; ms < 660_000; ms += 500) {
     const s = await page.evaluate(lookAndPress, undefined);
     const now = { upgrades: s.dishes > 0, soup: s.dishes > 1, line: s.line, roast: s.dishes > 2, fridge: s.fridge, card: s.cards > 0, goals: s.goals };
+    tapTop ??= s.tapTop;
+    if (s.tapTop !== tapTop) problems.push(`${lang}: "Cook by hand" moved by ${s.tapTop - tapTop} px under the finger at ${ms / 1000} s`);
+    tapTop = s.tapTop;
     for (const [piece, there] of Object.entries(now)) {
       if (!there || piece in seen) continue;
       seen[piece] = ms / 1000;
@@ -122,6 +126,12 @@ async function firstTenMinutes(lang: string) {
     await page.clock.fastForward(500); // one frame: the game counts the whole half second
   }
   await look(page, `${lang}-eleven-minutes`);
+  for (const percent of [150, 200]) {
+    await page.evaluate((p) => void (document.documentElement.style.fontSize = `${p}%`), percent);
+    await look(page, `${lang}-text-${percent}`);
+  }
+  await page.evaluate(() => void (document.documentElement.style.fontSize = ''), undefined);
+
   for (const p of data.reveal.pieces) {
     const at = seen[p.id];
     const room = Math.max(data.reveal.tolerance.seconds, p.designSeconds * data.reveal.tolerance.share);

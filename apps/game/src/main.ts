@@ -1,5 +1,5 @@
 // The game in the browser: the saved kitchen, or a new one that grows, as in the design's first ten minutes (WO-13).
-// The kitchen scene above, the menus below; both only read the game, and every tap goes to the rules as an action.
+// The coins and the order on top, then the kitchen scene, then the menus; all only read the game, and every tap goes to the rules as an action.
 import { data, type Language } from '@leftover-lane/data';
 import { type Action, slowest } from '@leftover-lane/rules';
 import type { Storage } from '@leftover-lane/services';
@@ -44,7 +44,7 @@ const options: Options = {
 const root = document.querySelector<HTMLElement>('#app');
 if (!root) throw new Error('index.html has no #app');
 document.body.style.cssText = 'margin:0;background:#f1e6cf';
-root.style.cssText = 'margin:0 auto;max-width:480px;font:16px Georgia,serif;color:#2b1c18';
+root.style.cssText = 'margin:0 auto;max-width:480px;font:1rem Georgia,serif;color:#2b1c18';
 
 // One game at a time: a second tab waits here until the first one is closed, then plays on from its save.
 const other = document.createElement('p');
@@ -100,7 +100,8 @@ box.addEventListener('change', () => {
   }
 });
 less.append(box, words('setting.less-movement'));
-root.append(menus.top, notice.box, app.canvas, told, menus.panels, less);
+// The order stays above the kitchen: when the kitchen appears, the button being tapped does not move.
+root.append(menus.top, notice.box, menus.order, app.canvas, told, menus.panels, less);
 
 let kitchen = false;
 const refresh = () => {

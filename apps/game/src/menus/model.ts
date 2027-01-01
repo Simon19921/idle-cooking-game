@@ -21,7 +21,7 @@ export type DishRow = {
 export type StepRow = { id: string; name: string; speed: string; slowest: boolean; buy: Button };
 export type Freshness = { fresh: number; good: number; tired: number };
 export type LeftoverRow = { id: string; label: string; counts: Freshness };
-export type CardRow = { id: string; name: string; joke: string; owned: boolean; buy: Button | null };
+export type CardRow = { id: string; name: string; effect: string; joke: string; owned: boolean; buy: Button | null };
 
 export type Menus = {
   shown: readonly PieceId[];
@@ -72,12 +72,12 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     return {
       id,
       name: name(id),
-      level: words('dish.level', { n: level }),
+      level: level === 0 ? words('dish.new') : words('dish.level', { n: level }),
       note: open || !before ? null : words('dish.opens', { dish: name(before.id), n: data.kitchen.nextStationAt }),
       // The roast's piece is the one that shows leftovers, even if another dish left some before.
       leftover: has('roast') && left > 0 ? words(words.has(`leftover.${id}`) ? `leftover.${id}` : 'leftover.other', { n: left }) : null,
       buy: open && cost ? {
-        label: count === 1 ? words('dish.buy-one') : words('dish.buy', { n: count }),
+        label: level === 0 && count === 1 ? words('dish.open') : count === 1 ? words('dish.buy-one') : words('dish.buy', { n: count }),
         what: name(id),
         detail: coins(cost),
         action: { type: 'buy station', id, amount: buying },
@@ -106,7 +106,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     wallet: {
       coins: words('wallet.coins', { n: coins(state.coins) }),
       rate: compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
-      compost: state.compost >= 1 ? words('wallet.compost', { n: coins(num(state.compost)) }) : null,
+      compost: state.compost >= 1 || has('card') ? words('wallet.compost', { n: coins(num(Math.floor(state.compost))) }) : null,
     },
     ticket: {
       order: words('ticket.order'),
@@ -150,6 +150,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
         return {
           id: c.id,
           name: words(`card.${c.id}`),
+          effect: c.job.kind === 'multiply' ? words('cards.multiply', { dish: name(c.job.target), n: short(c.job.by, words) }) : c.job.kind === 'story' ? '' : words(`cards.${c.job.what}`),
           joke: words(`card.${c.id}.joke`),
           owned,
           buy: owned ? null : { label: words('cards.buy'), what: words(`card.${c.id}`), detail: price, action: { type: 'buy card', id: c.id }, enabled: atLeast(state.coins, c.cost.coins) && state.compost >= c.cost.compost },

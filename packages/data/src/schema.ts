@@ -200,7 +200,7 @@ export function tableProblems(raw: Record<keyof Tables, unknown>): string[] {
   const needed = [
     ...[...dishes].map((s) => `station.${s}`),
     ...t.steps.map((s) => `step.${s.id}`),
-    ...t.cards.flatMap((c) => [`card.${c.id}`, `card.${c.id}.joke`]),
+    ...t.cards.flatMap((c) => [`card.${c.id}`, `card.${c.id}.joke`, ...('what' in c.job ? [`cards.${c.job.what}`] : [])]),
     ...t.events.map((e) => `event.${e.id}`),
     ...t.places.places.map((p) => `place.${p.id}`),
     ...RULES.flatMap((r) => [`rule.${r}`, `rule.${r}.how`]),
