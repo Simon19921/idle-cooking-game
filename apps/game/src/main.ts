@@ -21,9 +21,8 @@ import { webStorage } from './storage.ts';
 
 /** How often the menus are filled again, in milliseconds: about four times a second. */
 const MENUS_EVERY_MS = 250;
-/** Frames a second while the kitchen shows, and before it does: then only the game moves, and nothing is drawn. */
-const FPS_KITCHEN = 60;
-const FPS_NO_KITCHEN = 10;
+/** Frames a second at most: a screen of 120 would only use the battery. */
+const FPS = 60;
 /** Where the "less movement" choice is kept: outside the saved game's files (storage.ts names them leftover-lane/...). */
 const LESS_KEY = 'leftover-lane.less-movement';
 const SOUND_KEY = 'leftover-lane.sound';
@@ -90,6 +89,7 @@ const app = new Application();
 await app.init({ width: WIDTH, height: HEIGHT, background: 0xf1e6cf, antialias: true, resolution: Math.max(1, devicePixelRatio), autoDensity: true });
 const view = new KitchenView(data, language);
 app.stage.addChild(view);
+app.ticker.maxFPS = FPS;
 
 app.canvas.style.cssText = 'display:block;width:100%;height:auto;touch-action:manipulation';
 // The drawing says nothing to a screen reader: a line of text says what matters in it, the step that holds the line back.
@@ -100,7 +100,7 @@ told.className = 'll-sr';
 const menus = new MenusView(data, words, () => loop.state, act);
 const notice = new NoticeView(game, words);
 
-// The settings show with the kitchen: nothing moves before.
+// The settings show with the first cook: nothing moves before.
 const settings = document.createElement('div');
 const setting = (key: string, on: boolean, change: (on: boolean) => void) => {
   const row = document.createElement('label');
@@ -121,19 +121,14 @@ setting('setting.less-movement', options.motion === 'less', (on) => {
   options.motion = on ? 'less' : 'full';
   remember(LESS_KEY, options.motion);
 });
-// The order stays above the kitchen: when the kitchen appears, the button being tapped does not move.
+// The kitchen is there from the start, in ink, and under the order: the button being tapped never moves.
 root.append(menus.top, notice.box, menus.order, app.canvas, told, menus.panels, settings);
 
-let kitchen = false;
 const refresh = () => {
   const m = menus.render();
   notice.render();
-  kitchen = m.kitchen;
-  // `hidden` alone loses to the inline display rule of the canvas.
-  app.canvas.style.display = m.kitchen ? 'block' : 'none';
   settings.style.display = m.kitchen ? '' : 'none';
   told.textContent = m.kitchen ? `${m.place.here}. ${words('scene.slowest')}: ${words(`step.${slowest(loop.state, data)}`)}` : '';
-  app.ticker.maxFPS = m.kitchen ? FPS_KITCHEN : FPS_NO_KITCHEN;
 };
 refresh();
 // Hidden, nothing changes on screen: the menus wait for the page to show again.
@@ -152,11 +147,10 @@ app.ticker.add((ticker) => {
   // A browser that still draws a hidden page: that time is paid as time away on return, never as play too.
   if (document.visibilityState === 'hidden') return frames.reset(performance.now());
   const ms = frames.take(performance.now());
-  slow = kitchen && ticker.elapsedMS > data.scene.pieces.slowFrameMs ? slow + ms : 0;
+  slow = ticker.elapsedMS > data.scene.pieces.slowFrameMs ? slow + ms : 0;
   if (slow > 2000) options.light = true;
   loop.advance(ms);
   if (frames.missed > 0) void game.missed(frames.missed);
-  if (!kitchen) return;
   scene.update(loop.state, loop.flow, ms, options);
   view.draw(scene, loop.state, options);
 });

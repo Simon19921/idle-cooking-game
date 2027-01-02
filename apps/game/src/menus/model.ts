@@ -25,7 +25,7 @@ export type CardRow = { id: string; name: string; effect: string; joke: string; 
 
 export type Menus = {
   shown: readonly PieceId[];
-  /** The kitchen scene shows from the first cook on. */
+  /** The first cook is there: the settings show, and the line is told to a screen reader. */
   kitchen: boolean;
   wallet: { coins: string; rate: string | null; compost: string | null };
   /** The place the player is in, and how its rules change the game. */

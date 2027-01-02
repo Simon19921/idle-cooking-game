@@ -2,7 +2,7 @@
 // Every piece is cut once into a shared shape and reused, so a frame only moves and turns things.
 import type { Data, Language } from '@leftover-lane/data';
 import { levelOf, placeAt, slowest, type State } from '@leftover-lane/rules';
-import { Container, Graphics, GraphicsContext, Text, type TextStyleOptions } from 'pixi.js';
+import { Container, Graphics, GraphicsContext, type StrokeStyle, Text, type TextStyleOptions } from 'pixi.js';
 import { along, COUNTER, FRIDGE, HEIGHT, STATION_X, TICKET, WIDTH } from './layout.ts';
 import { type Cook, type KitchenScene, type Options, STEPS, type StepId, tempo } from './model.ts';
 
@@ -86,6 +86,39 @@ export function cut(shape: Shape, colour: number): GraphicsContext {
       break;
   }
   return g;
+}
+
+/** The plain paper of an order ticket, before the colour. */
+const PLAIN = 0xf6f2e4;
+/**
+ * The same piece as printed in ink on plain paper (docs/LOOKS.md, "From a plain ticket to colour"): no colour, no shadow, every
+ * shape with its outline. Made from the coloured piece, so that any new art has its ink version by itself.
+ */
+export function inked(from: GraphicsContext): GraphicsContext {
+  const to = new GraphicsContext();
+  from.instructions.forEach((i, k) => {
+    if (i.action !== 'fill' && i.action !== 'stroke') return;
+    const { color, alpha } = i.data.style;
+    const width = (i.data.style as StrokeStyle).width ?? 1;
+    if (i.action === 'fill') {
+      if (alpha < 0.5) return; // a shadow: ink has no depth
+      to.beginPath().path(i.data.path.clone()).fill(color === INK ? INK : PLAIN);
+      const next = from.instructions[k + 1];
+      if (color !== INK && !(next?.action === 'stroke' && next.data.path === i.data.path)) to.stroke({ width: 0.8, color: INK, alpha: 0.7 });
+    } else {
+      to.beginPath().path(i.data.path.clone()).stroke({ width: Math.min(1, width), color: INK, alpha: alpha < 1 ? 0.18 : 0.8 });
+    }
+  });
+  return to;
+}
+/** Turns everything drawn in there to ink, for good. */
+function printInInk(c: Container): void {
+  if (c instanceof Graphics) {
+    const colour = c.context;
+    c.context = inked(colour);
+    colour.destroy();
+  } else if (c instanceof Text) c.style.fill = INK;
+  for (const k of c.children) printInInk(k as Container);
 }
 
 /** A jointed paper cook: body, head and hat, and two arms turning at the shoulders. */
@@ -213,26 +246,21 @@ const COOK_SCALE = 1.5;
 
 const label = (size: number, fill: number): TextStyleOptions => ({ fontFamily: 'Georgia, "DejaVu Serif", serif', fontSize: size, fontWeight: 'bold', fill });
 
-/** The whole scene. `draw` is called once a frame, after the scene model moved on. */
-export class KitchenView extends Container {
+/** The kitchen with its cooks, in colour or printed in ink. The food and the tickets are apart: they are in the colour of their dish. */
+class RoomView extends Container {
   private readonly data: Data;
-  private readonly words: (key: string) => string;
+  private readonly ink: boolean;
   private readonly sign = new Text({ text: '', style: label(13, 0xffffff) });
-  private place = '';
   private readonly cooks: CookView[];
   private readonly tags: Record<StepId, { box: Graphics; text: Text }>;
-  private readonly pieces = new Container();
-  private readonly pool: Container[] = [];
-  private readonly shapes = new Map<string, GraphicsContext>();
-  private readonly tickets: { id: string; box: Container; colour: Graphics; text: Text; width: number; drawn: number }[] = [];
   private readonly worried: Partial<Record<StepId, boolean>> = {};
   private readonly fridgeDoor = new Graphics();
   private readonly steam = new Graphics();
 
-  constructor(data: Data, language: Language) {
+  constructor(data: Data, words: (key: string) => string, ink: boolean) {
     super();
     this.data = data;
-    const words = (this.words = (key: string) => data.strings[key]?.[language] ?? key);
+    this.ink = ink;
     this.addChild(this.room(words('scene.fridge')));
     this.sign.anchor.set(0.5);
     this.sign.position.set(WIDTH / 2, 11);
@@ -264,23 +292,7 @@ export class KitchenView extends Container {
       const x1 = STATION_X[b] - 36;
       this.addChild(new Graphics().moveTo(x0, COUNTER + 24).lineTo(x1, COUNTER + 24).moveTo(x1 - 5, COUNTER + 19).lineTo(x1, COUNTER + 24).lineTo(x1 - 5, COUNTER + 29).stroke({ width: 2, color: PAPER }));
     }
-    this.addChild(this.pieces);
-
-    // One ticket per dish that moves, in ink until the dish opens, then torn to colour. Three show at once: the newest ones.
-    const rows = data.scene.dishes;
-    const width = (WIDTH - 24 - (TICKETS - 1) * 8) / TICKETS;
-    rows.forEach((d) => {
-      const x = 0;
-      const box = new Container();
-      const ink = new Graphics().roundRect(x + 2, TICKET.y + 3, width, TICKET.height, 3).fill(SHADOW).roundRect(x, TICKET.y, width, TICKET.height, 3).fill(0xfffdf6).stroke({ width: 1.5, color: INK });
-      const colour = new Graphics();
-      const text = new Text({ text: words(`station.${d.id}`), style: label(15, INK) });
-      text.anchor.set(0.5);
-      text.position.set(x + width / 2, TICKET.y + TICKET.height / 2);
-      box.addChild(ink, colour, text);
-      this.addChild(box);
-      this.tickets.push({ id: d.id, box, colour, text, width, drawn: -1 });
-    });
+    if (ink) printInInk(this);
   }
 
   /** The back wall, the shelf and the fridge: cut once, never redrawn. */
@@ -334,15 +346,12 @@ export class KitchenView extends Container {
       .poly([serve + 36, COUNTER - 68, serve + 64, COUNTER - 68, serve + 59, COUNTER - 58, serve + 41, COUNTER - 58]).fill(RED);
   }
 
-  private shape(shape: Shape, colour: string): GraphicsContext {
-    const key = `${shape}:${colour}`;
-    let ctx = this.shapes.get(key);
-    if (!ctx) this.shapes.set(key, (ctx = cut(shape, hex(colour))));
-    return ctx;
+  /** The place's name, on the awning. */
+  rename(text: string): void {
+    this.sign.text = text;
   }
 
-  draw(scene: KitchenScene, state: Readonly<State>, options: Options): void {
-    const still = options.motion === 'less';
+  draw(scene: KitchenScene, state: Readonly<State>, still: boolean): void {
     const holdsBack = STEPS.indexOf(slowest(state as State, this.data) as StepId);
     this.cooks.forEach((view, i) => {
       const cook = scene.cooks[i];
@@ -358,8 +367,9 @@ export class KitchenView extends Container {
       const worried = scene.cooks.find((c) => c.step === step)?.worried ?? false;
       if (this.worried[step] === worried) continue;
       this.worried[step] = worried;
-      box.clear().roundRect(-34, -12, 68, 24, 3).fill(worried ? RED : 0xfbf1dc).stroke({ width: 1.2, color: darker(worried ? RED : 0xfbf1dc, 0.6) });
-      text.style.fill = worried ? 0xffffff : INK;
+      const paper = this.ink ? PLAIN : worried ? RED : 0xfbf1dc;
+      box.clear().roundRect(-34, -12, 68, 24, 3).fill(paper).stroke(this.ink ? { width: worried ? 2 : 1, color: INK } : { width: 1.2, color: darker(paper, 0.6) });
+      text.style.fill = worried && !this.ink ? 0xffffff : INK;
     }
 
     // The fridge door opens while a leftover goes in or comes out.
@@ -368,12 +378,113 @@ export class KitchenView extends Container {
 
     // Steam from the pot while soup is on.
     this.steam.clear();
-    if (!still && levelOf(state.stations, 'soup') > 0) {
+    if (!still && !this.ink && levelOf(state.stations, 'soup') > 0) {
       for (let i = 0; i < 3; i++) {
         const phase = ((scene.now / 1400) + i / 3) % 1;
         this.steam.circle(STATION_X.cook - 6 + i * 6, COUNTER - 22 - phase * 30, 3 + phase * 3).fill({ color: 0xffffff, alpha: 0.5 * (1 - phase) });
       }
     }
+  }
+}
+
+/** The edge of torn paper down the whole kitchen at `x`: always the same teeth, so it moves without flickering. */
+function tornEdge(x: number): number[] {
+  const points: number[] = [];
+  for (let y = 0, k = 0; y <= HEIGHT; y += 9, k++) points.push(x + [0, 3, -2, 1, -3, 2, -1][k % 7]! * Math.min(1, x / 4), y);
+  return points;
+}
+
+/** The whole scene. `draw` is called once a frame, after the scene model moved on. */
+export class KitchenView extends Container {
+  private readonly data: Data;
+  private readonly words: (key: string) => string;
+  private place = '';
+  private readonly ink: RoomView;
+  private readonly room: RoomView;
+  /** What of the kitchen is in colour: everything left of the torn edge. */
+  private readonly torn = new Graphics();
+  private readonly edge = new Graphics();
+  /** With less movement, the new colour fades in instead of being torn open. */
+  private readonly fade = new Graphics();
+  private reached = -1;
+  /** The share of the kitchen in colour, from 0 to 1. */
+  get inColour(): number {
+    return Math.max(0, this.reached) / WIDTH;
+  }
+  private readonly pieces = new Container();
+  private readonly pool: Container[] = [];
+  private readonly shapes = new Map<string, GraphicsContext>();
+  private readonly tickets: { id: string; box: Container; colour: Graphics; text: Text; width: number; drawn: number }[] = [];
+
+  constructor(data: Data, language: Language) {
+    super();
+    this.data = data;
+    const words = (this.words = (key: string) => data.strings[key]?.[language] ?? key);
+    this.ink = new RoomView(data, words, true);
+    this.room = new RoomView(data, words, false);
+    this.room.mask = this.torn;
+    this.addChild(this.ink, this.room, this.torn, this.edge, this.fade);
+    this.addChild(this.pieces);
+
+    // One ticket per dish that moves, in ink until the dish opens, then torn to colour. Three show at once: the newest ones.
+    const rows = data.scene.dishes;
+    const width = (WIDTH - 24 - (TICKETS - 1) * 8) / TICKETS;
+    rows.forEach((d) => {
+      const x = 0;
+      const box = new Container();
+      const ink = new Graphics().roundRect(x + 2, TICKET.y + 3, width, TICKET.height, 3).fill(SHADOW).roundRect(x, TICKET.y, width, TICKET.height, 3).fill(0xfffdf6).stroke({ width: 1.5, color: INK });
+      const colour = new Graphics();
+      const text = new Text({ text: words(`station.${d.id}`), style: label(15, INK) });
+      text.anchor.set(0.5);
+      text.position.set(x + width / 2, TICKET.y + TICKET.height / 2);
+      box.addChild(ink, colour, text);
+      this.addChild(box);
+      this.tickets.push({ id: d.id, box, colour, text, width, drawn: -1 });
+    });
+  }
+
+  /** Each dish of the place turns its share of the kitchen to colour, from the left: the tear goes on where it stopped. */
+  private tear(scene: KitchenScene, still: boolean): void {
+    const dishes = this.data.scene.dishes;
+    const turned = dishes.map((d) => scene.colour[d.id] ?? 0);
+    const band = WIDTH / dishes.length;
+    const open = turned.filter((t) => t > 0).length * band;
+    const x = still ? open : turned.reduce((a, b) => a + b, 0) * band;
+    // The last dish to open fades in over the first quarter of its time.
+    const fading = still ? Math.max(0, 1 - 4 * Math.min(1, ...turned.filter((t) => t > 0))) : 0;
+    this.fade.visible = fading > 0;
+    if (fading > 0) this.fade.clear().rect(x - band, 0, band, HEIGHT).fill({ color: PLAIN, alpha: fading });
+    if (x === this.reached) return;
+    this.reached = x;
+    const whole = x >= WIDTH - 0.01;
+    this.ink.visible = !whole;
+    this.room.visible = x > 0;
+    this.edge.visible = x > 0 && !whole;
+    this.torn.clear();
+    this.edge.clear();
+    if (whole) {
+      this.torn.rect(0, 0, WIDTH, HEIGHT).fill(0xffffff);
+      return;
+    }
+    if (x <= 0) return;
+    const line = tornEdge(x);
+    this.torn.poly([0, 0, ...line, 0, HEIGHT]).fill(0xffffff);
+    this.edge.poly(line.map((n, i) => (i % 2 ? n : n + 1.5)), false).stroke({ width: 4, ...SHADOW });
+    this.edge.poly(line, false).stroke({ width: 2.5, color: 0xffffff });
+  }
+
+  private shape(shape: Shape, colour: string): GraphicsContext {
+    const key = `${shape}:${colour}`;
+    let ctx = this.shapes.get(key);
+    if (!ctx) this.shapes.set(key, (ctx = cut(shape, hex(colour))));
+    return ctx;
+  }
+
+  draw(scene: KitchenScene, state: Readonly<State>, options: Options): void {
+    const still = options.motion === 'less';
+    this.tear(scene, still);
+    if (this.ink.visible) this.ink.draw(scene, state, still);
+    if (this.room.visible) this.room.draw(scene, state, still);
 
     const rows = new Map(this.data.scene.dishes.map((d) => [d.id, d]));
     while (this.pool.length < scene.pieces.length) {
@@ -407,7 +518,8 @@ export class KitchenView extends Container {
     this.tickets.forEach((t, i) => {
       t.box.visible = i >= from && i < from + TICKETS;
       t.box.x = 12 + (i - from) * (t.width + 8);
-      const done = scene.colour[t.id] ?? 0;
+      const turned = scene.colour[t.id] ?? 0;
+      const done = still && turned > 0 ? 1 : turned;
       const row = rows.get(t.id);
       if (done === t.drawn) return;
       t.drawn = done;
@@ -434,7 +546,7 @@ export class KitchenView extends Container {
     const place = placeAt(this.data, state.place).id;
     if (place !== this.place) {
       this.place = place;
-      this.sign.text = this.words(`place.${place}`);
+      for (const r of [this.ink, this.room]) r.rename(this.words(`place.${place}`));
     }
   }
 }

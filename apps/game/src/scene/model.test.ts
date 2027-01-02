@@ -1,8 +1,9 @@
 import { data } from '@leftover-lane/data';
 import { num } from '@leftover-lane/num';
-import { type Action, apply, newGame, type State, step } from '@leftover-lane/rules';
+import { type Action, apply, levelOf, newGame, type State, step } from '@leftover-lane/rules';
 import { describe, expect, test } from 'vitest';
 import { Loop } from '../loop.ts';
+import { along } from './layout.ts';
 import { KitchenScene, loadOf, type Options, tempo } from './model.ts';
 
 const FULL: Options = { motion: 'full', light: false };
@@ -111,8 +112,8 @@ describe('speed', () => {
     const strong = step(doAll(rich(), ...['toast', 'soup', 'roast'].flatMap((id) => levels(id, 100))), 3000, data);
     const { scene } = play(strong, 5);
     expect(scene.pieces.some((p) => p.fullness >= 3)).toBe(true);
-    // A strong kitchen looks busy, not emptier: still one piece for each portion.
-    expect(scene.pieces.every((p) => p.portions === 1)).toBe(true);
+    // A strong kitchen looks busy, not emptier.
+    expect(scene.pieces.filter((p) => p.kind === 'portion').length).toBeGreaterThan(3);
     expect(scene.cooks.every((c) => c.hands === 2)).toBe(true);
   });
 
@@ -236,7 +237,26 @@ describe('limits', () => {
       expect(sent).toBeLessThanOrEqual(500 * 20 + 1e-6);
       expect(sent).toBeGreaterThan(500 * 20 - 500); // what waits is never more than a second's worth
       expect(Math.max(...scene.pieces.map((p) => p.portions))).toBeGreaterThan(1);
-      expect(scene.pieces.length).toBeGreaterThan(5);
+      expect(scene.pieces.length).toBeGreaterThan(4);
+    }
+  });
+
+  test('pieces on the same way never sit on top of each other, and every dish is seen', () => {
+    for (const steps of [{}, { prep: 999, cook: 0, serve: 999 }, { prep: 0, cook: 999, serve: 0 }, { prep: 999, cook: 999, serve: 999 }]) {
+      const scene = new KitchenScene(data, seeded());
+      const seen = new Set<string>();
+      let nearest = Infinity;
+      const loop = new Loop({ ...strongest(), steps }, data, [(s, f, ms) => {
+        scene.update(s, f, ms, FULL);
+        const line = scene.pieces.filter((p) => p.kind === 'portion').map((p) => ({ dish: p.dish, ...along(p.legs[p.leg]!, p.t) }));
+        for (const a of line) {
+          seen.add(a.dish);
+          for (const b of line) if (a !== b) nearest = Math.min(nearest, Math.hypot(a.x - b.x, a.y - b.y));
+        }
+      }]);
+      for (let i = 0; i < 60 * 20; i++) loop.advance(FRAME);
+      expect(nearest, JSON.stringify(steps)).toBeGreaterThan(18); // a piece is about 24 wide: at most a corner behind the next
+      expect([...seen].sort()).toEqual(data.scene.dishes.map((d) => d.id).filter((id) => levelOf(loop.state.stations, id) > 0).sort());
     }
   });
 

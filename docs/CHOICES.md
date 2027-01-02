@@ -4,6 +4,8 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2027-01-02 | The kitchen shows from the first second, in ink; each dish that opens tears one sixth of it to colour, from the left, and every new place starts in ink again | The chosen look, and each dish opened changes the whole picture |
+| 2027-01-02 | On the line, dishes leave one after the other; what is made meanwhile goes together on a fuller tray | Pieces on top of each other can't be read, and they hid the cooks' hands |
 | 2027-01-02 | Before the upgrades open, their panel shows greyed and dashed, with the coins to earn and a bar of how far the player is | The owner asked for a hint: the first taps need a goal |
 | 2027-01-02 | The place's name is on the awning, and a welcome explains its rules after each move | Each place plays differently: the player must know why |
 | 2027-01-02 | Three sounds, made by the game itself: a wooden coin, rustling paper, a stamp | Cut paper sounds like what it is made of, and nothing has to be licensed |

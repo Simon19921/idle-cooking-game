@@ -1,6 +1,6 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after WO-13, WO-20 and WO-21 closed.
+Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after WO-13, WO-20 and WO-21 closed; WO-14 is under way.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
@@ -11,7 +11,7 @@ Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after
 - **New direction (2026-12-27):** single player first, a tour of places that never ends, a livelier kitchen ([decisions](DECISIONS.md)). Claude works through the orders and merges on its own ([how](../CLAUDE.md)); its choices are in [the list](CHOICES.md).
 
 ## Next
-1. **WO-14, the first place complete**, then WO-22 and 23.
+1. **WO-14, the first place complete**: under way, [done so far](../ops/work-orders/WO-14.md). Then WO-22 and 23.
 2. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner

@@ -6,7 +6,7 @@ import { apply, newGame, type State } from '@leftover-lane/rules';
 import { buildLine, type Container, Graphics, type GraphicsContext, shapeBuilders, type StrokeStyle } from 'pixi.js';
 import { expect, test } from 'vitest';
 import { Loop } from '../loop.ts';
-import { cut, KitchenView, readable } from './draw.ts';
+import { cut, inked, KitchenView, readable } from './draw.ts';
 import { KitchenScene, type Options } from './model.ts';
 
 const looked = new WeakSet<object>();
@@ -51,6 +51,33 @@ const drawings = (c: Container): Graphics[] => [...(c instanceof Graphics ? [c] 
 test('no outline of a piece sends a line across the kitchen', () => {
   const shapes = ['loaf', 'slice', 'board', 'pot', 'bowl', 'tray', 'dome', 'missing', 'plate', ...data.scene.dishes.flatMap((d) => [d.prep, d.cook, d.serve, d.leftover])] as const;
   for (const shape of new Set(shapes)) expect(strayPoints(cut(shape, 0xc8642c)), shape).toBe(0);
+});
+
+test('a new kitchen is all ink, each dish turns its own share to colour, and a complete one has no ink left', () => {
+  const view = new KitchenView(data, 'en');
+  const all = data.scene.dishes;
+  const turned = (count: number, part = 1, motion: Options['motion'] = 'full') => {
+    const scene = new KitchenScene(data);
+    all.forEach((d, i) => (scene.colour[d.id] = i < count - 1 ? 1 : i === count - 1 ? part : 0));
+    view.draw(scene, newGame(data, 1), { motion, light: false });
+    return Math.round(view.inColour * 100) / 100;
+  };
+  expect(turned(0)).toBe(0);
+  for (let n = 1; n <= all.length; n++) expect(turned(n)).toBeCloseTo(n / all.length, 1);
+  expect(turned(all.length)).toBe(1);
+  expect(turned(3, 0.5)).toBeCloseTo(2.5 / all.length, 1); // the tear is on its way
+  expect(turned(3, 0.01, 'less')).toBeCloseTo(3 / all.length, 1); // no tear: it fades in where it will be
+  view.destroy({ children: true });
+});
+
+test('a piece printed in ink keeps its outlines and loses its colour and shadow', () => {
+  for (const shape of ['loaf', 'pot', 'bowl', 'dome'] as const) {
+    const ink = inked(cut(shape, 0xc8642c));
+    const colours = ink.instructions.map((i) => (i.data as { style: { color: number } }).style.color);
+    expect(colours.length, shape).toBeGreaterThan(1);
+    expect(colours.every((c) => c === 0x2b1c18 || c === 0xf6f2e4), shape).toBe(true);
+    expect(strayPoints(ink), shape).toBe(0);
+  }
 });
 
 test('a ticket filling with its colour sends no line across the kitchen, at any moment', () => {

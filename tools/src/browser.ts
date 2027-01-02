@@ -32,7 +32,8 @@ type Context = {
 };
 type Browser = { newContext(o: object): Promise<Context>; close(): Promise<void> };
 
-const PHONE = { viewport: { width: 360, height: 800 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
+// One pixel a point: there is no graphics card here, and twice as sharp takes four times the drawing without checking more.
+const PHONE = { viewport: { width: 360, height: 800 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true };
 const SAVES = 'leftover-lane/';
 const FRAME_MS = 8;
 const folder = process.argv[2];

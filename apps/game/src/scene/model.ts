@@ -23,7 +23,7 @@ export type Piece = {
   leg: number;
   /** How far along the current leg, from 0 to 1. */
   t: number;
-  /** Portions it carries: one, unless more is made than the scene can show at once. */
+  /** Portions it carries: one, unless more were made while it waited its turn. */
   portions: number;
   /** How full the tray is drawn, from 1: past the top speed, a richer dish shows fuller trays (the table's `loads`). */
   fullness: number;
@@ -87,6 +87,9 @@ export class KitchenScene {
   private next = 1;
   private place: number | null = null;
   private owed: Record<string, number> = {};
+  /** When the last piece left, on each way and for each dish. */
+  private left: Partial<Record<'line' | 'fridge' | 'back', number>> = {};
+  private lastSent: Record<string, number> = {};
   private levels: Record<string, number> | null = null;
   private momentClock = 0;
   private helpClock = 0;
@@ -138,6 +141,8 @@ export class KitchenScene {
     this.pieces = [];
     this.waves = [];
     this.owed = {};
+    this.left = {};
+    this.lastSent = {};
     this.opened = {};
     this.levels = null;
   }
@@ -203,26 +208,35 @@ export class KitchenScene {
     const hands = Math.max(1, ...[...loads.values()].map((l) => l.hands));
     for (const c of this.cooks) c.hands = hands;
 
-    // One piece for each portion the rules made. Only when the scene is full do the portions wait, and the next piece carries them all.
-    const owe = (key: string, rate: number, make: () => Omit<Piece, 'id' | 'leg' | 't' | 'portions' | 'fullness'>, fullness: number) => {
-      const owed = (this.owed[key] ?? 0) + (rate * ms) / 1000;
-      this.owed[key] = owed;
-      if (owed < 1 || this.pieces.length >= limit) return;
-      const portions = owed >= 2 ? Math.floor(owed) : 1;
-      this.pieces.push({ id: this.next++, leg: 0, t: 0, portions, fullness, ...make() });
-      this.owed[key] = owed - portions;
-      this.sent[key] = (this.sent[key] ?? 0) + portions;
+    // What the rules made waits its turn, then goes as one piece that carries all of its dish's waiting portions. Pieces on the same
+    // way leave one after the other, never on top of each other: that is what keeps a busy kitchen readable.
+    type Load = Omit<Piece, 'id' | 'leg' | 't' | 'portions'>;
+    const ways: Record<'line' | 'fridge' | 'back', { key: string; load: Load }[]> = { line: [], fridge: [], back: [] };
+    const owe = (way: keyof typeof ways, key: string, rate: number, load: Load) => {
+      this.owed[key] = (this.owed[key] ?? 0) + (rate * ms) / 1000;
+      if (this.owed[key] >= 1) ways[way].push({ key, load });
     };
-
     for (const id of shown) {
       const f = flow[id];
       if (!f) continue;
-      const full = loads.get(id)?.portions ?? 1;
-      owe(`${id}:made`, f.made, () => ({ dish: id, kind: 'portion', legs: ['prep', 'cook', 'serve'] }), full);
-      owe(`${id}:kept`, f.kept, () => ({ dish: id, kind: 'leftover', legs: ['fridge'] }), 1);
-      for (const [source, rate] of Object.entries(f.taken)) {
-        owe(`${id}:from:${source}`, rate, () => ({ dish: source, kind: 'leftover', legs: ['back'], into: id }), 1);
-      }
+      owe('line', `${id}:made`, f.made, { dish: id, kind: 'portion', legs: ['prep', 'cook', 'serve'], fullness: loads.get(id)?.portions ?? 1 });
+      owe('fridge', `${id}:kept`, f.kept, { dish: id, kind: 'leftover', legs: ['fridge'], fullness: 1 });
+      for (const [source, rate] of Object.entries(f.taken)) owe('back', `${id}:from:${source}`, rate, { dish: source, kind: 'leftover', legs: ['back'], into: id, fullness: 1 });
+    }
+    for (const way of ['line', 'fridge', 'back'] as const) {
+      // Half the slowest stretch of the way: closer, a piece would catch up with the one before it there.
+      const legs: Leg[] = way === 'line' ? ['prep', 'cook', 'serve'] : [way];
+      const gap = Math.max(...legs.map((l) => this.duration(state, l))) / 2;
+      if (this.now - (this.left[way] ?? -Infinity) < gap || this.pieces.length >= limit) continue;
+      // The dish that left longest ago goes first, so each one is seen.
+      const turn = ways[way].sort((x, y) => (this.lastSent[x.key] ?? -1) - (this.lastSent[y.key] ?? -1))[0];
+      if (!turn) continue;
+      const portions = Math.floor(this.owed[turn.key]!);
+      this.pieces.push({ id: this.next++, leg: 0, t: 0, portions, ...turn.load });
+      this.owed[turn.key]! -= portions;
+      this.sent[turn.key] = (this.sent[turn.key] ?? 0) + portions;
+      this.left[way] = this.now;
+      this.lastSent[turn.key] = this.now;
     }
   }
 
