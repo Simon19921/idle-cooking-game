@@ -158,6 +158,24 @@ async function firstTenMinutes(lang: string) {
   await context.close();
 }
 
+/** Closes the page right after a tap, again and again: each tap must still be there on opening it again. */
+async function closeAtAnyMoment() {
+  const context = await browser.newContext(PHONE);
+  const coins = (page: Page) => page.evaluate(() => Number.parseFloat(document.querySelector('.ll-top')?.textContent ?? ''), undefined);
+  for (let round = 0; round < 8; round++) {
+    const page = await context.newPage();
+    listen(page);
+    await page.goto(`${url}?lang=en`);
+    await page.waitForSelector('.ll-tap');
+    const found = await coins(page);
+    if (found !== round * 0.25) problems.push(`closed right after tap ${round}, the page came back with ${found} coins`);
+    await page.waitForTimeout(round * 130);
+    await page.evaluate(() => document.querySelector<HTMLButtonElement>('.ll-tap')?.click(), undefined);
+    await page.close();
+  }
+  await context.close();
+}
+
 /** Every dish strong, with fast steps: the busiest kitchen of a place. */
 function strongKitchen(): State {
   let s: State = { ...newGame(data, 3), coins: num(1e30), earned: num(1e30) };
@@ -202,6 +220,12 @@ async function frameCost() {
   console.log(`a frame of the busiest kitchen: ${ms.toFixed(1)} ms of script, over ${frames} frames`);
   if (!(ms < FRAME_MS)) problems.push(`a frame costs ${ms.toFixed(1)} ms of script, not under ${FRAME_MS} ms`);
   await look(page, 'en-strong');
+  // Moves on to the next place: the second tap says yes, and the screen welcomes the player there.
+  for (let i = 0; i < 2; i++) await page.evaluate(() => document.querySelector<HTMLButtonElement>('.ll-postcard .ll-btn')?.click(), undefined);
+  await page.waitForTimeout(500);
+  const arrived = await page.evaluate(() => ({ there: !!document.querySelector<HTMLElement>('.ll-arrival')?.offsetParent, top: scrollY }), undefined);
+  if (!arrived.there || arrived.top !== 0) problems.push(`after moving on, the welcome ${arrived.there ? 'shows' : 'does not show'} and the page is ${arrived.top} px down`);
+  await look(page, 'en-arrival');
   await context.close();
 }
 /** The newest saved file, read from a page of the same address that doesn't run the game. */
@@ -217,7 +241,7 @@ async function otherPage(context: Context): Promise<{ name: string; value: strin
 }
 
 try {
-  await Promise.all([firstTenMinutes('en'), firstTenMinutes('fr')]);
+  await Promise.all([firstTenMinutes('en'), firstTenMinutes('fr'), closeAtAnyMoment()]);
   await frameCost(); // alone, so that nothing else slows it
 } finally {
   await browser.close();

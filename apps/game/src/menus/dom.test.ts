@@ -68,3 +68,18 @@ test('a button that is not there is not seen either: the style of buttons never 
   expect(owned.length).toBeGreaterThan(0);
   for (const b of owned) expect(getComputedStyle(b).display).toBe('none');
 });
+
+test('after a clean-out, the screen says where the player is and how its rule works, until they read it', () => {
+  const p = page({ ...newGame(data, 1), coins: num(1e30), earned: num(1e40), stars: num(1) });
+  const arrival = document.querySelector<HTMLElement>('.ll-arrival')!;
+  expect(arrival.hidden).toBe(true);
+  const go = () => p.buttons().find((b) => b.closest('.ll-postcard'));
+  expect(document.querySelector('.ll-postcard')?.textContent).toContain('Next place: Bakery');
+  go()?.click();
+  go()?.click();
+  expect(arrival.hidden).toBe(false);
+  expect(arrival.textContent).toContain('Welcome to: Bakery');
+  expect(arrival.textContent).toContain('Dough rests in the oven');
+  arrival.querySelector('button')?.click();
+  expect(arrival.hidden).toBe(true);
+});

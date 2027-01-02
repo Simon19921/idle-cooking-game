@@ -113,8 +113,8 @@ export const events = z.array(z.discriminatedUnion('kind', [
   z.strictObject({ id, kind: z.literal('season'), from: day, days: count.max(60) }),
 ])).refine((rows) => new Set(rows.map((r) => r.id)).size === rows.length, 'has the same id twice');
 
-/** The shapes the app knows how to cut out of paper. A new one needs drawing code; a new dish doesn't. */
-export const SHAPES = ['loaf', 'slice', 'board', 'pot', 'bowl', 'tray', 'dome', 'plate'] as const;
+/** The shapes the app knows how to cut out of paper. `missing` is the marked placeholder of art still to draw, never an invented picture. A new one needs drawing code; a new dish doesn't. */
+export const SHAPES = ['loaf', 'slice', 'board', 'pot', 'bowl', 'tray', 'dome', 'plate', 'missing'] as const;
 const shape = z.enum(SHAPES);
 const ms = z.int().min(1);
 const ascending = (m: number[]) => m.every((v, i) => i === 0 || v > (m[i - 1] ?? v));

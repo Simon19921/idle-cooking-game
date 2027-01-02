@@ -20,7 +20,7 @@ const STYLE = `
 .ll-btn:active:not(:disabled){transform:translateY(1px);background:#efe2c6}
 .ll-btn:disabled{border-style:dashed;color:#7d6c63;background:transparent}
 .ll-btn .d{font-weight:normal;font-size:.9rem}
-.ll-tap{width:100%;min-height:64px;font-size:1.25rem}
+.ll-tap,.ll-start{width:100%;min-height:64px;font-size:1.25rem}
 .ll-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:6px 0;border-top:1px dotted rgba(43,28,24,.4)}
 .ll-row:first-of-type{border-top:0}
 .ll-row>.ll-btn{margin-left:auto}
@@ -39,9 +39,10 @@ const STYLE = `
 .ll-chip i{width:14px;height:14px;box-sizing:border-box;border:1.5px solid #2b1c18;border-radius:50%;flex:none}
 .ll-meter{height:10px;border:1px solid #2b1c18;border-radius:5px;margin:8px 0 4px;overflow:hidden}
 .ll-meter i{display:block;height:100%;background:#2b1c18}
+.ll-arrival{margin-bottom:12px}
 .ll-joke{font-style:italic}
 .ll-postcard{margin-top:10px;padding:10px;border:2px dashed #8a7a70;border-radius:4px;background:#f4ede0;color:#6b5d55;display:flex;flex-direction:column;gap:8px}
-.ll-setting{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px 24px}
+.ll-setting{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 12px}
 .ll-setting input{width:24px;height:24px}
 .ll-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 `;
@@ -94,6 +95,7 @@ export class MenusView {
       style.textContent = STYLE;
     }
     this.buildTop();
+    this.buildArrival();
     this.buildTicket();
     this.buildUpgrades();
     this.buildLine();
@@ -179,6 +181,43 @@ export class MenusView {
     });
   }
 
+  /** After a clean-out: where the player is now, and what is different there. Gone once read. */
+  private buildArrival() {
+    const { box, head } = this.panel(undefined, this.order);
+    box.classList.add('ll-arrival');
+    box.setAttribute('role', 'status');
+    const title = make('span', '', head);
+    const lap = make('span', '', head);
+    const rules = make('div', '', box);
+    const start = this.button('ll-start', box);
+    let read: number | undefined;
+    this.fill.push(({ place }) => {
+      // Opening the game is no arrival: only a change of place while it is played is.
+      read ??= place.index;
+      box.hidden = place.index === read;
+      if (box.hidden) return;
+      write(title, place.arrived);
+      write(lap, place.lap);
+      this.fillRules(rules, place.rules);
+      this.setButton(start, { label: place.start, detail: '', enabled: true }, () => {
+        read = place.index;
+        this.render();
+      });
+    });
+  }
+
+  private fillRules(list: HTMLElement, rules: Menus['place']['rules']) {
+    this.rows(list, rules, (r) => r.name, (row) => {
+      const info = make('div', 'll-info', row);
+      make('span', 'll-name', info);
+      make('span', 'll-small', info);
+    }, (row, r) => {
+      const [name, how] = (row.firstElementChild as HTMLElement).children as unknown as [HTMLElement, HTMLElement];
+      write(name, r.name);
+      write(how, r.how);
+    });
+  }
+
   private buildTicket() {
     const { box, head } = this.panel(undefined, this.order);
     const title = make('span', '', head);
@@ -255,6 +294,7 @@ export class MenusView {
     const meter = make('div', 'll-meter', box);
     const fillBar = make('i', '', meter);
     const said = make('div', 'll-small', box);
+    const compost = make('div', 'll-small', box);
     this.fill.push((m) => {
       box.hidden = !m.fridge;
       if (!m.fridge) return;
@@ -280,6 +320,7 @@ export class MenusView {
       });
       fillBar.style.width = `${Math.round(f.share * 100)}%`;
       write(said, `${f.meter} · ${f.factor}`);
+      write(compost, f.compost);
     });
   }
 
@@ -311,19 +352,25 @@ export class MenusView {
 
   private buildGoals() {
     const { box, head } = this.panel();
+    const here = make('div', 'll-name', box);
+    const rules = make('div', '', box);
     const next = make('p', 'll-name', box);
     const card = make('div', 'll-postcard', box);
     const title = make('span', 'll-name', card);
     const condition = make('span', 'll-small', card);
+    const star = make('span', 'll-small', card);
     const go = this.button('', card);
     this.fill.push((m) => {
       box.hidden = !m.goals;
       if (!m.goals) return;
       const g = m.goals;
       write(head, g.title);
+      write(here, `${m.place.here} · ${m.place.lap}`);
+      this.fillRules(rules, m.place.rules);
       write(next, g.next ?? '');
       write(title, g.postcard.title);
       write(condition, g.postcard.condition);
+      write(star, g.postcard.star);
       // Packing up leaves coins and dishes behind: a second tap says yes.
       const armed = performance.now() < this.armedUntil;
       const shown = armed && g.postcard.go.enabled ? { ...g.postcard.go, detail: this.words('postcard.confirm') } : g.postcard.go;

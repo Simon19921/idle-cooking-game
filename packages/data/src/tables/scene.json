@@ -11,7 +11,10 @@
   "dishes": [
     { "id": "toast", "prep": "loaf", "cook": "slice", "serve": "plate", "leftover": "slice", "colour": "#d9a45b" },
     { "id": "soup", "prep": "board", "cook": "pot", "serve": "bowl", "leftover": "bowl", "colour": "#c8642c" },
-    { "id": "roast", "prep": "board", "cook": "tray", "serve": "dome", "leftover": "slice", "colour": "#8a4b2a" }
+    { "id": "roast", "prep": "board", "cook": "tray", "serve": "dome", "leftover": "slice", "colour": "#8a4b2a" },
+    { "id": "pie", "prep": "missing", "cook": "missing", "serve": "missing", "leftover": "missing", "colour": "#e6e0d2" },
+    { "id": "pasta", "prep": "missing", "cook": "missing", "serve": "missing", "leftover": "missing", "colour": "#e6e0d2" },
+    { "id": "curry", "prep": "missing", "cook": "missing", "serve": "missing", "leftover": "missing", "colour": "#e6e0d2" }
   ],
   "helping": [
     { "id": "lean", "ms": 1200 },

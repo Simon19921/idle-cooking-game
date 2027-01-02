@@ -2,7 +2,7 @@
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
 import { atLeast, compare, mul, type Num, num } from '@leftover-lane/num';
-import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
+import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, placeAt, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
 
@@ -28,13 +28,15 @@ export type Menus = {
   /** The kitchen scene shows from the first cook on. */
   kitchen: boolean;
   wallet: { coins: string; rate: string | null; compost: string | null };
+  /** The place the player is in, and how its rules change the game. */
+  place: { index: number; here: string; arrived: string; start: string; lap: string; rules: { name: string; how: string }[] };
   ticket: { order: string; dish: string; tap: Button };
   /** `amount`: the button that changes how many levels a tap buys; this is the screen's own choice, not the game's. */
   upgrades: { title: string; amount: { label: string; choose: Amount }; dishes: DishRow[] } | null;
   line: { title: string; steps: StepRow[] } | null;
-  fridge: { title: string; leftovers: LeftoverRow[]; freshness: Record<keyof Freshness, string>; meter: string; factor: string; share: number } | null;
+  fridge: { title: string; leftovers: LeftoverRow[]; freshness: Record<keyof Freshness, string>; meter: string; factor: string; compost: string; share: number } | null;
   cards: { title: string; list: CardRow[] } | null;
-  goals: { title: string; next: string | null; postcard: { title: string; condition: string; go: Button } } | null;
+  goals: { title: string; next: string | null; postcard: { title: string; condition: string; star: string; go: Button } } | null;
 };
 
 /** The buying amounts, in the order a tap goes round them. */
@@ -94,6 +96,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
   }
   const goal = place.find((d) => levelOf(state.stations, d.id) === 0);
 
+  const here = placeAt(data, state.place);
   const out = cleanOut(state, data);
   // The stars the rules ask before the clean-out opens (docs/GAME-DESIGN.md#5-the-big-clean-out-moving-to-the-next-place).
   const need = out.need;
@@ -107,6 +110,14 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       coins: words('wallet.coins', { n: coins(state.coins) }),
       rate: compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
       compost: state.compost >= 1 || has('card') ? words('wallet.compost', { n: coins(num(Math.floor(state.compost))) }) : null,
+    },
+    place: {
+      index: here.index,
+      here: words('place.here', { place: words(`place.${here.id}`) }),
+      arrived: words('place.arrived', { place: words(`place.${here.id}`) }),
+      start: words('place.start'),
+      lap: words('passport.stamp', { n: here.lap }),
+      rules: here.rules.map((r) => ({ name: words(`rule.${r}`), how: words(`rule.${r}.how`) })),
     },
     ticket: {
       order: words('ticket.order'),
@@ -140,6 +151,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       freshness: { fresh: words('freshness.fresh'), good: words('freshness.good'), tired: words('freshness.tired') },
       meter: words('fridge.meter', { n: Math.floor(meterShare * 100) }),
       factor: words('fridge.factor', { n: short(meterFactor(state, data), words) }),
+      compost: words('fridge.compost'),
       share: meterShare,
     } : null,
     cards: has('card') ? {
@@ -161,8 +173,9 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       title: words('goals.title'),
       next: goal ? words('goals.next', { dish: name(goal.id) }) : null,
       postcard: {
-        title: words('postcard.title'),
+        title: words('postcard.title', { place: words(`place.${placeAt(data, state.place + 1).id}`) }),
         condition: words('postcard.condition', { need: coins(need), have: coins(out.stars) }),
+        star: words('postcard.star', { p: short(data.stations.stars.bonusPerStar * 100, words) }),
         go: {
           label: words('postcard.go'),
           detail: words('postcard.gain', { n: coins(out.stars), p: coins(mul(out.stars, data.stations.stars.bonusPerStar * 100)) }),

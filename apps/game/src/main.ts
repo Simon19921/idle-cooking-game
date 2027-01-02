@@ -4,6 +4,8 @@ import { data, type Language } from '@leftover-lane/data';
 import { type Action, slowest } from '@leftover-lane/rules';
 import type { Storage } from '@leftover-lane/services';
 import { Application } from 'pixi.js';
+// PixiJS writes some of its code while it runs; a page that forbids that (the private link, the Android app later) needs this version.
+import 'pixi.js/unsafe-eval';
 import { holdTheGame } from './lock.ts';
 import { FrameClock, Loop } from './loop.ts';
 import { MenusView } from './menus/dom.ts';
@@ -13,6 +15,7 @@ import { KitchenView } from './scene/draw.ts';
 import { HEIGHT, WIDTH } from './scene/layout.ts';
 import { KitchenScene, type Options } from './scene/model.ts';
 import { browserClock } from './services.ts';
+import { soundOf, Sounds } from './sound.ts';
 import { startSession, watchPage } from './session.ts';
 import { webStorage } from './storage.ts';
 
@@ -23,19 +26,28 @@ const FPS_KITCHEN = 60;
 const FPS_NO_KITCHEN = 10;
 /** Where the "less movement" choice is kept: outside the saved game's files (storage.ts names them leftover-lane/...). */
 const LESS_KEY = 'leftover-lane.less-movement';
+const SOUND_KEY = 'leftover-lane.sound';
 
 const query = new URLSearchParams(location.search);
 const language: Language = (query.get('lang') ?? navigator.language).startsWith('fr') ? 'fr' : 'en';
 const words = wordsFor(data, language);
 document.documentElement.lang = language;
 
-const remembered = (() => {
+const recall = (key: string) => {
   try {
-    return localStorage.getItem(LESS_KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
-})();
+};
+const remember = (key: string, value: string) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Not kept: the choice still holds for this visit.
+  }
+};
+const remembered = recall(LESS_KEY);
 const options: Options = {
   motion: query.has('less') || remembered === 'less' || (remembered === null && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'less' : 'full',
   light: query.has('light'),
@@ -68,7 +80,10 @@ const game = await startSession({ storage, clock: browserClock, data, seed });
 const loop = new Loop(game.start, data);
 game.play(loop);
 watchPage(game, { win: window, doc: document });
-const act = (action: Action) => void loop.act(action);
+const sounds = new Sounds(recall(SOUND_KEY) === 'on');
+const act = (action: Action) => {
+  if (!loop.act(action)) sounds.play(soundOf(action));
+};
 
 const scene = new KitchenScene(data);
 const app = new Application();
@@ -85,23 +100,29 @@ told.className = 'll-sr';
 const menus = new MenusView(data, words, () => loop.state, act);
 const notice = new NoticeView(game, words);
 
-// The "less movement" setting: it shows with the kitchen, since nothing moves before.
-const less = document.createElement('label');
-less.className = 'll-setting';
-const box = document.createElement('input');
-box.type = 'checkbox';
-box.checked = options.motion === 'less';
-box.addEventListener('change', () => {
-  options.motion = box.checked ? 'less' : 'full';
-  try {
-    localStorage.setItem(LESS_KEY, options.motion);
-  } catch {
-    // Not kept: the choice still holds for this visit.
-  }
+// The settings show with the kitchen: nothing moves before.
+const settings = document.createElement('div');
+const setting = (key: string, on: boolean, change: (on: boolean) => void) => {
+  const row = document.createElement('label');
+  row.className = 'll-setting';
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.checked = on;
+  box.addEventListener('change', () => change(box.checked));
+  row.append(box, words(key));
+  settings.append(row);
+};
+setting('setting.sound', sounds.on, (on) => {
+  sounds.on = on;
+  sounds.play('coin'); // so that the player hears what was turned on
+  remember(SOUND_KEY, on ? 'on' : 'off');
 });
-less.append(box, words('setting.less-movement'));
+setting('setting.less-movement', options.motion === 'less', (on) => {
+  options.motion = on ? 'less' : 'full';
+  remember(LESS_KEY, options.motion);
+});
 // The order stays above the kitchen: when the kitchen appears, the button being tapped does not move.
-root.append(menus.top, notice.box, menus.order, app.canvas, told, menus.panels, less);
+root.append(menus.top, notice.box, menus.order, app.canvas, told, menus.panels, settings);
 
 let kitchen = false;
 const refresh = () => {
@@ -110,8 +131,8 @@ const refresh = () => {
   kitchen = m.kitchen;
   // `hidden` alone loses to the inline display rule of the canvas.
   app.canvas.style.display = m.kitchen ? 'block' : 'none';
-  less.style.display = m.kitchen ? '' : 'none';
-  told.textContent = m.kitchen ? `${words('scene.slowest')}: ${words(`step.${slowest(loop.state, data)}`)}` : '';
+  settings.style.display = m.kitchen ? '' : 'none';
+  told.textContent = m.kitchen ? `${m.place.here}. ${words('scene.slowest')}: ${words(`step.${slowest(loop.state, data)}`)}` : '';
   app.ticker.maxFPS = m.kitchen ? FPS_KITCHEN : FPS_NO_KITCHEN;
 };
 refresh();

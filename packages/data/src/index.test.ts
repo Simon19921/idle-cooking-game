@@ -54,3 +54,10 @@ test.each<[string, Break, string]>([
   expect(problems).toHaveLength(1);
   expect(problems[0]).toContain(said);
 });
+
+test('a dish whose art is still to draw has the marked placeholder in every shape, never a mix', () => {
+  for (const d of data.scene.dishes) {
+    const missing = [d.prep, d.cook, d.serve, d.leftover].filter((s) => s === 'missing').length;
+    expect([0, 4], d.id).toContain(missing);
+  }
+});
