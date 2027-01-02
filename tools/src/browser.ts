@@ -8,7 +8,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { data } from '@leftover-lane/data';
 import { num } from '@leftover-lane/num';
-import { type Action, apply, newGame, step, type State } from '@leftover-lane/rules';
+import { type Action, apply, newGame, step, type State, TICKS } from '@leftover-lane/rules';
 import { decode, encode } from '@leftover-lane/save';
 import { build, preview } from 'vite';
 import { finish, root } from './files.ts';
@@ -113,6 +113,7 @@ async function firstTenMinutes(lang: string) {
   await page.goto(`${url}?lang=${lang}`);
   await page.waitForSelector('.ll-tap');
   let tapTop: number | undefined;
+  let played = 0;
   const seen: Record<string, number> = { ticket: 0 };
   await look(page, `${lang}-ticket`);
   // Eleven minutes, then on to the latest moment the reveal table allows: the guests' tips differ from game to game.
@@ -128,6 +129,7 @@ async function firstTenMinutes(lang: string) {
       seen[piece] = ms / 1000;
       await look(page, `${lang}-${piece}`);
     }
+    played += 500;
     await page.clock.fastForward(500); // one frame: the game counts the whole half second
   }
   await look(page, `${lang}-eleven-minutes`);
@@ -159,7 +161,9 @@ async function firstTenMinutes(lang: string) {
   const after = await coins();
   const kept = await savedGame(page);
   console.log(`closed and opened again (${lang}): "${before}", then "${after}"`);
-  if (!kept || kept.ticks < 6000) problems.push(`${lang}: the game closed after eleven minutes came back with ${kept?.ticks ?? 0} ticks`);
+  // What was really played, less two seconds: the clock also runs a little between two steps.
+  const least = (played / 1000 - 2) * TICKS;
+  if (!kept || kept.ticks < least) problems.push(`${lang}: the game was closed after ${played / 1000} s and came back with ${(kept?.ticks ?? 0) / TICKS} s`);
   await context.close();
 }
 
@@ -167,13 +171,14 @@ async function firstTenMinutes(lang: string) {
 async function closeAtAnyMoment() {
   const context = await browser.newContext(PHONE);
   const coins = (page: Page) => page.evaluate(() => Number.parseFloat(document.querySelector('.ll-top')?.textContent ?? ''), undefined);
+  const tap = (data.stations.stations[0]?.income ?? 0) * data.kitchen.handmade;
   for (let round = 0; round < 8; round++) {
     const page = await context.newPage();
     listen(page);
     await page.goto(`${url}?lang=en`);
     await page.waitForSelector('.ll-tap');
     const found = await coins(page);
-    if (found !== round * 0.25) problems.push(`closed right after tap ${round}, the page came back with ${found} coins`);
+    if (found !== round * tap) problems.push(`closed right after tap ${round}, the page came back with ${found} coins`);
     await page.waitForTimeout(round * 130);
     await page.evaluate(() => document.querySelector<HTMLButtonElement>('.ll-tap')?.click(), undefined);
     await page.close();

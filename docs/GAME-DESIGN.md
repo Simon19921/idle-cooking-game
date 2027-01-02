@@ -67,7 +67,7 @@ Six places at launch. Each has six dishes, its own cut-paper scenery, and **one 
 |---|---|---|
 | 1 | **Corner Kitchen** | None: it teaches the line, freshness and leftovers |
 | 2 | **Bakery** | *Rise:* dough rests before baking. Portions come in big batches, so the order in which you start them matters |
-| 3 | **Harbour Grill** | *Tide:* the catch ages twice as fast, but sells for double while fresh |
+| 3 | **Harbour Grill** | *Tide:* the catch ages twice as fast, but sells for more while fresh |
 | 4 | **Mountain Hut** | *Frost:* the freezer is free and large, but thawing takes a step of its own |
 | 5 | **Night Market** | *Crowd:* guests come in waves. Stock up between them |
 | 6 | **Banquet Hall** | *Full table:* dishes sell as a set, so the weakest station holds back the feast |

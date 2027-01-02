@@ -1,6 +1,6 @@
 # Leftover Lane
 
-An idle cooking game for Android (name chosen 2026-12-26), somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. The project is set up and its checks run; there is **nothing to play yet**.
+An idle cooking game for Android (name chosen 2026-12-26), somewhere between **Eatventure**, **Universal Paperclips** and **Steelborn: Tank Idle RPG**, using ideas from the Kitchen Inventory app. The first version plays in a browser; the Android app comes later.
 
 ## Install and run
 You need [Node.js](https://nodejs.org/en/download) 24 or newer.
@@ -9,12 +9,13 @@ You need [Node.js](https://nodejs.org/en/download) 24 or newer.
 3. Install: `npm install`
 4. Run every check: `npm run check`
 5. Open the game in a browser: `npm start`, then the address it shows
+6. Play its first ten minutes by script, where Playwright is installed: `npm run browser`
 
 ## What is where
 | Folder | Holds |
 |---|---|
-| `packages/` | The game's parts: numbers, data, rules, saves, services, robot player (empty for now) |
-| `apps/game/` | The game's screens (one line of text for now) |
+| `packages/` | The game's parts: numbers, data, rules, saves, services, robot player |
+| `apps/game/` | The game's screens: the kitchen, the menus, sound |
 | `tools/` | The checks, and the [back-office kit](tools/kit/README.md) |
 | `ops/` | [The back office](ops/README.md): policy, work orders, ledger, reports |
 | `knowledge/` | [Verified facts](knowledge/README.md) |
