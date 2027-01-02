@@ -95,10 +95,12 @@ function lookAndPress() {
   const cards = rows.filter((r) => r.querySelector('.ll-joke'));
   // First a card, then the newest dish, then a step of the line, and the hand while nothing cooks.
   const wish = [...cards.flatMap((r) => buttons(r)), ...dishes.reverse().flatMap((r) => buttons(r)), ...buttons(document.querySelector('.ll-step.slow') ?? undefined)][0];
+  // The bar of the panel that says what opens the upgrades is not the fridge's.
+  const meters = [...document.querySelectorAll<HTMLElement>('.ll-meter')].filter((m) => !m.closest('.ll-soon'));
   const rate = document.querySelector('.ll-top small')?.textContent ?? '';
   if (wish) wish.click();
   else if (!rate) document.querySelector<HTMLButtonElement>('.ll-tap')?.click();
-  return { tapTop: document.querySelector('.ll-tap')?.getBoundingClientRect().top ?? 0, dishes: dishes.length, line: !!document.querySelector<HTMLElement>('.ll-steps')?.offsetParent, fridge: !!document.querySelector<HTMLElement>('.ll-meter')?.offsetParent, cards: cards.length, goals: !!document.querySelector<HTMLElement>('.ll-postcard')?.offsetParent };
+  return { tapTop: document.querySelector('.ll-tap')?.getBoundingClientRect().top ?? 0, dishes: dishes.length, line: !!document.querySelector<HTMLElement>('.ll-steps')?.offsetParent, fridge: meters.some((m) => m.offsetParent), cards: cards.length, goals: !!document.querySelector<HTMLElement>('.ll-postcard')?.offsetParent };
 }
 
 /** How far from its design time a piece may show, in seconds. */
