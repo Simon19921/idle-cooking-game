@@ -14,9 +14,11 @@ export const SAVE_EVERY_MS = 5_000;
 /** Time away on coming back to the page is told to the player only from this long; shorter, it is paid without a word. */
 export const TELL_AWAY_FROM_MS = 60_000;
 const HOUR = 3_600_000;
+/** No dish cooks by itself yet, so time away earns nothing. */
+const idle = (s: State) => Object.values(s.stations).every((level) => !level);
 
-/** What time away gave: `paid` milliseconds turned into `coins`, and `held` milliseconds waiting for a time check (rule 4). */
-export type Away = { coins: Num; paid: number; held: number };
+/** What time away gave: `paid` milliseconds turned into `coins`, and `held` milliseconds waiting for a time check (rule 4). `idle`: no dish cooked by itself. */
+export type Away = { coins: Num; paid: number; held: number; idle: boolean };
 
 /**
  * What the player must know about saving, or null when all is well.
@@ -100,7 +102,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
     const r = comeBack(base.time, reading);
     mark = r.mark;
     start = away(base.state, r.paid, data);
-    told = r.paid > 0 || mark.held > 0 ? { coins: sub(start.coins, base.state.coins), paid: r.paid, held: mark.held } : null;
+    told = r.paid >= TELL_AWAY_FROM_MS || mark.held > 0 ? { coins: sub(start.coins, base.state.coins), paid: r.paid, held: mark.held, idle: idle(base.state) } : null;
     if (loaded !== 'unavailable' && loaded.kind === 'ok' && loaded.lost > 0) problem = 'older copy';
   } else {
     mark = resume(null, reading, cap).mark;
@@ -125,7 +127,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
     const after = away(before, paid, data);
     if (game) game.replace(after);
     else start = after;
-    if (paid >= tellFrom) told = { coins: sub(after.coins, before.coins), paid, held: mark.held };
+    if (paid >= tellFrom) told = { coins: sub(after.coins, before.coins), paid, held: mark.held, idle: idle(before) };
   }
   /** Moves the mark to now. Gives the time away in it: what the phone slept, in the browser test version. */
   function moveMark(): { elapsed: number; slept: number } {

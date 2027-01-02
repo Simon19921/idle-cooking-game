@@ -316,7 +316,7 @@ test('every text of the notice has its words in both languages', () => {
     const words = wordsFor(data, language);
     const keys = ['time.hours-minutes', 'time.minutes', 'notice.away', 'notice.held', 'notice.idle', 'notice.seen', 'notice.broken', 'notice.start-again', 'notice.start-failed', 'notice.newer', 'notice.not-saving', 'notice.reloaded', 'notice.older-copy', 'notice.found'];
     for (const k of keys) expect(words.has(k), k).toBe(true);
-    const n = noticeOf({ away: { coins: num(1234), paid: 2 * HOUR + 5 * 60_000, held: 45 * 60_000 }, problem: null }, words);
+    const n = noticeOf({ away: { coins: num(1234), paid: 2 * HOUR + 5 * 60_000, held: 45 * 60_000, idle: false }, problem: null }, words);
     expect(n?.lines.join(' ')).toMatch(language === 'en' ? /2 h 05 min.*1\.23K.*45 min/ : /2 h 05 min.*1,23k.*45 min/);
   }
 });
@@ -417,5 +417,17 @@ test('a page that stood still without being hidden loses nothing: the frame brin
 
 test('time away with nothing cooking by itself says why it earned nothing', () => {
   const words = wordsFor(data, 'en');
-  expect(noticeOf({ away: { coins: num(0), paid: HOUR, held: 0 }, problem: null }, words)?.lines[0]).toContain('Nothing cooks by itself yet');
+  expect(noticeOf({ away: { coins: num(0), paid: HOUR, held: 0, idle: true }, problem: null }, words)?.lines[0]).toContain('Nothing cooks by itself yet');
+});
+
+test('opening the game again after a few seconds pays them without a word', async () => {
+  const storage = new FakeStorage();
+  const clock = new FakeClock({ browser: true });
+  const first = await open(storage, clock);
+  first.loop.replace(earning());
+  await first.session.save();
+  clock.restart(20_000);
+  const back = await visit(storage, clock);
+  expect(back.start).toEqual(away(earning(), 20_000, data));
+  expect(back.away).toBeNull();
 });

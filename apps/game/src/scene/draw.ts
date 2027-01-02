@@ -28,8 +28,17 @@ export function readable(on: number): number {
   return ink > white ? INK : 0xffffff;
 }
 
+/**
+ * Half a disc, as points: the lower half with `way` 1, the upper with -1. Not PixiJS's `arc`, which repeats the point it starts from:
+ * the outline then has a corner that is no number, and a phone draws it as a line across the kitchen.
+ */
+function half(x: number, y: number, radius: number, way: 1 | -1): number[] {
+  const parts = 16;
+  return Array.from({ length: parts + 1 }, (_, i) => (i / parts) * Math.PI).flatMap((a) => [x + radius * Math.cos(a), y + way * radius * Math.sin(a)]);
+}
+
 /** Cuts one shape out of paper: a shadow on the layer behind, the piece, and its darker edge. */
-function cut(shape: Shape, colour: number): GraphicsContext {
+export function cut(shape: Shape, colour: number): GraphicsContext {
   const g = new GraphicsContext();
   const edge = { width: 1.5, color: darker(colour, 0.55) };
   const both = (draw: (dx: number, dy: number) => void) => {
@@ -55,7 +64,7 @@ function cut(shape: Shape, colour: number): GraphicsContext {
       g.roundRect(-13, -12, 26, 3, 1).fill(darker(colour, 0.6));
       break;
     case 'bowl':
-      both((x, y) => g.moveTo(-10 + x, -4 + y).lineTo(10 + x, -4 + y).arc(x, -4 + y, 10, 0, Math.PI).closePath());
+      both((x, y) => g.poly(half(x, -4 + y, 10, 1)));
       g.ellipse(0, -4, 9, 2).fill(darker(colour, 0.8));
       break;
     case 'tray':
@@ -63,7 +72,7 @@ function cut(shape: Shape, colour: number): GraphicsContext {
       g.ellipse(0, -6, 8, 5).fill(colour).stroke(edge);
       break;
     case 'dome':
-      both((x, y) => g.moveTo(-11 + x, 2 + y).arc(x, 2 + y, 11, Math.PI, 0).closePath());
+      both((x, y) => g.poly(half(x, 2 + y, 11, -1)));
       g.roundRect(-13, 1, 26, 3, 1).fill(0xd8d2c4).circle(0, -10, 2).fill(0xbdb5a4);
       break;
     case 'missing':

@@ -3,10 +3,33 @@
 import { data } from '@leftover-lane/data';
 import { num } from '@leftover-lane/num';
 import { apply, newGame, type State } from '@leftover-lane/rules';
+import { buildLine, type Container, Graphics, type GraphicsContext, type Polygon } from 'pixi.js';
 import { expect, test } from 'vitest';
 import { Loop } from '../loop.ts';
-import { KitchenView, readable } from './draw.ts';
+import { cut, KitchenView, readable } from './draw.ts';
 import { KitchenScene, type Options } from './model.ts';
+
+/** How many corners of the outlines are no number, as when a path holds the same point twice: a phone draws those as lines across the screen. */
+function strayPoints(ctx: GraphicsContext): number {
+  let stray = 0;
+  for (const i of ctx.instructions) {
+    if (i.action !== 'stroke') continue;
+    for (const { shape } of i.data.path.shapePath.shapePrimitives) {
+      if (shape.type !== 'polygon') continue;
+      const corners: number[] = [];
+      const { points, closePath } = shape as Polygon;
+      buildLine(points, i.data.style, false, closePath, corners, []);
+      stray += corners.filter((n) => !Number.isFinite(n)).length;
+    }
+  }
+  return stray;
+}
+const drawings = (c: Container): Graphics[] => [...(c instanceof Graphics ? [c] : []), ...c.children.flatMap((k) => drawings(k as Container))];
+
+test('no outline of a piece sends a line across the kitchen', () => {
+  const shapes = ['loaf', 'slice', 'board', 'pot', 'bowl', 'tray', 'dome', 'missing', 'plate', ...data.scene.dishes.flatMap((d) => [d.prep, d.cook, d.serve, d.leftover])] as const;
+  for (const shape of new Set(shapes)) expect(strayPoints(cut(shape, 0xc8642c)), shape).toBe(0);
+});
 
 test('every pose, shape and ticket can be drawn, in both languages and both settings', () => {
   let s: State = { ...newGame(data, 1), coins: num(1e30) };
@@ -34,6 +57,7 @@ test('every pose, shape and ticket can be drawn, in both languages and both sett
         c.pose = pose;
         view.draw(scene, loop.state, options);
       }
+      expect(drawings(view).reduce((n, g) => n + strayPoints(g.context), 0)).toBe(0);
       view.destroy({ children: true });
     }
   }

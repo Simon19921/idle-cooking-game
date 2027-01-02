@@ -1,6 +1,5 @@
 // A small notice above the kitchen: what time away gave, and anything the player must know about saving.
 // It only reads the session; its one button either says "seen" or asks the session to start again, as the player chose.
-import { compare, num } from '@leftover-lane/num';
 import { amount, type Words } from './menus/format.ts';
 import type { Away, Problem, Session } from './session.ts';
 
@@ -32,9 +31,8 @@ export function noticeOf({ away, problem }: { away: Away | null; problem: Proble
   const lines: string[] = [];
   if (problem) lines.push(words(PROBLEM[problem].text));
   if (away && away.paid > 0) {
-    const earned = compare(away.coins, num(0)) > 0;
     // Nothing cooked by itself: "0 coins" would read like a fault.
-    lines.push(earned ? words('notice.away', { n: amount(away.coins, words), time: duration(away.paid, words) }) : words('notice.idle', { time: duration(away.paid, words) }));
+    lines.push(away.idle ? words('notice.idle', { time: duration(away.paid, words) }) : words('notice.away', { n: amount(away.coins, words), time: duration(away.paid, words) }));
   }
   if (away && away.held >= 60_000) lines.push(words('notice.held', { time: duration(away.held, words) }));
   if (lines.length === 0) return null;
