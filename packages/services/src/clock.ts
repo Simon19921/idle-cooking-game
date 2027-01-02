@@ -79,6 +79,24 @@ export function resume(saved: TimeMark | null, r: Reading, cap: number): { mark:
   };
 }
 
+/** From how far behind the wall clock the game's "now" counts as a phone asleep; less waits, as a clock is often corrected by seconds. */
+export const ASLEEP_FROM_MS = 60_000;
+
+/**
+ * Browser test version only: pays time on the wall clock's word (the owner's yes, 2027-01-02, docs/DECISIONS.md). `mark` is up to date
+ * with `r`, from resume() or advance(). It pays the held time of a closed page, and the time a phone slept with the page open: the
+ * page's own clock sleeps too, so the game's "now" falls behind the wall clock.
+ * A phone that counts its starts is refused, whatever the caller says: in the real app, moving the clock never gives anything.
+ * The game's "now" moves to the wall clock, so the same hours are never paid twice, and a clock turned back pays nothing.
+ */
+export function payOnWallClock(mark: TimeMark, r: Reading, cap: number): { mark: TimeMark; paid: number } {
+  if (r.boots !== null || mark.boots !== null) return { mark, paid: 0 };
+  const asleep = r.wall - mark.highestTimeSeen;
+  const owed = mark.held > 0 ? mark.held : asleep >= ASLEEP_FROM_MS ? asleep : 0;
+  if (owed <= 0) return { mark, paid: 0 };
+  return { mark: { ...mark, highestTimeSeen: Math.max(mark.highestTimeSeen, r.wall), held: 0, heldSince: null, paidSinceHeld: 0 }, paid: Math.min(owed, Math.max(0, cap)) };
+}
+
 /** While the game runs: the milliseconds to give `rules.step` since the last mark, and the new mark. The wall clock plays no part (rule 1). */
 export function advance(mark: TimeMark, r: Reading): { mark: TimeMark; elapsed: number } {
   if (!sameRun(mark, r)) return { mark, elapsed: 0 }; // a restart goes through resume()

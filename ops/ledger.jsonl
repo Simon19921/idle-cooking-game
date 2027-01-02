@@ -1,0 +1,16 @@
+{"time":"2027-01-02T02:24:17.172Z","key":"private-link-2027-01-02","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T02:24:52.630Z","key":"private-link-2027-01-02","action":"internal_build","who":"session","result":"done","proof":"the page reads back as visible to the owner only"}
+{"time":"2027-01-02T02:35:41.114Z","key":"private-link-2027-01-02b","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T02:36:50.158Z","key":"private-link-2027-01-02b","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T02:48:49.327Z","key":"private-link-2027-01-02c","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T02:49:13.225Z","key":"private-link-2027-01-02c","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T02:51:48.197Z","key":"private-link-2027-01-02d","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T02:52:03.368Z","key":"private-link-2027-01-02d","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T02:56:20.687Z","key":"private-link-2027-01-02e","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T02:57:41.606Z","key":"private-link-2027-01-02e","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T03:04:02.558Z","key":"private-link-2027-01-02f","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T03:04:13.075Z","key":"private-link-2027-01-02f","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T03:59:40.771Z","key":"private-link-2027-01-02g","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T04:00:46.187Z","key":"private-link-2027-01-02g","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T04:20:19.329Z","key":"private-link-2027-01-02h","action":"internal_build","who":"session","result":"starting"}
+{"time":"2027-01-02T04:20:41.865Z","key":"private-link-2027-01-02h","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}

@@ -10,9 +10,12 @@ export type Words = {
   readonly language: Language;
 };
 
+/** French keeps a space before these signs: one that never breaks a line, so that no line starts with a colon. */
+const spaced = (text: string) => text.replace(/ (?=[:;!?%»])/g, '\u00a0');
+
 export function wordsFor(data: Data, language: Language): Words {
   const say = (key: string, values: Record<string, string | number> = {}) =>
-    (data.strings[key]?.[language] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : all));
+    spaced(data.strings[key]?.[language] ?? key).replace(/\{(\w+)\}/g, (all, name: string) => (Object.hasOwn(values, name) ? String(values[name]) : all));
   return Object.assign(say, { has: (key: string) => Object.hasOwn(data.strings, key), language });
 }
 
@@ -29,8 +32,9 @@ export function amount(n: Num, words: Words): string {
   }
   const group = e - (e % 3);
   const m = toNumber(div(n, pow(10, group)));
-  const short = point(String(cut(m, m < 10 ? 2 : m < 100 ? 1 : 0)));
+  // A hair under the next group still reads 999 of this one, never 1000.
+  const short = point(String(Math.min(999, cut(m, m < 10 ? 2 : m < 100 ? 1 : 0))));
   if (words.has(`num.e${group}`)) return short + words(`num.e${group}`);
   const lead = toNumber(div(n, pow(10, e)));
-  return `${point(cut(lead, 2).toFixed(2))}e${e}`;
+  return `${point(Math.min(9.99, cut(lead, 2)).toFixed(2))}e${e}`;
 }

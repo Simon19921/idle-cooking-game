@@ -17,7 +17,7 @@ The screen starts almost empty and grows. Each step below adds one thing.
 
 | When | What appears | Why it matters |
 |---|---|---|
-| 0:00 | One order ticket: "Toast". One button | Cooking by hand, one tap, one coin sound |
+| 0:00 | One order ticket: "Toast". One button, and a greyed hint of the upgrade row with the coins that open it | Cooking by hand, one tap, one coin sound |
 | 0:20 | Upgrade row | First purchase |
 | 1:10 | Soup, and the first cook | Automation is a reward |
 | 2:00 | The line: Prep → Cook → Serve, the slowest step marked | First real decision |
@@ -67,7 +67,7 @@ Six places at launch. Each has six dishes, its own cut-paper scenery, and **one 
 |---|---|---|
 | 1 | **Corner Kitchen** | None: it teaches the line, freshness and leftovers |
 | 2 | **Bakery** | *Rise:* dough rests before baking. Portions come in big batches, so the order in which you start them matters |
-| 3 | **Harbour Grill** | *Tide:* the catch ages twice as fast, but sells for double while fresh |
+| 3 | **Harbour Grill** | *Tide:* the catch ages twice as fast, but sells for more while fresh |
 | 4 | **Mountain Hut** | *Frost:* the freezer is free and large, but thawing takes a step of its own |
 | 5 | **Night Market** | *Crowd:* guests come in waves. Stock up between them |
 | 6 | **Banquet Hall** | *Full table:* dishes sell as a set, so the weakest station holds back the feast |

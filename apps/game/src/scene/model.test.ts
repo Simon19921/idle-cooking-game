@@ -203,6 +203,13 @@ describe('limits', () => {
     return { ...step(s, 3000, data), steps: { prep: 40, cook: 40, serve: 40 } };
   };
 
+  test('a new place starts with an empty counter', () => {
+    const { scene } = play(three(), 5);
+    expect(scene.pieces.length).toBeGreaterThan(0);
+    scene.update({ ...newGame(data, 1), place: 1 }, {}, 16, FULL);
+    expect(scene.pieces).toEqual([]);
+  });
+
   test('a strong kitchen stays under 150 moving pieces, and fewer on a slow phone', () => {
     for (const [options, most] of [[FULL, 150], [{ ...FULL, light: true }, data.scene.pieces.light]] as const) {
       const scene = new KitchenScene(data, seeded());

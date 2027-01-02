@@ -4,6 +4,13 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2027-01-02 | Before the upgrades open, their panel shows greyed and dashed, with the coins to earn and a bar of how far the player is | The owner asked for a hint: the first taps need a goal |
+| 2027-01-02 | The place's name is on the awning, and a welcome explains its rules after each move | Each place plays differently: the player must know why |
+| 2027-01-02 | Three sounds, made by the game itself: a wooden coin, rustling paper, a stamp | Cut paper sounds like what it is made of, and nothing has to be licensed |
+| 2027-01-02 | The kitchen shows the tickets of the three newest dishes | Six would be too small to read on a phone |
+| 2027-01-01 | The order and its button sit above the kitchen, and the coins stay on top while scrolling | The button being tapped must not move when the kitchen appears |
+| 2027-01-01 | The kitchen is a third lower: less empty wall | Two upgrades show under it without scrolling |
+| 2027-01-01 | Each recipe card says what it does, above its joke | A player should know what the coins buy |
 | 2026-12-30 | In 0.1 the guests' tips go straight to the coins; tapping them on the counter, as the design has it, comes with the counter items of 0.5, and the *Tip jar* card then collects them | A tip to tap needs something on the counter to tap, and a new field in the saved game; until then nothing a player could miss |
 | 2026-12-30 | Only one tab plays the game: a second one waits, with a line saying so, and goes on from the save once the first is closed | Two tabs saving in turn kept loading each other's game over their own, and purchases vanished |
 | 2026-12-30 | "Less movement" is remembered in the browser, apart from the saved game | A setting chosen once shouldn't have to be chosen at each visit |

@@ -26,7 +26,7 @@ This file adds to them, and wins where the two differ.
 ## Commands
 - **Node 24 first:** in a cloud session the default is Node 22, and the install refuses it. Put `export PATH=/opt/node24/bin:$PATH` before npm or node in each command.
 - `npm install`, then `npm run check`: every check (lint, types, tests, data, save guard, bot, knowledge, back office), in seconds. One alone: `npm run lint`, `npm run types`, `npm test`.
-- `npm start`: the game in a browser. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls. `npm run tour`: 20 laps of the tour and every early mix of rules, in about 5 minutes: run it after changing the rules or their tables.
+- `npm start`: the game in a browser. `npm run browser`: plays the first ten minutes in a real one at phone size and measures a frame, in under 2 minutes: run it after changing the screens, in a session that has Playwright. `npm run facts`: the facts to read again. `npm run report`: the status report. `npm run pace`: the robot player's 90 days, to see where progress stalls. `npm run tour`: 20 laps of the tour and every early mix of rules, in about 5 minutes: run it after changing the rules or their tables.
 - `npm run office -- …`: moves a work order, and goes around every outside action ([how](tools/kit/README.md#commands)).
 
 ## Back office
@@ -46,12 +46,12 @@ This file adds to them, and wins where the two differ.
 ## Game rules (from the owner's brief)
 - No forced ads: every ad is chosen by the player and gives a reward.
 - Offline first. Online features come later, depending on their cost.
-- Changing the phone's time or time zone never moves game time forward or back ([how](docs/ARCHITECTURE.md#game-time)).
+- Changing the phone's time or time zone never moves game time forward or back ([how](docs/ARCHITECTURE.md#game-time)). Only the browser test version believes the clock, for time away.
 - Original: keep the key ideas of the games that inspired it, never their names, art, text or music.
 - Android only for now.
 
 ## Git
-- The repo is public since Dec 27, 2026: anyone can read its files, commits, pull requests and reviews, so never write a personal detail or an unfixed security fault there. Its GitHub minutes are free, but GitHub doesn't block a merge here. Run the checks in the session, and never merge with one failing.
-- **Reviewers (owner requests 2026-12-26 and 2026-12-27):** independent Claudes review each pull request that isn't a draft and set the status **Claude approval**: one quick reviewer of the whole change on Sonnet, plus saved data, security and balance when their files change. Documents only are approved without a reviewer; the label `full-review` asks for all of them. They live in [claude-tools](https://github.com/Simon19921/claude-tools); which ones look here is in `.github/claude-review.json`, and this game's own points are in `.claude/skills/my-review-*`. Never merge without that approval on the exact commit, though GitHub doesn't enforce it here. Each review uses the owner's plan: keep a pull request a draft until it is ready, and push fixes together.
+- The repo is public since Dec 27, 2026: anyone can read its files, commits, pull requests and reviews, so never write a personal detail or an unfixed security fault there. Its GitHub minutes are free. GitHub refuses a merge into main without the `check` and **Second Look approval** statuses, or with a serious CodeQL alert. Still run the checks in the session, and never merge with one failing.
+- **Reviewers (owner requests 2026-12-26 and 2026-12-27):** independent Claudes review each pull request that isn't a draft and set the status **Claude approval**: one quick reviewer of the whole change on Sonnet, plus saved data, security and balance when their files change. Documents only are approved without a reviewer; the label `full-review` asks for all of them. They live in [claude-tools](https://github.com/Simon19921/claude-tools); which ones look here is in `.github/claude-review.json`, and this game's own points are in `.claude/skills/my-review-*`. Never merge without that approval on the exact commit: **Second Look approval** is the same answer, signed, and the one GitHub asks for. Each review uses the owner's plan: keep a pull request a draft until it is ready, and push fixes together.
 
 This file grows with the code: saved games, balance and purchases get their rules when they exist. A proposal is in `docs/research/11-claude-setup.md`, section 5.

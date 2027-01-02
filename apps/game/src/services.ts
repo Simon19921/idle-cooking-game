@@ -9,4 +9,7 @@ export const browserClock: Clock = {
   },
 };
 
+/** This build is the browser test version: coming back to a closed page pays. The Android app has its own services, without this. */
+export const payClosedPage = true;
+
 export const services = createFakes(browserClock);

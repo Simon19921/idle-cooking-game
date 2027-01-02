@@ -1,8 +1,8 @@
 // What the menus show, without drawing: worked out from the game, the tables and the language alone.
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
-import { atLeast, compare, mul, type Num, num, sub } from '@leftover-lane/num';
-import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
+import { atLeast, compare, mul, type Num, num, toNumber } from '@leftover-lane/num';
+import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, placeAt, slowest, speedOf, stationCost, type State, stepCost, TICKS } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
 
@@ -21,20 +21,24 @@ export type DishRow = {
 export type StepRow = { id: string; name: string; speed: string; slowest: boolean; buy: Button };
 export type Freshness = { fresh: number; good: number; tired: number };
 export type LeftoverRow = { id: string; label: string; counts: Freshness };
-export type CardRow = { id: string; name: string; joke: string; owned: boolean; buy: Button | null };
+export type CardRow = { id: string; name: string; effect: string; joke: string; owned: boolean; buy: Button | null };
 
 export type Menus = {
   shown: readonly PieceId[];
   /** The kitchen scene shows from the first cook on. */
   kitchen: boolean;
   wallet: { coins: string; rate: string | null; compost: string | null };
+  /** The place the player is in, and how its rules change the game. */
+  place: { index: number; here: string; arrived: string; start: string; lap: string; rules: { name: string; how: string }[] };
   ticket: { order: string; dish: string; tap: Button };
   /** `amount`: the button that changes how many levels a tap buys; this is the screen's own choice, not the game's. */
   upgrades: { title: string; amount: { label: string; choose: Amount }; dishes: DishRow[] } | null;
+  /** Before the upgrades show: what opens them, and how far the player is, so the first taps have a goal. */
+  soon: { title: string; hint: string; share: number } | null;
   line: { title: string; steps: StepRow[] } | null;
-  fridge: { title: string; leftovers: LeftoverRow[]; freshness: Record<keyof Freshness, string>; meter: string; factor: string; share: number } | null;
+  fridge: { title: string; leftovers: LeftoverRow[]; freshness: Record<keyof Freshness, string>; meter: string; factor: string; compost: string; share: number } | null;
   cards: { title: string; list: CardRow[] } | null;
-  goals: { title: string; next: string | null; postcard: { title: string; condition: string; go: Button } } | null;
+  goals: { title: string; next: string | null; postcard: { title: string; condition: string; star: string; go: Button } } | null;
 };
 
 /** The buying amounts, in the order a tap goes round them. */
@@ -44,12 +48,24 @@ export const nextAmount = (a: Amount): Amount => AMOUNTS[(AMOUNTS.indexOf(a) + 1
 
 /** What a tap on the order ticket brings now, as the rules work it out. */
 function tapGain(state: State, data: Data): Num {
-  const after = apply(state, { type: 'tap' }, data).state;
-  return sub(after.coins, state.coins);
+  // From an empty purse: the difference of two huge numbers would lose a small gain.
+  return apply({ ...state, coins: num(0) }, { type: 'tap' }, data).state.coins;
 }
 
 /** Two digits after the point at most, in the player's way of writing them. */
 const short = (n: number, words: Words) => String(Math.round(n * 100) / 100).replace('.', words('num.point'));
+
+/** What opens the upgrades, while they are still hidden: the coins to earn and how many are earned. */
+function upgradesSoon(state: State, data: Data, words: Words, open: boolean): Menus['soon'] {
+  const when = data.reveal.pieces.find((p) => p.id === 'upgrades')?.when;
+  if (open || when?.kind !== 'earned') return null;
+  const need = num(when.coins);
+  return {
+    title: words('upgrades.title'),
+    hint: words('upgrades.soon', { need: amount(need, words), have: amount(state.earned, words) }),
+    share: Math.max(0, Math.min(1, toNumber(state.earned) / toNumber(need))),
+  };
+}
 
 export function menus(state: State, data: Data, words: Words, buying: Amount = 1): Menus {
   const ids = shown(state, data);
@@ -72,12 +88,12 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     return {
       id,
       name: name(id),
-      level: words('dish.level', { n: level }),
+      level: level === 0 ? words('dish.new') : words('dish.level', { n: level }),
       note: open || !before ? null : words('dish.opens', { dish: name(before.id), n: data.kitchen.nextStationAt }),
       // The roast's piece is the one that shows leftovers, even if another dish left some before.
       leftover: has('roast') && left > 0 ? words(words.has(`leftover.${id}`) ? `leftover.${id}` : 'leftover.other', { n: left }) : null,
       buy: open && cost ? {
-        label: count === 1 ? words('dish.buy-one') : words('dish.buy', { n: count }),
+        label: level === 0 && count === 1 ? words('dish.open') : count === 1 ? words('dish.buy-one') : words('dish.buy', { n: count }),
         what: name(id),
         detail: coins(cost),
         action: { type: 'buy station', id, amount: buying },
@@ -94,6 +110,8 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
   }
   const goal = place.find((d) => levelOf(state.stations, d.id) === 0);
 
+  const here = placeAt(data, state.place);
+  const wait = Math.max(0, Math.ceil(state.ovenBell / TICKS));
   const out = cleanOut(state, data);
   // The stars the rules ask before the clean-out opens (docs/GAME-DESIGN.md#5-the-big-clean-out-moving-to-the-next-place).
   const need = out.need;
@@ -105,14 +123,24 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     kitchen: has('soup'),
     wallet: {
       coins: words('wallet.coins', { n: coins(state.coins) }),
-      rate: compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
-      compost: state.compost >= 1 ? words('wallet.compost', { n: coins(num(state.compost)) }) : null,
+      // Rise: the coins stand still until the batch comes out, so the oven says how much and when.
+      rate: here.rules.includes('rise') && compare(rate, 0) > 0 ? words('wallet.oven', { n: coins(state.oven), m: Math.floor(wait / 60), s: String(wait % 60).padStart(2, '0') }) : compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
+      compost: state.compost >= 1 || has('card') ? words('wallet.compost', { n: coins(num(Math.floor(state.compost))) }) : null,
+    },
+    place: {
+      index: here.index,
+      here: words('place.here', { place: words(`place.${here.id}`) }),
+      arrived: words('place.arrived', { place: words(`place.${here.id}`) }),
+      start: words('place.start'),
+      lap: words('passport.stamp', { n: here.lap }),
+      rules: here.rules.map((r) => ({ name: words(`rule.${r}`), how: words(`rule.${r}.how`) })),
     },
     ticket: {
       order: words('ticket.order'),
       dish: name(first),
       tap: { label: words('ticket.tap'), what: name(first), detail: words('wallet.gain', { n: coins(tapGain(state, data)) }), action: { type: 'tap' }, enabled: true },
     },
+    soon: upgradesSoon(state, data, words, has('upgrades')),
     upgrades: has('upgrades') ? {
       title: words('upgrades.title'),
       amount: { label: words('upgrades.amount', { n: words(AMOUNT_KEY[buying]) }), choose: nextAmount(buying) },
@@ -140,6 +168,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       freshness: { fresh: words('freshness.fresh'), good: words('freshness.good'), tired: words('freshness.tired') },
       meter: words('fridge.meter', { n: Math.floor(meterShare * 100) }),
       factor: words('fridge.factor', { n: short(meterFactor(state, data), words) }),
+      compost: words('fridge.compost'),
       share: meterShare,
     } : null,
     cards: has('card') ? {
@@ -150,6 +179,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
         return {
           id: c.id,
           name: words(`card.${c.id}`),
+          effect: c.job.kind === 'multiply' ? words('cards.multiply', { dish: name(c.job.target), n: short(c.job.by, words) }) : c.job.kind === 'story' ? '' : words(`cards.${c.job.what}`),
           joke: words(`card.${c.id}.joke`),
           owned,
           buy: owned ? null : { label: words('cards.buy'), what: words(`card.${c.id}`), detail: price, action: { type: 'buy card', id: c.id }, enabled: atLeast(state.coins, c.cost.coins) && state.compost >= c.cost.compost },
@@ -160,8 +190,9 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       title: words('goals.title'),
       next: goal ? words('goals.next', { dish: name(goal.id) }) : null,
       postcard: {
-        title: words('postcard.title'),
+        title: words('postcard.title', { place: words(`place.${placeAt(data, state.place + 1).id}`) }),
         condition: words('postcard.condition', { need: coins(need), have: coins(out.stars) }),
+        star: words('postcard.star', { p: short(data.stations.stars.bonusPerStar * 100, words) }),
         go: {
           label: words('postcard.go'),
           detail: words('postcard.gain', { n: coins(out.stars), p: coins(mul(out.stars, data.stations.stars.bonusPerStar * 100)) }),

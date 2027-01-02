@@ -85,6 +85,7 @@ export class KitchenScene {
   private readonly data: Data;
   private readonly random: () => number;
   private next = 1;
+  private place: number | null = null;
   private owed: Record<string, number> = {};
   private levels: Record<string, number> | null = null;
   private momentClock = 0;
@@ -123,11 +124,22 @@ export class KitchenScene {
   /** Moves the scene on by `ms`, as the kitchen is in `state`, sending what `flow` says. Reads both, changes neither. */
   update(state: Readonly<State>, flow: Flow, ms: number, options: Options): void {
     this.now += ms;
+    if (state.place !== this.place) this.moveIn(state.place);
     const shown = this.scene.dishes.filter((d) => levelOf(state.stations, d.id) > 0);
     this.react(state, ms, options);
     this.move(state, ms);
     this.send(state, flow, shown.map((d) => d.id), ms, options);
     this.pose(state, shown.length > 0, ms, options);
+  }
+
+  /** A new place starts with an empty counter: nothing of the old kitchen follows. */
+  private moveIn(place: number): void {
+    this.place = place;
+    this.pieces = [];
+    this.waves = [];
+    this.owed = {};
+    this.opened = {};
+    this.levels = null;
   }
 
   /** Tickets turn to colour, and the cooks jump or high-five, when a dish opens or reaches a milestone. */

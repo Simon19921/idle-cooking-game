@@ -1,13 +1,16 @@
-// Where things stand in the kitchen, in the scene's own units: 360 wide, as a phone in portrait, and 430 high.
+// Where things stand in the kitchen, in the scene's own units: 360 wide, as a phone in portrait, and low enough that
+// two upgrades still show under it on a screen 800 high.
 // Kept apart from the drawing, so that a test can follow a piece along the counter without a screen.
 import type { Leg, StepId } from './model.ts';
 
 export const WIDTH = 360;
-export const HEIGHT = 430;
+export const HEIGHT = 306;
 /** The top of the counter, where the pieces slide. */
-export const COUNTER = 300;
+export const COUNTER = 200;
 export const STATION_X: Record<StepId, number> = { prep: 92, cook: 186, serve: 280 };
-export const FRIDGE = { x: 30, y: 236 };
+export const FRIDGE = { x: 30, y: COUNTER - 64 };
+/** The dishes' tickets, on the front of the counter. */
+export const TICKET = { y: COUNTER + 58, height: 40 };
 /** Where the plates leave: the diners, past the right edge of the counter. */
 export const OUT = { x: 348, y: COUNTER - 6 };
 

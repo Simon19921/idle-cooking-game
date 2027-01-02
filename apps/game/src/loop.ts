@@ -58,8 +58,10 @@ export class Loop {
  */
 export class FrameClock {
   private last: number | null = null;
+  /** What the last frame was too long to bring, in milliseconds: the page stood still without being hidden, and the session pays it. */
+  missed = 0;
   private readonly longest: number;
-  /** `longest`: a frame never brings more than this, whatever happened; anything longer went through the page being hidden. */
+  /** `longest`: a frame never brings more than this, whatever happened; the rest is `missed`. */
   constructor(longest = 5 * 60_000) {
     this.longest = longest;
   }
@@ -70,8 +72,9 @@ export class FrameClock {
 
   /** The milliseconds of play since the last frame, or the last reset. The first call gives 0. */
   take(now: number): number {
-    const ms = this.last === null ? 0 : Math.min(Math.max(0, now - this.last), this.longest);
+    const gone = this.last === null ? 0 : Math.max(0, now - this.last);
     this.last = now;
-    return ms;
+    this.missed = Math.max(0, gone - this.longest);
+    return gone - this.missed;
   }
 }
