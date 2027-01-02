@@ -31,13 +31,23 @@ describe('numbers', () => {
   });
 });
 
-test('a new game shows the order ticket and its one button, nothing else', () => {
+test('a new game shows the order ticket and its one button, and only says what opens the upgrades', () => {
   const m = menus(newGame(data, 1), data, en);
   expect(m.shown).toEqual(['ticket']);
   expect(m.kitchen).toBe(false);
   expect(m.ticket).toMatchObject({ dish: 'Toast', tap: { label: 'Cook by hand', detail: '+0.25', enabled: true, action: { type: 'tap' } } });
   expect([m.upgrades, m.line, m.fridge, m.cards, m.goals]).toEqual([null, null, null, null, null]);
   expect(m.wallet).toEqual({ coins: '0 coins', rate: null, compost: null });
+  expect(m.soon).toEqual({ title: 'Upgrades', hint: 'Cook by hand to earn 12 coins: the upgrades open then. Earned so far: 0.', share: 0 });
+});
+
+test('the hint of the upgrades counts what is earned, and goes once they open', () => {
+  const at = (earned: number) => menus({ ...newGame(data, 1), earned: num(earned) }, data, en);
+  expect(at(3).soon).toMatchObject({ hint: 'Cook by hand to earn 12 coins: the upgrades open then. Earned so far: 3.', share: 0.25 });
+  expect(menus({ ...newGame(data, 1), earned: num(3) }, data, fr).soon?.hint).toMatch(/^Cuisinez à la main pour gagner 12 pièces\s:\sles améliorations s.ouvriront alors\. Gagné jusqu.ici\s:\s3\.$/);
+  expect(at(12).soon).toBeNull();
+  expect(at(12).upgrades).not.toBeNull();
+  expect(menus(kitchen(), data, en).soon).toBeNull();
 });
 
 test('every text comes from the strings table, in English and in French', () => {

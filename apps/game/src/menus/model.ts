@@ -1,7 +1,7 @@
 // What the menus show, without drawing: worked out from the game, the tables and the language alone.
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
-import { atLeast, compare, mul, type Num, num } from '@leftover-lane/num';
+import { atLeast, compare, mul, type Num, num, toNumber } from '@leftover-lane/num';
 import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, placeAt, slowest, speedOf, stationCost, type State, stepCost, TICKS } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
@@ -33,6 +33,8 @@ export type Menus = {
   ticket: { order: string; dish: string; tap: Button };
   /** `amount`: the button that changes how many levels a tap buys; this is the screen's own choice, not the game's. */
   upgrades: { title: string; amount: { label: string; choose: Amount }; dishes: DishRow[] } | null;
+  /** Before the upgrades show: what opens them, and how far the player is, so the first taps have a goal. */
+  soon: { title: string; hint: string; share: number } | null;
   line: { title: string; steps: StepRow[] } | null;
   fridge: { title: string; leftovers: LeftoverRow[]; freshness: Record<keyof Freshness, string>; meter: string; factor: string; compost: string; share: number } | null;
   cards: { title: string; list: CardRow[] } | null;
@@ -52,6 +54,18 @@ function tapGain(state: State, data: Data): Num {
 
 /** Two digits after the point at most, in the player's way of writing them. */
 const short = (n: number, words: Words) => String(Math.round(n * 100) / 100).replace('.', words('num.point'));
+
+/** What opens the upgrades, while they are still hidden: the coins to earn and how many are earned. */
+function upgradesSoon(state: State, data: Data, words: Words, open: boolean): Menus['soon'] {
+  const when = data.reveal.pieces.find((p) => p.id === 'upgrades')?.when;
+  if (open || when?.kind !== 'earned') return null;
+  const need = num(when.coins);
+  return {
+    title: words('upgrades.title'),
+    hint: words('upgrades.soon', { need: amount(need, words), have: amount(state.earned, words) }),
+    share: Math.max(0, Math.min(1, toNumber(state.earned) / toNumber(need))),
+  };
+}
 
 export function menus(state: State, data: Data, words: Words, buying: Amount = 1): Menus {
   const ids = shown(state, data);
@@ -126,6 +140,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
       dish: name(first),
       tap: { label: words('ticket.tap'), what: name(first), detail: words('wallet.gain', { n: coins(tapGain(state, data)) }), action: { type: 'tap' }, enabled: true },
     },
+    soon: upgradesSoon(state, data, words, has('upgrades')),
     upgrades: has('upgrades') ? {
       title: words('upgrades.title'),
       amount: { label: words('upgrades.amount', { n: words(AMOUNT_KEY[buying]) }), choose: nextAmount(buying) },

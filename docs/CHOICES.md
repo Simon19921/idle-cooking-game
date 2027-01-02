@@ -4,6 +4,7 @@ Details of the game that Claude decided alone, as the owner asked (A-11 in [the 
 
 | Date | Choice | Why |
 |---|---|---|
+| 2027-01-02 | Before the upgrades open, their panel shows greyed and dashed, with the coins to earn and a bar of how far the player is | The owner asked for a hint: the first taps need a goal |
 | 2027-01-02 | The place's name is on the awning, and a welcome explains its rules after each move | Each place plays differently: the player must know why |
 | 2027-01-02 | Three sounds, made by the game itself: a wooden coin, rustling paper, a stamp | Cut paper sounds like what it is made of, and nothing has to be licensed |
 | 2027-01-02 | The kitchen shows the tickets of the three newest dishes | Six would be too small to read on a phone |

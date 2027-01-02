@@ -17,7 +17,7 @@ The screen starts almost empty and grows. Each step below adds one thing.
 
 | When | What appears | Why it matters |
 |---|---|---|
-| 0:00 | One order ticket: "Toast". One button | Cooking by hand, one tap, one coin sound |
+| 0:00 | One order ticket: "Toast". One button, and a greyed hint of the upgrade row with the coins that open it | Cooking by hand, one tap, one coin sound |
 | 0:20 | Upgrade row | First purchase |
 | 1:10 | Soup, and the first cook | Automation is a reward |
 | 2:00 | The line: Prep → Cook → Serve, the slowest step marked | First real decision |

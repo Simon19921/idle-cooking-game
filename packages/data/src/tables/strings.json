@@ -40,6 +40,7 @@
   "ticket.tap": { "en": "Cook by hand", "fr": "Cuisiner à la main" },
   "upgrades.title": { "en": "Upgrades", "fr": "Améliorations" },
   "upgrades.amount": { "en": "Buy {n}", "fr": "Acheter {n}" },
+  "upgrades.soon": { "en": "Cook by hand to earn {need} coins: the upgrades open then. Earned so far: {have}.", "fr": "Cuisinez à la main pour gagner {need} pièces : les améliorations s'ouvriront alors. Gagné jusqu'ici : {have}." },
   "buy.one": { "en": "x1", "fr": "x1" },
   "buy.ten": { "en": "x10", "fr": "x10" },
   "buy.milestone": { "en": "up to ×2", "fr": "jusqu'à ×2" },

@@ -14,6 +14,7 @@ html{scroll-padding-top:4.5rem}
 .ll-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 12px 24px}
 .ll-panel{background:#fffdf6;border:2px solid #2b1c18;border-radius:4px;padding:10px 12px;box-shadow:3px 3px 0 rgba(43,28,24,.18)}
 .ll-panel[hidden],.ll-btn[hidden]{display:none!important}
+.ll-soon{border-style:dashed;box-shadow:none;background:#f4ede0;color:#6b5d55}
 .ll-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px dashed #2b1c18;font-size:.85rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase}
 .ll-head .ll-order{font-size:1.35rem;letter-spacing:0;text-transform:none}
 .ll-amount{min-height:3.6rem;flex:0 1 auto}
@@ -237,9 +238,22 @@ export class MenusView {
     const title = make('span', '', head);
     const amount = this.button('ll-amount', head);
     const list = make('div', '', box);
+    // Before they open, the same panel says what opens them, with how far the player is.
+    const hint = make('div', 'll-small', box);
+    const meter = make('div', 'll-meter', box);
+    const fillBar = make('i', '', meter);
     this.fill.push((m) => {
-      box.hidden = !m.upgrades;
-      if (!m.upgrades) return;
+      box.hidden = !m.upgrades && !m.soon;
+      box.classList.toggle('ll-soon', !m.upgrades && !!m.soon);
+      hint.hidden = meter.hidden = !!m.upgrades;
+      amount.hidden = list.hidden = !m.upgrades;
+      if (!m.upgrades) {
+        if (!m.soon) return;
+        write(title, m.soon.title);
+        write(hint, m.soon.hint);
+        fillBar.style.width = `${Math.round(m.soon.share * 100)}%`;
+        return;
+      }
       const u = m.upgrades;
       write(title, u.title);
       this.setButton(amount, { label: u.amount.label, detail: '', enabled: true }, () => {

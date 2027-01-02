@@ -84,3 +84,15 @@ test('after a clean-out, the screen says where the player is and how its rule wo
   expect(arrival.hidden).toBe(true);
   expect(document.activeElement?.className).toContain('ll-tap');
 });
+
+test('before the upgrades open, their panel only says what opens them, with no button but the tap', () => {
+  const p = page(newGame(data, 1));
+  const panel = document.querySelector<HTMLElement>('.ll-soon');
+  expect(panel?.hidden).toBe(false);
+  expect(panel?.textContent).toContain('Cook by hand to earn 12 coins');
+  expect([...panel!.querySelectorAll('button')].filter((b) => !b.hidden)).toEqual([]);
+  for (let i = 0; i < 48; i++) document.querySelector<HTMLButtonElement>('.ll-tap')!.click();
+  p.view.render();
+  expect(document.querySelector('.ll-soon')).toBeNull();
+  expect(p.named(/toast/i)).toBeDefined();
+});
