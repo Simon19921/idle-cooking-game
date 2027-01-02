@@ -17,7 +17,7 @@ What is done. What comes next, and what waits for the owner, is in [the handover
 | [WO-21, the living kitchen](../ops/work-orders/WO-21.md) | done 2027-01-01: merged 2026-12-29, then checked in a real browser |
 | [WO-13, the first ten minutes](../ops/work-orders/WO-13.md) | done 2027-01-02: menus that grow, saving, places, sound, placeholders, private page |
 | Review of main | 2026-12-30: every finding fixed in one pull request (game time, saves, two tabs, screen reader names, page tests, automatic checks) |
-| [WO-20, the tour](../ops/work-orders/WO-20.md) | built 2026-12-30, merged 2027-01-01 on the owner's request before Claude's review (the owner reviews it later): places, laps, the five rules, framed cards, postcards, passport, 20 laps on the real rules |
+| [WO-20, the tour](../ops/work-orders/WO-20.md) | done 2027-01-02, built 2026-12-30, merged 2027-01-01 on the owner's request before Claude's review (the owner reviews it later): places, laps, the five rules, framed cards, postcards, passport, 20 laps on the real rules |
 | [WO-04, phone test](DECISIONS.md) | passed 2026-12-27 on the owner's Pixel 9a; the test purchase is still to do. The throwaway app is not in `main`: its code is at commit [`dee7b65`](https://github.com/Simon19921/idle-cooking-game/tree/dee7b65b413f604da7738591566ff98cce7cdc77/trial) |
 
 ## Research

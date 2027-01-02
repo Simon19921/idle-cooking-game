@@ -1,6 +1,6 @@
 # Handover note
 
-Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after WO-21 and WO-13 closed in one pull request.
+Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after WO-13, WO-20 and WO-21 closed.
 
 ## Where things stand
 - The architecture, the work orders and the plan's five choices are [decided](DECISIONS.md). The phone test passed: the engine stays PixiJS + Capacitor.
@@ -12,11 +12,12 @@ Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after
 
 ## Next
 1. **WO-14, the first place complete**, then WO-22 and 23.
-2. WO-20, the tour, was merged before Claude's review: the owner reviews it. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
+2. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
 - **A yes to the proposed work orders** (WO-22 to WO-28: the six places, events, the street, the regulars, the signature dish, the city, the kitchen garden). The owner said yes to WO-21 on 2026-12-28 and to WO-20 on 2026-12-29. The approved WO-15 and WO-17 need some of them first; WO-14 doesn't.
-- **Trying the private page** on the phone. WO-13 says how to find it.
+- **Trying the game** on the phone: in the Claude app or on claude.ai, open Artifacts, then "Leftover Lane". It earns while closed, [in this test version only](DECISIONS.md#2027-01-02--the-browser-test-version-pays-a-closed-page).
+- A look at the tour (WO-20), merged on the owner's request before Claude's review. Nothing waits for it.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).
 - Before anything is sold: look again at the public address and phone number a personal Google account shows (plan section 13, K-ACC-09, K-ACC-11).
@@ -34,4 +35,4 @@ Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after
 - For the Android shell in WO-10: K-TECH-03 to K-TECH-05. In the trial app the picture stopped short of the bottom of the screen, and the status bar icons were white on a light background.
 - Saved games: until testers get a build, format 1 may change and its sample is made again. From the first build for testers on, it is listed with its sample's SHA-256 in `released-formats.json` and never changes: WO-10 runs `check-saves.ts --for-testers`.
 - For the save adapter in WO-10: `write` must flush to the disk before it returns, `rename` replaces, and one app open at a time (a lock), since `save` only finds a second store, it can't stop one. The app answers `broken` with a choice to start again (`startAgain`, which moves the unreadable copies aside as `kept-save-N.json` for a later screen; on `not broken` show the latest load, on `failed` say the game isn't being saved), and `changed` by loading again. An import screen tries one `step` and one `away` before it replaces a game.
-- `packages/save` reads files through a `Files` shape that throws: `throwingFiles(storage)` in `packages/services` gives it, so the app joins the two in WO-13.
+- `packages/save` reads files through a `Files` shape that throws: `throwingFiles(storage)` in `packages/services` gives it; the browser game joins them in `apps/game/src/session.ts`, and the Android shell does the same in WO-10.

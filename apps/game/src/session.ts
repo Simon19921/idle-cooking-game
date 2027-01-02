@@ -52,6 +52,8 @@ export type Session = {
   hide(): Promise<Outcome>;
   /** The page shows again: the time it was hidden is paid as time away, then saved. */
   show(): Promise<Outcome>;
+  /** The page stood still this long without being hidden, more than a frame may bring (FrameClock): paid as time away, then saved. */
+  missed(ms: number): Promise<Outcome>;
   /** The player read the away earnings, or a problem that needs no answer. */
   seen(): void;
   /**
@@ -77,7 +79,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
   const cap = data.stations.offlineCapHours * HOUR;
   const comeBack = (saved: TimeMark, now: Reading) => {
     const r = resume(saved, now, cap);
-    return payClosedPage && r.paid === 0 ? payOnWallClock(r.mark, now) : r;
+    return payClosedPage && r.paid === 0 ? payOnWallClock(r.mark, now, cap) : r;
   };
   const store: Store | null = storage && openStore(throwingFiles(storage));
   let loaded: Loaded | 'unavailable' = 'unavailable';
@@ -114,6 +116,25 @@ export async function startSession({ storage, clock, data, payClosedPage = false
   let playing = true;
   /** What the last save wrote, to skip a save that would write the same. */
   let written: { state: Readonly<State>; mark: TimeMark } | undefined;
+
+  /** Gives time away to the game, and tells the player from a minute on. */
+  function pay(ms: number, tellFrom = TELL_AWAY_FROM_MS) {
+    const paid = Math.min(ms, cap);
+    if (paid <= 0) return;
+    const before = current();
+    const after = away(before, paid, data);
+    if (game) game.replace(after);
+    else start = after;
+    if (paid >= tellFrom) told = { coins: sub(after.coins, before.coins), paid, held: mark.held };
+  }
+  /** Moves the mark to now. Gives the time away in it: what the phone slept, in the browser test version. */
+  function moveMark(): { elapsed: number; slept: number } {
+    const now = clock.read();
+    const moved = advance(mark, now);
+    const r = payClosedPage ? payOnWallClock(moved.mark, now, cap) : { mark: moved.mark, paid: 0 };
+    mark = r.mark;
+    return { elapsed: moved.elapsed, slept: r.paid };
+  }
 
   async function reload() {
     if (!store) return;
@@ -171,7 +192,8 @@ export async function startSession({ storage, clock, data, payClosedPage = false
   async function once(): Promise<Outcome> {
     if (!store) return 'off';
     if (!saving && !(await lookAgain())) return 'off';
-    if (playing) mark = advance(mark, clock.read()).mark;
+    // A phone can sleep without telling the page it was hidden.
+    if (playing) pay(moveMark().slept);
     const state = current();
     if (written && written.state === state && written.mark === mark) return 'same';
     const time = mark;
@@ -253,16 +275,12 @@ export async function startSession({ storage, clock, data, payClosedPage = false
     show() {
       if (playing) return save();
       playing = true;
-      const back = advance(mark, clock.read());
-      mark = back.mark;
-      const paid = Math.min(back.elapsed, cap);
-      if (paid > 0) {
-        const before = current();
-        const after = away(before, paid, data);
-        if (game) game.replace(after);
-        else start = after;
-        if (paid >= TELL_AWAY_FROM_MS) told = { coins: sub(after.coins, before.coins), paid, held: mark.held };
-      }
+      const back = moveMark();
+      pay(back.elapsed + back.slept);
+      return save();
+    },
+    missed(ms) {
+      if (playing) pay(ms);
       return save();
     },
     seen() {
@@ -275,11 +293,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
       const r = heardServer(mark, clock.read(), serverTime);
       mark = r.mark;
       if (r.paid > 0) {
-        const before = current();
-        const after = away(before, r.paid, data);
-        if (game) game.replace(after);
-        else start = after;
-        told = { coins: sub(after.coins, before.coins), paid: r.paid, held: 0 };
+        pay(r.paid, 0);
       } else if (told) {
         told = { ...told, held: 0 };
       }

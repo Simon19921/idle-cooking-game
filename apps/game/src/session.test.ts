@@ -5,7 +5,7 @@ import { apply, away, newGame, type State, step } from '@leftover-lane/rules';
 import { openStore } from '@leftover-lane/save';
 import { FakeClock, FakeStorage, type Storage, throwingFiles } from '@leftover-lane/services';
 import { expect, test } from 'vitest';
-import { Loop } from './loop.ts';
+import { FrameClock, Loop } from './loop.ts';
 import { wordsFor } from './menus/format.ts';
 import { noticeOf } from './notice.ts';
 import { startSession, watchPage } from './session.ts';
@@ -314,7 +314,7 @@ test('held time is paid when an answer brings the server time, and only once', a
 test('every text of the notice has its words in both languages', () => {
   for (const language of ['en', 'fr'] as const) {
     const words = wordsFor(data, language);
-    const keys = ['time.hours-minutes', 'time.minutes', 'notice.away', 'notice.held', 'notice.seen', 'notice.broken', 'notice.start-again', 'notice.start-failed', 'notice.newer', 'notice.not-saving', 'notice.reloaded', 'notice.older-copy', 'notice.found'];
+    const keys = ['time.hours-minutes', 'time.minutes', 'notice.away', 'notice.held', 'notice.idle', 'notice.seen', 'notice.broken', 'notice.start-again', 'notice.start-failed', 'notice.newer', 'notice.not-saving', 'notice.reloaded', 'notice.older-copy', 'notice.found'];
     for (const k of keys) expect(words.has(k), k).toBe(true);
     const n = noticeOf({ away: { coins: num(1234), paid: 2 * HOUR + 5 * 60_000, held: 45 * 60_000 }, problem: null }, words);
     expect(n?.lines.join(' ')).toMatch(language === 'en' ? /2 h 05 min.*1\.23K.*45 min/ : /2 h 05 min.*1,23k.*45 min/);
@@ -362,4 +362,60 @@ test("in the real app, moving the phone's clock pays nothing, restarted or not, 
   const after = await visit(storage, clock);
   expect(after.start).toEqual(earning());
   expect(after.away?.paid).toBe(0);
+});
+
+test('the browser test version pays a phone that slept with the page open, hidden or not, once', async () => {
+  const storage = new FakeStorage();
+  const clock = new FakeClock({ browser: true });
+  const session = await visit(storage, clock);
+  const loop = new Loop(earning(), data);
+  session.play(loop);
+  await session.save();
+  // Asleep, the page's own clock stands still and only the wall clock goes on.
+  await session.hide();
+  clock.moveWall(HOUR);
+  await session.show();
+  expect(loop.state).toEqual(away(earning(), HOUR, data));
+  expect(session.away?.paid).toBe(HOUR);
+  session.seen();
+  clock.moveWall(2 * HOUR);
+  await session.save();
+  expect(session.away?.paid).toBe(2 * HOUR);
+  session.seen();
+  await session.save();
+  await session.hide();
+  await session.show();
+  expect(session.away).toBeNull();
+  clock.restart();
+  expect((await visit(storage, clock)).away).toBeNull();
+});
+
+test('a phone that counts its starts pays nothing for a moved clock while the game is open or hidden', async () => {
+  const clock = new FakeClock();
+  const session = await visit(new FakeStorage(), clock);
+  const loop = new Loop(earning(), data);
+  session.play(loop);
+  clock.moveWall(5 * HOUR);
+  await session.save();
+  await session.hide();
+  clock.moveWall(5 * HOUR);
+  await session.show();
+  expect(loop.state).toEqual(earning());
+  expect(session.away).toBeNull();
+});
+
+test('a page that stood still without being hidden loses nothing: the frame brings its most, the session the rest', async () => {
+  const frames = new FrameClock(300_000);
+  frames.reset(0);
+  expect([frames.take(HOUR), frames.missed]).toEqual([300_000, HOUR - 300_000]);
+  expect([frames.take(HOUR + 16), frames.missed]).toEqual([16, 0]);
+  const { session, loop } = await open(new FakeStorage(), new FakeClock({ browser: true }));
+  loop.replace(earning());
+  await session.missed(HOUR);
+  expect(loop.state).toEqual(away(earning(), HOUR, data));
+});
+
+test('time away with nothing cooking by itself says why it earned nothing', () => {
+  const words = wordsFor(data, 'en');
+  expect(noticeOf({ away: { coins: num(0), paid: HOUR, held: 0 }, problem: null }, words)?.lines[0]).toContain('Nothing cooks by itself yet');
 });

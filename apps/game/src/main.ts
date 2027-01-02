@@ -155,6 +155,7 @@ app.ticker.add((ticker) => {
   slow = kitchen && ticker.elapsedMS > data.scene.pieces.slowFrameMs ? slow + ms : 0;
   if (slow > 2000) options.light = true;
   loop.advance(ms);
+  if (frames.missed > 0) void game.missed(frames.missed);
   if (!kitchen) return;
   scene.update(loop.state, loop.flow, ms, options);
   view.draw(scene, loop.state, options);

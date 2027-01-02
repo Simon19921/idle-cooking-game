@@ -33,7 +33,7 @@ The owner asked to use the multi-agent plan of ChatGPT's review: each work order
 **Would change if** the roles cost more than they save at 8 hours a week, or agent teams leave the experimental stage.
 
 ## 2027-01-02 · The browser test version pays a closed page
-The owner's answer: fine, as long as time can't be cheated in the real app. A browser has no clock that runs while the page is closed, so the test version trusts the wall clock for the time between two visits, up to the away cap, and never pays the same hours twice. Two locks keep it out of the real app: only the browser build turns it on (`apps/game/src/services.ts`), and `payOnWallClock` refuses any phone that counts its starts. A test moves the clock of such a phone, restarted or not, and gets nothing.
+The owner's answer: fine, as long as time can't be cheated in the real app. A browser has no clock that runs while the page is closed, and its own clock stops while the phone sleeps, so the test version trusts the wall clock for the time between two visits and for that sleep, up to the away cap, and never pays the same hours twice. Two locks keep it out of the real app: only the browser build turns it on (`apps/game/src/services.ts`), and `payOnWallClock` refuses any phone that counts its starts. A test moves the clock of such a phone, restarted or not, and gets nothing.
 **Would change if** other people get the browser version, or the testers' board opens (WO-29): a browser game could then climb it by moving its clock, so the setting goes off or its rows stay off the board.
 
 ## 2026-12-28 · Changing the phone's clock never moves game time
