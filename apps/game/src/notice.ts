@@ -30,7 +30,8 @@ const LABEL = { 'start again': 'notice.start-again', seen: 'notice.seen' } as co
 export function noticeOf({ away, problem }: { away: Away | null; problem: Problem }, words: Words): Notice | null {
   const lines: string[] = [];
   if (problem) lines.push(words(PROBLEM[problem].text));
-  if (away && away.paid > 0) {
+  // Shorter than a minute, it is paid without a word (docs/CHOICES.md, 2026-12-29).
+  if (away && away.paid >= 60_000) {
     // Nothing cooked by itself: "0 coins" would read like a fault.
     lines.push(away.idle ? words('notice.idle', { time: duration(away.paid, words) }) : words('notice.away', { n: amount(away.coins, words), time: duration(away.paid, words) }));
   }

@@ -418,8 +418,11 @@ export class KitchenView extends Container {
         // A torn edge, as if the coloured paper were pulled across the ink one.
         if (done >= 1) t.colour.roundRect(x, TICKET.y, t.width, TICKET.height, 3);
         else {
+          // Each corner once: the torn edge starts below the top corner, as a point given twice sends a line across a phone's screen.
+          // Its teeth never reach past the left side, which would cross the outline while the colour is still thin.
+          const tooth = Math.min(4, w);
           const points = [x, TICKET.y, x + w, TICKET.y];
-          for (let y = 0; y <= TICKET.height; y += 5) points.push(x + w - ((y / 5) % 2) * 4, TICKET.y + y);
+          for (let y = 5; y <= TICKET.height; y += 5) points.push(x + w - ((y / 5) % 2) * tooth, TICKET.y + y);
           t.colour.poly([...points, x, TICKET.y + TICKET.height]);
         }
         t.colour.fill(hex(row.colour)).stroke({ width: 1.5, color: darker(hex(row.colour), 0.6) });

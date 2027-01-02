@@ -82,7 +82,7 @@
   "time.minutes": { "en": "{m} min", "fr": "{m} min" },
   "notice.away": { "en": "While you were away ({time}), the kitchen made {n} coins.", "fr": "Pendant votre absence ({time}), la cuisine a gagné {n} pièces." },
   "notice.idle": { "en": "You were away for {time}. Nothing cooks by itself yet: buy a first upgrade, and the kitchen earns while you're away.", "fr": "Absence de {time}. Rien ne cuit encore tout seul : achetez une première amélioration, et la cuisine gagnera des pièces pendant vos absences." },
-  "notice.held": { "en": "You were away for {time}. Time away doesn't earn coins yet in this test version.", "fr": "Absence de {time}. Dans cette version d'essai, le temps d'absence ne rapporte pas encore de pièces." },
+  "notice.held": { "en": "You were away for {time}. The coins for it will come the next time the game is online, once it has checked the time.", "fr": "Absence de {time}. Ses pièces arriveront à la prochaine connexion, quand le jeu aura vérifié l'heure." },
   "notice.seen": { "en": "Got it", "fr": "Compris" },
   "notice.broken": { "en": "Your saved game could not be read, so a new one started. It isn't saved until you press the button below; the old copies are then put aside, not deleted.", "fr": "Votre partie sauvegardée n'a pas pu être lue : une nouvelle partie a commencé. Elle n'est pas sauvegardée tant que vous n'appuyez pas sur le bouton ci-dessous ; les anciennes copies sont alors mises de côté, pas effacées." },
   "notice.start-again": { "en": "Save this new game", "fr": "Sauvegarder cette nouvelle partie" },

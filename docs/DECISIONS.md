@@ -34,6 +34,8 @@ The owner asked to use the multi-agent plan of ChatGPT's review: each work order
 
 ## 2027-01-02 · The browser test version pays a closed page
 The owner's answer: fine, as long as time can't be cheated in the real app. A browser has no clock that runs while the page is closed, and its own clock stops while the phone sleeps, so the test version trusts the wall clock for the time between two visits and for that sleep, up to the away cap, and never pays the same hours twice. Two locks keep it out of the real app: only the browser build turns it on (`apps/game/src/services.ts`), and `payOnWallClock` refuses any phone that counts its starts. A test moves the clock of such a phone, restarted or not, and gets nothing.
+
+The cost, in the test version only: after a visit with the clock set ahead, closed time pays nothing until the real date catches up, since paying it would pay the same hours twice. No saved coins are lost. If a browser game is ever brought into the Android app, a `highestTimeSeen` in the future must be corrected first.
 **Would change if** other people get the browser version, or the testers' board opens (WO-29): a browser game could then climb it by moving its clock, so the setting goes off or its rows stay off the board.
 
 ## 2026-12-28 · Changing the phone's clock never moves game time

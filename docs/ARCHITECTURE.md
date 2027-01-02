@@ -104,6 +104,8 @@ Each module is its own package with its own tests, and can be tested with no scr
 | `Consent` | Google's consent form | Answers yes, no or "not asked" |
 
 ### Game time
+One exception to rules 1, 4 and 5, never in the Android app: [the browser test version](DECISIONS.md#2027-01-02--the-browser-test-version-pays-a-closed-page) believes the wall clock for a closed page and a sleeping phone, and moves `highestTimeSeen` to it.
+
 The owner's rule ([decision](DECISIONS.md#2026-12-28--changing-the-phones-clock-never-moves-game-time)): **changing the phone's time or time zone never moves the game's time forward or back.** `rules` never reads a clock; the `Clock` service hands it milliseconds already checked, worked out like this:
 
 1. **While the game runs,** time comes only from the start-up clock: `SystemClock.elapsedRealtime` on Android, which counts deep sleep and can't be set (K-TECH-20), and `performance.now` in the browser. The wall clock and the time zone are never read for game time. Saved times are UTC milliseconds; the time zone only formats dates on screen.

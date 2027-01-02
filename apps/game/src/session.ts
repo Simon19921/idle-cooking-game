@@ -1,7 +1,7 @@
 // The saved game while it is played: where the game starts from, what time away gave, and saving often enough that closing the page
 // at any moment loses nothing (WO-13). Time follows the clock rules of docs/ARCHITECTURE.md#game-time; the game itself changes only in `rules`.
 import type { Data } from '@leftover-lane/data';
-import { type Num, sub } from '@leftover-lane/num';
+import { add, type Num, ZERO } from '@leftover-lane/num';
 import { away, newGame, type State } from '@leftover-lane/rules';
 import { type Loaded, openStore, type Saved, type Store } from '@leftover-lane/save';
 import { advance, type Clock, heardServer, payOnWallClock, type Reading, resume, type Storage, throwingFiles, type TimeMark } from '@leftover-lane/services';
@@ -16,6 +16,14 @@ export const TELL_AWAY_FROM_MS = 60_000;
 const HOUR = 3_600_000;
 /** No dish cooks by itself yet, so time away earns nothing. */
 const idle = (s: State) => Object.values(s.stations).every((level) => !level);
+/**
+ * What the kitchen makes in this time away. Worked out from an empty purse and oven, as a very large purse would swallow it, and with
+ * what still waits in the oven (the Rise rule), which the purse alone would miss.
+ */
+function gain(before: State, ms: number, data: Data): Num {
+  const after = away({ ...before, coins: ZERO, oven: ZERO }, ms, data);
+  return add(after.coins, after.oven);
+}
 
 /** What time away gave: `paid` milliseconds turned into `coins`, and `held` milliseconds waiting for a time check (rule 4). `idle`: no dish cooked by itself. */
 export type Away = { coins: Num; paid: number; held: number; idle: boolean };
@@ -102,7 +110,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
     const r = comeBack(base.time, reading);
     mark = r.mark;
     start = away(base.state, r.paid, data);
-    told = r.paid >= TELL_AWAY_FROM_MS || mark.held > 0 ? { coins: sub(start.coins, base.state.coins), paid: r.paid, held: mark.held, idle: idle(base.state) } : null;
+    told = r.paid >= TELL_AWAY_FROM_MS || mark.held > 0 ? { coins: gain(base.state, r.paid, data), paid: r.paid, held: mark.held, idle: idle(base.state) } : null;
     if (loaded !== 'unavailable' && loaded.kind === 'ok' && loaded.lost > 0) problem = 'older copy';
   } else {
     mark = resume(null, reading, cap).mark;
@@ -127,7 +135,7 @@ export async function startSession({ storage, clock, data, payClosedPage = false
     const after = away(before, paid, data);
     if (game) game.replace(after);
     else start = after;
-    if (paid >= tellFrom) told = { coins: sub(after.coins, before.coins), paid, held: mark.held, idle: idle(before) };
+    if (paid >= tellFrom) told = { coins: gain(before, paid, data), paid, held: mark.held, idle: idle(before) };
   }
   /** Moves the mark to now. Gives the time away in it: what the phone slept, in the browser test version. */
   function moveMark(): { elapsed: number; slept: number } {

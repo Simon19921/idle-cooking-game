@@ -16,7 +16,7 @@ Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after
 
 ## Waits for the owner
 - **A yes to the proposed work orders** (WO-22 to WO-28: the six places, events, the street, the regulars, the signature dish, the city, the kitchen garden). The owner said yes to WO-21 on 2026-12-28 and to WO-20 on 2026-12-29. The approved WO-15 and WO-17 need some of them first; WO-14 doesn't.
-- **Trying the game** on the phone: in the Claude app or on claude.ai, open Artifacts, then "Leftover Lane". It earns while closed, [in this test version only](DECISIONS.md#2027-01-02--the-browser-test-version-pays-a-closed-page).
+- **Trying the game** on the phone: 1. open [claude.ai/artifacts](https://claude.ai/artifacts), 2. tap "Leftover Lane". It earns while closed, [in this test version only](DECISIONS.md#2027-01-02--the-browser-test-version-pays-a-closed-page).
 - A look at the tour (WO-20), merged on the owner's request before Claude's review. Nothing waits for it.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.
 - Before the game can go on a phone as an app: the personal Google Play account and the signing key ([steps](../ops/SETUP.md)). The test purchase needs the account too (rest of WO-04).

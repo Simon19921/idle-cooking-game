@@ -430,4 +430,38 @@ test('opening the game again after a few seconds pays them without a word', asyn
   const back = await visit(storage, clock);
   expect(back.start).toEqual(away(earning(), 20_000, data));
   expect(back.away).toBeNull();
+  expect(noticeOf(back, wordsFor(data, 'en'))).toBeNull();
+});
+
+test('in a place with an oven, time away tells what waits in it, opened again or only hidden', async () => {
+  const words = wordsFor(data, 'en');
+  const bakery: State = { ...earning(), place: 1, oven: num(0), ovenBell: 110 * 10 };
+  const storage = new FakeStorage();
+  const clock = new FakeClock({ browser: true });
+  const first = await open(storage, clock);
+  first.loop.replace(bakery);
+  await first.session.save();
+  clock.restart(70_000);
+  const back = await visit(storage, clock);
+  // No batch came out: the purse didn't move, the oven did.
+  expect(back.start.coins).toEqual(bakery.coins);
+  expect(compare(back.away!.coins, num(0))).toBe(1);
+  expect(back.away?.coins).toEqual(back.start.oven);
+  expect(noticeOf(back, words)?.lines[0]).toMatch(/^While you were away \(1 min\)/);
+  const loop = new Loop(bakery, data);
+  back.play(loop);
+  await back.hide();
+  clock.advance(70_000);
+  await back.show();
+  expect(back.away?.coins).toEqual(loop.state.oven);
+});
+
+test('a very rich player is told what time away made, though the purse is too large to show it', async () => {
+  const storage = new FakeStorage();
+  const clock = new FakeClock({ browser: true });
+  const first = await open(storage, clock);
+  first.loop.replace({ ...earning(), coins: num(1e30) });
+  await first.session.save();
+  clock.restart(HOUR);
+  expect(compare((await visit(storage, clock)).away!.coins, num(0))).toBe(1);
 });

@@ -46,7 +46,7 @@ This file adds to them, and wins where the two differ.
 ## Game rules (from the owner's brief)
 - No forced ads: every ad is chosen by the player and gives a reward.
 - Offline first. Online features come later, depending on their cost.
-- Changing the phone's time or time zone never moves game time forward or back ([how](docs/ARCHITECTURE.md#game-time)).
+- Changing the phone's time or time zone never moves game time forward or back ([how](docs/ARCHITECTURE.md#game-time)). Only the browser test version believes the clock, for time away.
 - Original: keep the key ideas of the games that inspired it, never their names, art, text or music.
 - Android only for now.
 
