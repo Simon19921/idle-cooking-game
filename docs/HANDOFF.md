@@ -15,7 +15,6 @@ Rewritten at the end of each work order, under 40 lines. Last: 2027-01-02, after
 2. WO-20, the tour, was merged before Claude's review: the owner reviews it. The orders that need an account (WO-10 to WO-12, WO-15 to WO-17) are taken when the owner has it, and hold nothing else back.
 
 ## Waits for the owner
-- **Time away in version 0.1:** in the browser it is only held, never paid, until there is a server ([WO-13](../ops/work-orders/WO-13.md)).
 - **A yes to the proposed work orders** (WO-22 to WO-28: the six places, events, the street, the regulars, the signature dish, the city, the kitchen garden). The owner said yes to WO-21 on 2026-12-28 and to WO-20 on 2026-12-29. The approved WO-15 and WO-17 need some of them first; WO-14 doesn't.
 - **Trying the private page** on the phone. WO-13 says how to find it.
 - Sharing the back-office kit with the other projects: [the proposal](KIT-PROPOSAL.md) recommends waiting for a second project.

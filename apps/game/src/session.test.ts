@@ -320,3 +320,46 @@ test('every text of the notice has its words in both languages', () => {
     expect(n?.lines.join(' ')).toMatch(language === 'en' ? /2 h 05 min.*1\.23K.*45 min/ : /2 h 05 min.*1,23k.*45 min/);
   }
 });
+
+/** A visit to the browser test version, which pays a closed page on the wall clock's word. */
+async function visit(storage: Storage, clock: FakeClock) {
+  const session = await startSession({ storage, clock, data, payClosedPage: true, seed: 7 });
+  session.play(new Loop(session.start, data));
+  return session;
+}
+
+test('the browser test version pays a closed page, never past the cap and never the same hours twice', async () => {
+  const storage = new FakeStorage();
+  const clock = new FakeClock({ browser: true });
+  const first = await open(storage, clock);
+  first.loop.replace(earning());
+  await first.session.save();
+  clock.restart(HOUR);
+  const back = await visit(storage, clock);
+  expect(back.away).toMatchObject({ paid: HOUR, held: 0 });
+  expect(back.start).toEqual(away(earning(), HOUR, data));
+  clock.restart();
+  expect((await visit(storage, clock)).away).toBeNull();
+  clock.restart(10 * HOUR);
+  expect((await visit(storage, clock)).away?.paid).toBe(CAP);
+  clock.restart();
+  expect((await visit(storage, clock)).away).toBeNull();
+  clock.moveWall(-3 * HOUR);
+  clock.restart();
+  expect((await visit(storage, clock)).away).toBeNull();
+});
+
+test("in the real app, moving the phone's clock pays nothing, restarted or not, even with the test version's setting on", async () => {
+  const storage = new FakeStorage();
+  const clock = new FakeClock();
+  const first = await open(storage, clock);
+  first.loop.replace(earning());
+  await first.session.save();
+  clock.moveWall(24 * HOUR);
+  expect((await visit(storage, clock)).start).toEqual(earning());
+  clock.restart();
+  clock.moveWall(24 * HOUR);
+  const after = await visit(storage, clock);
+  expect(after.start).toEqual(earning());
+  expect(after.away?.paid).toBe(0);
+});

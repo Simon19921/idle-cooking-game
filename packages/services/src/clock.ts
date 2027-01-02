@@ -79,6 +79,16 @@ export function resume(saved: TimeMark | null, r: Reading, cap: number): { mark:
   };
 }
 
+/**
+ * Browser test version only: pays the held time at once, on the wall clock's word (the owner's yes, 2027-01-02, docs/DECISIONS.md).
+ * A phone that counts its starts is refused, whatever the caller says: in the real app, moving the clock never gives anything.
+ * The game's "now" moves to the wall clock, so the same hours are never paid twice, and a clock turned back pays nothing.
+ */
+export function payOnWallClock(mark: TimeMark, r: Reading): { mark: TimeMark; paid: number } {
+  if (r.boots !== null || mark.boots !== null || mark.held <= 0) return { mark, paid: 0 };
+  return { mark: { ...mark, highestTimeSeen: Math.max(mark.highestTimeSeen, r.wall), held: 0, heldSince: null, paidSinceHeld: 0 }, paid: mark.held };
+}
+
 /** While the game runs: the milliseconds to give `rules.step` since the last mark, and the new mark. The wall clock plays no part (rule 1). */
 export function advance(mark: TimeMark, r: Reading): { mark: TimeMark; elapsed: number } {
   if (!sameRun(mark, r)) return { mark, elapsed: 0 }; // a restart goes through resume()

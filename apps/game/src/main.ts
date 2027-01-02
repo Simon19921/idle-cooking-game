@@ -14,7 +14,7 @@ import { NoticeView } from './notice.ts';
 import { KitchenView } from './scene/draw.ts';
 import { HEIGHT, WIDTH } from './scene/layout.ts';
 import { KitchenScene, type Options } from './scene/model.ts';
-import { browserClock } from './services.ts';
+import { browserClock, payClosedPage } from './services.ts';
 import { soundOf, Sounds } from './sound.ts';
 import { startSession, watchPage } from './session.ts';
 import { webStorage } from './storage.ts';
@@ -76,7 +76,7 @@ try {
 }
 // The seed only decides the guests' tips of a new game: any number will do.
 const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
-const game = await startSession({ storage, clock: browserClock, data, seed });
+const game = await startSession({ storage, clock: browserClock, data, payClosedPage, seed });
 const loop = new Loop(game.start, data);
 game.play(loop);
 watchPage(game, { win: window, doc: document });

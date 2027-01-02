@@ -4,7 +4,7 @@ import type { Data } from '@leftover-lane/data';
 import { type Num, sub } from '@leftover-lane/num';
 import { away, newGame, type State } from '@leftover-lane/rules';
 import { type Loaded, openStore, type Saved, type Store } from '@leftover-lane/save';
-import { advance, type Clock, heardServer, resume, type Storage, throwingFiles, type TimeMark } from '@leftover-lane/services';
+import { advance, type Clock, heardServer, payOnWallClock, type Reading, resume, type Storage, throwingFiles, type TimeMark } from '@leftover-lane/services';
 
 /**
  * How often the game is saved while it is played, in milliseconds. Hiding or closing the page saves at once, so this only bounds
@@ -66,13 +66,19 @@ type Start = {
   storage: Storage | null;
   clock: Clock;
   data: Data;
+  /** Browser test version only: time between two visits is paid on the wall clock's word. The real app never sets it, and its clock refuses it. */
+  payClosedPage?: boolean;
   /** The chance of a new game; any number will do. */
   seed: number;
 };
 
 /** Opens the saved game, or a new one, and pays the time away. Never throws: a storage that fails gives a game that isn't saved. */
-export async function startSession({ storage, clock, data, seed }: Start): Promise<Session> {
+export async function startSession({ storage, clock, data, payClosedPage = false, seed }: Start): Promise<Session> {
   const cap = data.stations.offlineCapHours * HOUR;
+  const comeBack = (saved: TimeMark, now: Reading) => {
+    const r = resume(saved, now, cap);
+    return payClosedPage && r.paid === 0 ? payOnWallClock(r.mark, now) : r;
+  };
   const store: Store | null = storage && openStore(throwingFiles(storage));
   let loaded: Loaded | 'unavailable' = 'unavailable';
   try {
@@ -89,7 +95,7 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
   let told: Away | null = null;
   let problem: Problem = null;
   if (base) {
-    const r = resume(base.time, reading, cap);
+    const r = comeBack(base.time, reading);
     mark = r.mark;
     start = away(base.state, r.paid, data);
     told = r.paid > 0 || mark.held > 0 ? { coins: sub(start.coins, base.state.coins), paid: r.paid, held: mark.held } : null;
@@ -119,7 +125,7 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
       return;
     }
     if (again.kind === 'ok') {
-      const r = resume(again.saved.time, clock.read(), cap);
+      const r = comeBack(again.saved.time, clock.read());
       base = again.saved;
       mark = r.mark;
       const state = away(again.saved.state, r.paid, data);
@@ -146,7 +152,7 @@ export async function startSession({ storage, clock, data, seed }: Start): Promi
     }
     saving = true;
     if (again.kind === 'ok') {
-      const r = resume(again.saved.time, clock.read(), cap);
+      const r = comeBack(again.saved.time, clock.read());
       base = again.saved;
       mark = r.mark;
       const state = away(again.saved.state, r.paid, data);
