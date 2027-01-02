@@ -12,3 +12,4 @@
 {"time":"2027-01-02T03:04:13.075Z","key":"private-link-2027-01-02f","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
 {"time":"2027-01-02T03:59:40.771Z","key":"private-link-2027-01-02g","action":"internal_build","who":"session","result":"starting"}
 {"time":"2027-01-02T04:00:46.187Z","key":"private-link-2027-01-02g","action":"internal_build","who":"session","result":"done","proof":"read back: the new version is live, visible to the owner only"}
+{"time":"2027-01-02T04:20:19.329Z","key":"private-link-2027-01-02h","action":"internal_build","who":"session","result":"starting"}
