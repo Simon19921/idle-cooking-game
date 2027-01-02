@@ -101,6 +101,9 @@ function lookAndPress() {
   return { tapTop: document.querySelector('.ll-tap')?.getBoundingClientRect().top ?? 0, dishes: dishes.length, line: !!document.querySelector<HTMLElement>('.ll-steps')?.offsetParent, fridge: !!document.querySelector<HTMLElement>('.ll-meter')?.offsetParent, cards: cards.length, goals: !!document.querySelector<HTMLElement>('.ll-postcard')?.offsetParent };
 }
 
+/** How far from its design time a piece may show, in seconds. */
+const roomFor = (designSeconds: number) => Math.max(data.reveal.tolerance.seconds, designSeconds * data.reveal.tolerance.share);
+
 /** The first ten minutes, on the browser's own clock moved by hand, so that they take seconds. */
 async function firstTenMinutes(lang: string) {
   const context = await browser.newContext({ ...PHONE, locale: lang });
@@ -112,7 +115,9 @@ async function firstTenMinutes(lang: string) {
   let tapTop: number | undefined;
   const seen: Record<string, number> = { ticket: 0 };
   await look(page, `${lang}-ticket`);
-  for (let ms = 0; ms < 660_000; ms += 500) {
+  // Eleven minutes, then on to the latest moment the reveal table allows: the guests' tips differ from game to game.
+  const latest = Math.max(...data.reveal.pieces.map((p) => p.designSeconds + roomFor(p.designSeconds)));
+  for (let ms = 0; ms < 660_000 || (ms <= latest * 1000 && data.reveal.pieces.some((p) => !(p.id in seen))); ms += 500) {
     const s = await page.evaluate(lookAndPress, undefined);
     const now = { upgrades: s.dishes > 0, soup: s.dishes > 1, line: s.line, roast: s.dishes > 2, fridge: s.fridge, card: s.cards > 0, goals: s.goals };
     tapTop ??= s.tapTop;
@@ -134,8 +139,8 @@ async function firstTenMinutes(lang: string) {
 
   for (const p of data.reveal.pieces) {
     const at = seen[p.id];
-    const room = Math.max(data.reveal.tolerance.seconds, p.designSeconds * data.reveal.tolerance.share);
-    if (at === undefined) problems.push(`${lang}: "${p.id}" never showed in eleven minutes`);
+    const room = roomFor(p.designSeconds);
+    if (at === undefined) problems.push(`${lang}: "${p.id}" never showed in ${latest / 60} minutes`);
     else if (Math.abs(at - p.designSeconds) > room) problems.push(`${lang}: "${p.id}" showed at ${at} s, not within ${room} s of ${p.designSeconds} s`);
   }
   const order = Object.keys(seen);

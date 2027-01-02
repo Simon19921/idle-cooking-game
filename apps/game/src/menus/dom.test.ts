@@ -46,7 +46,7 @@ test('every button that buys something names it for a screen reader', () => {
   expect(p.named(/^Prep, Faster, /)).toBeDefined();
 });
 
-test('the clean-out needs a second tap within four seconds', () => {
+test('the clean-out needs a second tap within eight seconds', () => {
   vi.useFakeTimers();
   // Enough earned that the clean-out is open, with every piece of the screen shown.
   const p = page({ ...newGame(data, 1), coins: num(1e30), earned: num(1e40), stars: num(1) });
@@ -54,7 +54,7 @@ test('the clean-out needs a second tap within four seconds', () => {
   expect(go()?.disabled).toBe(false);
   go()?.click();
   expect(p.sent).toEqual([]);
-  vi.advanceTimersByTime(5000);
+  vi.advanceTimersByTime(9000);
   p.view.render();
   go()?.click();
   expect(p.sent).toEqual([]); // the first tap ran out: this one asks again
@@ -78,8 +78,9 @@ test('after a clean-out, the screen says where the player is and how its rule wo
   go()?.click();
   go()?.click();
   expect(arrival.hidden).toBe(false);
-  expect(arrival.textContent).toContain('Welcome to: Bakery');
+  expect(arrival.textContent).toContain('New place: Bakery');
   expect(arrival.textContent).toContain('Dough rests in the oven');
   arrival.querySelector('button')?.click();
   expect(arrival.hidden).toBe(true);
+  expect(document.activeElement?.className).toContain('ll-tap');
 });

@@ -2,7 +2,7 @@
 // It only reads. Each button carries the action it sends to the rules; the screen never changes the game itself.
 import type { Data } from '@leftover-lane/data';
 import { atLeast, compare, mul, type Num, num } from '@leftover-lane/num';
-import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, placeAt, slowest, speedOf, stationCost, type State, stepCost } from '@leftover-lane/rules';
+import { type Action, type Amount, apply, cleanOut, incomePerSecond, isOpen, levelOf, levels, meterFactor, placeAt, slowest, speedOf, stationCost, type State, stepCost, TICKS } from '@leftover-lane/rules';
 import { dishesOf, type PieceId, shown } from '../reveal.ts';
 import { amount, type Words } from './format.ts';
 
@@ -97,6 +97,7 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
   const goal = place.find((d) => levelOf(state.stations, d.id) === 0);
 
   const here = placeAt(data, state.place);
+  const wait = Math.max(0, Math.ceil(state.ovenBell / TICKS));
   const out = cleanOut(state, data);
   // The stars the rules ask before the clean-out opens (docs/GAME-DESIGN.md#5-the-big-clean-out-moving-to-the-next-place).
   const need = out.need;
@@ -108,7 +109,8 @@ export function menus(state: State, data: Data, words: Words, buying: Amount = 1
     kitchen: has('soup'),
     wallet: {
       coins: words('wallet.coins', { n: coins(state.coins) }),
-      rate: compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
+      // Rise: the coins stand still until the batch comes out, so the oven says how much and when.
+      rate: here.rules.includes('rise') && compare(rate, 0) > 0 ? words('wallet.oven', { n: coins(state.oven), m: Math.floor(wait / 60), s: String(wait % 60).padStart(2, '0') }) : compare(rate, 0) > 0 ? words('wallet.rate', { n: coins(rate) }) : null,
       compost: state.compost >= 1 || has('card') ? words('wallet.compost', { n: coins(num(Math.floor(state.compost))) }) : null,
     },
     place: {

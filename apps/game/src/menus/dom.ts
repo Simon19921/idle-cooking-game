@@ -7,6 +7,7 @@ import { type Button, type Freshness, type Menus, menus, spoken } from './model.
 
 /** Ink on plain paper, as the game starts (docs/LOOKS.md). Every target is at least 48 px, and nothing needs hover. */
 const STYLE = `
+html{scroll-padding-top:4.5rem}
 .ll-top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;padding:10px 12px;font-weight:bold;font-size:1.25rem;position:sticky;top:0;z-index:1;background:#f1e6cf}
 .ll-ticket{padding:0 12px 12px}
 .ll-top small{font-weight:normal;font-size:.95rem}
@@ -54,7 +55,7 @@ const FRESHNESS: Record<keyof Freshness, { part: number; colour: string }> = {
   tired: { part: 50, colour: '#cc6f1f' },
 };
 /** A clean-out asks a second tap within this time. */
-const CONFIRM_MS = 4000;
+const CONFIRM_MS = 8000;
 
 function make<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, parent?: HTMLElement): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -202,6 +203,7 @@ export class MenusView {
       this.setButton(start, { label: place.start, detail: '', enabled: true }, () => {
         read = place.index;
         this.render();
+        this.order.querySelector<HTMLElement>('.ll-tap')?.focus({ preventScroll: true });
       });
     });
   }

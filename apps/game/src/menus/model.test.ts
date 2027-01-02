@@ -1,6 +1,6 @@
 import { data } from '@leftover-lane/data';
 import { mul, num } from '@leftover-lane/num';
-import { type Action, apply, newGame, type State, step } from '@leftover-lane/rules';
+import { type Action, apply, newGame, type State, step, TICKS } from '@leftover-lane/rules';
 import { describe, expect, test } from 'vitest';
 import { amount, wordsFor } from './format.ts';
 import { type Button, menus, nextAmount, texts } from './model.ts';
@@ -104,7 +104,7 @@ test('the goals name the next dish and the postcard says what opens the next pla
   const s = kitchen();
   const g = menus(s, data, en).goals;
   expect(g?.next).toBe('Next dish: Pie');
-  expect(g?.postcard.condition).toMatch(/^Opens when 50 stars are waiting\. Now: [\d.KMBTQae]+\.$/);
+  expect(g?.postcard.condition).toMatch(/^Earn coins here to collect 50 stars\. Now: [\d.KMBTQae]+\.$/);
   expect(g?.postcard.go).toMatchObject({ action: { type: 'clean out' }, enabled: true });
   const poor = { ...newGame(data, 1), earned: num(2e6) };
   expect(menus(poor, data, en).goals?.postcard.go.enabled).toBe(false);
@@ -137,4 +137,10 @@ test('each card says what it does, in both languages', () => {
   const s: State = { ...newGame(data, 1), earned: num(1e30), cards: data.cards.map((c) => c.id) };
   expect(menus(s, data, en).cards?.list.map((c) => c.effect)).toEqual(['Uses the oldest leftovers first', 'Roast: income x1.5', 'Soup: income x1.5']);
   expect(menus(s, data, fr).cards?.list.at(-1)?.effect).toBe('Soupe\u00a0: revenus x1,5');
+});
+
+test('where the oven holds the coins, the wallet says how much waits and when it comes out', () => {
+  const s: State = { ...kitchen(), place: 1, oven: num(1500), ovenBell: 65 * TICKS };
+  expect(menus(s, data, en).wallet.rate).toBe('Oven: 1.5K, out in 1:05');
+  expect(menus({ ...s, place: 0 }, data, en).wallet.rate).toMatch(/a second$/);
 });
